@@ -36,9 +36,11 @@ fun DesignStage(modifier: Modifier = Modifier, content: @Composable BoxScope.() 
 fun Modifier.at(x: Dp, y: Dp): Modifier = this.offset(x, y)
 
 /** Places a child so its right edge sits [right] dp from the frame's right edge (design: 800 − x − w). */
+@android.annotation.SuppressLint("ModifierFactoryExtensionFunction") // Needs BoxScope for align().
 fun BoxScope.atRight(right: Dp, y: Dp): Modifier = Modifier.align(Alignment.TopEnd).offset(-right, y)
 
 /** Horizontally centred child at design y. */
+@android.annotation.SuppressLint("ModifierFactoryExtensionFunction") // Needs BoxScope for align().
 fun BoxScope.atCenter(y: Dp): Modifier = Modifier.align(Alignment.TopCenter).offset(y = y)
 
 @Composable

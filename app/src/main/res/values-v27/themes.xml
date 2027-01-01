@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Draw into the display cutout (API 27+); content is kept in the safe area by DesignFrame. -->
+    <style name="Theme.ShapeLegends" parent="Base.Theme.ShapeLegends">
+        <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
+    </style>
+</resources>

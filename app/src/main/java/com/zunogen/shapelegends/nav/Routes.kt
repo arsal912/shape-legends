@@ -49,7 +49,6 @@ import kotlinx.serialization.Serializable
 @Serializable object S63ArenaRank
 @Serializable object S64Challenges
 @Serializable data class S65ChallengeDetail(val id: String)
-@Serializable object S66Training
 @Serializable object S70Season
 @Serializable object S71SeasonPass
 @Serializable object S72SeasonMissions

@@ -232,7 +232,7 @@ fun NameScreen(onDone: () -> Unit) {
     val scope = rememberCoroutineScope()
     val fx = LocalFeedback.current
     val focus = LocalFocusManager.current
-    val state = app.store.state.value
+    val state = com.zunogen.shapelegends.feature.common.saveState()
     val leader = state?.leader?.genome ?: Starters.ALL[0].genome
     var name by rememberSaveable { androidx.compose.runtime.mutableStateOf(state?.profile?.name?.ifEmpty { null } ?: "Nova") }
     var ideaRound by rememberSaveable { mutableIntStateOf(0) }

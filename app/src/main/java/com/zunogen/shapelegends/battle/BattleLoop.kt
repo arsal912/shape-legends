@@ -57,6 +57,7 @@ class InputLatch {
  * steps the simulation at a fixed 60 Hz (scaled by Speed Rush and KO slow motion) and draws
  * interpolated frames with a hardware canvas.
  */
+@android.annotation.SuppressLint("ViewConstructor") // Only ever created in code with its session, never inflated.
 class BattleSurface(context: Context, private val session: BattleSession) : SurfaceView(context), SurfaceHolder.Callback {
     private var thread: HandlerThread? = null
     @Volatile private var running = false

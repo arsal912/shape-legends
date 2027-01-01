@@ -43,7 +43,7 @@ for (const [d, m] of Object.entries(dens)) {
   render(background, s, `${dir}/ic_launcher_background.png`);
   render(foreground, s, `${dir}/ic_launcher_foreground.png`);
   render(monochrome, s, `${dir}/ic_launcher_monochrome.png`);
-  render(play, Math.round(48 * m), `${dir}/ic_launcher.png`);
+  // No legacy square ic_launcher.png: minSdk 26 always uses the adaptive icon above.
 }
 mkdirSync('store', { recursive: true });
 render(play, 512, 'store/play-icon-512.png');
