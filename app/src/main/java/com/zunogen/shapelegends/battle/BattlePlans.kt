@@ -126,7 +126,7 @@ object BattlePlans {
                 }
                 BattlePlan(
                     mode, key,
-                    BattleSetup(seed, team(s), enemies.map(::enemy), c.modifiers, ChallengeGenerator.difficulty(c, s.campaign.next), b.engine.roundSeconds),
+                    BattleSetup(seed, team(s), enemies.map(::enemy), c.modifiers, ChallengeGenerator.difficulty(c, s.campaign.next, b), b.engine.roundSeconds),
                     Biomes.of(c.element, (day % 3).toInt()), c.name, sub, listOf(Goal(GoalKind.Win)), ChallengeLogic.rewardFor(s, c), null, null, c.modifiers,
                     enemies.map { it.level }, challenge = c,
                 )

@@ -94,7 +94,8 @@ object TowerGenerator {
             bossLeader = boss, bossRarity = if (floor >= 50) Rarity.Mythic else Rarity.Legendary, forceRarity = forceRarity,
         )
         val mods = Modifiers.roll(modifierCount(floor), Modifiers.ALL, { r.nextInt(it) }, { element })
-        val diff = (0.15 + floor / 80.0).coerceAtMost(0.92) + if (boss) 0.06 else 0.0
+        // Tower floors use the campaign AI curve at twice the pace: floors climb faster than stages.
+        val diff = StageGenerator.difficulty(floor * 2, b) + if (boss) b.campaign.aiBossBonus else 0.0
         return TowerFloorSpec(
             floor, elite, boss, element, r.nextInt(3), target.roundToLong(), enemies, mods,
             reward(floor, b), milestone(floor, b), diff.coerceAtMost(1.0),
@@ -320,6 +321,6 @@ object ChallengeGenerator {
         }
     }
 
-    fun difficulty(c: ChallengeSpec, progress: Long): Double =
-        ((0.04 + progress / 120.0).coerceAtMost(0.9) + 0.05 * (c.tier - 1)).coerceAtMost(1.0)
+    fun difficulty(c: ChallengeSpec, progress: Long, b: Balance): Double =
+        (StageGenerator.difficulty(progress, b) + 0.05 * (c.tier - 1)).coerceAtMost(1.0)
 }

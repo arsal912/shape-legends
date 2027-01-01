@@ -74,7 +74,6 @@ class BattleSession(
         if (atlases == null) {
             atlases = Array(2) { s -> battle.sides[s].fighters.map { FighterAtlas(it.genome, it.setup.skin, k) }.toTypedArray() }
         }
-        backdrop?.recycle()
         backdrop = Backdrop(plan.biome, plan.setup.seed, w, h, pxPerDp, 960f, options.quality)
         val tf: Typeface = ResourcesCompat.getFont(context, R.font.russo_one) ?: Typeface.DEFAULT_BOLD
         renderer = BattleRenderer(battle, atlases!!, backdrop!!, w, h, pxPerDp, options, tf, fx)
@@ -110,10 +109,12 @@ class BattleSession(
 
     fun readHud(into: HudFrame) = synchronized(hud) { into.copyFrom(hud) }
 
+    /**
+     * Drops the renderer and its bitmaps. They are not recycled by hand: the render thread may
+     * still be finishing a frame with them, and the garbage collector frees them safely.
+     */
     fun release() {
         renderer = null
-        atlases?.forEach { a -> a.forEach { it.recycle() } }
-        backdrop?.recycle()
         atlases = null; backdrop = null
     }
 }

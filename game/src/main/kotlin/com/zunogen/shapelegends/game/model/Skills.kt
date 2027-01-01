@@ -84,13 +84,14 @@ data class SkillDef(
     }
 
     /** Passive strength per level (meaning depends on [passive]). */
+    /** Passive strength by level, capped so very high levels never break the fight (e.g. over 100% damage reduction). */
     fun passiveValue(level: Int): Double = when (passive) {
-        PassiveKind.Kindle -> 0.02 + 0.005 * level      // ATK per combo stack, up to 10 stacks
-        PassiveKind.Bulwark -> 0.10 + 0.02 * level      // DEF bonus while guarding
-        PassiveKind.Swift -> 0.06 + 0.02 * level        // Energy regen bonus
-        PassiveKind.Leech -> 0.03 + 0.01 * level        // Lifesteal on hits
-        PassiveKind.Focus -> 0.03 + 0.01 * level        // Extra crit chance
-        PassiveKind.Tenacity -> 0.08 + 0.02 * level     // Damage reduction below 30% HP
+        PassiveKind.Kindle -> (0.02 + 0.005 * level).coerceAtMost(0.06)     // ATK per combo stack, up to 10 stacks
+        PassiveKind.Bulwark -> (0.10 + 0.02 * level).coerceAtMost(0.60)     // DEF bonus while guarding
+        PassiveKind.Swift -> (0.06 + 0.02 * level).coerceAtMost(0.80)       // Energy regen bonus
+        PassiveKind.Leech -> (0.03 + 0.01 * level).coerceAtMost(0.25)       // Lifesteal on hits
+        PassiveKind.Focus -> (0.03 + 0.01 * level).coerceAtMost(0.30)       // Extra crit chance
+        PassiveKind.Tenacity -> (0.08 + 0.02 * level).coerceAtMost(0.50)    // Damage reduction below 30% HP
         null -> 0.0
     }
 }

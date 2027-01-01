@@ -24,3 +24,9 @@ tasks.register<JavaExec>("writeBalance") {
     mainClass.set("com.zunogen.shapelegends.game.balance.WriteBalanceKt")
     args(rootProject.file("app/src/main/assets/balance/balance_v1.json").absolutePath)
 }
+
+// Economy simulator CLI: ./gradlew :game:economySim --args="2000 25"
+tasks.register<JavaExec>("economySim") {
+    classpath = sourceSets["main"].runtimeClasspath
+    mainClass.set("com.zunogen.shapelegends.game.balance.EconomySimKt")
+}

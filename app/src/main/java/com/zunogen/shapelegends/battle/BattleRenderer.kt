@@ -168,13 +168,18 @@ class BattleRenderer(
     }
 
     private fun drawBackdrop(c: Canvas) {
+        // Layers are stored at backdrop.scale; draw them scaled back up to screen size.
+        val k = backdrop.scale
+        c.save()
+        c.scale(1f / k, 1f / k)
         c.drawBitmap(backdrop.sky, 0f, 0f, bmpPaint)
         val left = camX - viewWdp / 2
         for (i in backdrop.layers.indices) {
             val f = backdrop.factors[i]
             val x = -(left * f) * px
-            c.drawBitmap(backdrop.layers[i], x - 20 * px, 0f, bmpPaint)
+            c.drawBitmap(backdrop.layers[i], (x - 20 * px) * k, 0f, bmpPaint)
         }
+        c.restore()
         // Drifting embers/dust.
         if (opt.quality > 0 && !opt.reduceMotion) {
             fill.color = Backdrop.withAlpha(backdrop.biome.glow, 0.55f)

@@ -71,7 +71,8 @@ object EnemyBuilder {
         }
         val stars = lo.toInt()
         val level = ceil(levelFor(lo)).coerceIn(1.0, cap(lo)).coerceAtMost(EnemySpec.MAX_LEVEL.toDouble()).toInt()
-        val skill = max(1, minOf(Formulas.skillCap(stars, b), 1 + level / 12))
+        // About what a player keeps their skills at: one level per 25 Shape levels, within the star cap.
+        val skill = max(1, minOf(Formulas.skillCap(stars, b), 1 + level / 25))
         return EnemySpec(g, level, stars, skill, boss)
     }
 }

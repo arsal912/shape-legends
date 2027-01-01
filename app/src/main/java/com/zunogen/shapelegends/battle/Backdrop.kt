@@ -17,7 +17,13 @@ import com.zunogen.shapelegends.game.procgen.SplitMix64
 class Backdrop(val biome: Biome, seed: Long, val screenW: Int, val screenH: Int, val pxPerDp: Float, worldWdp: Float, quality: Int) {
     val ground = 292f * pxPerDp
     private val viewWdp = screenW / pxPerDp
-    val sky: Bitmap = Bitmap.createBitmap(screenW, screenH, Bitmap.Config.ARGB_8888)
+    /**
+     * Layers are smooth gradients and silhouettes, so they are rendered at half resolution and
+     * scaled up when drawn. Full-size layers (about 50 MB per battle on a 2400 px screen) could
+     * overflow the GPU texture cache and get re-uploaded every frame.
+     */
+    val scale = 0.5f
+    val sky: Bitmap = Bitmap.createBitmap((screenW * scale).toInt().coerceAtLeast(1), (screenH * scale).toInt().coerceAtLeast(1), Bitmap.Config.ARGB_8888)
     /** Parallax factors: how far each layer moves relative to the world. */
     val factors = floatArrayOf(0.25f, 0.55f, 1f)
     val layers: Array<Bitmap>
@@ -25,7 +31,7 @@ class Backdrop(val biome: Biome, seed: Long, val screenW: Int, val screenH: Int,
 
     init {
         val r = SplitMix64(seed)
-        val c = Canvas(sky)
+        val c = Canvas(sky).apply { scale(scale, scale) }
         val top = argb(biome.sky1); val mid = blend(biome.sky1, biome.silhouette, 0.5f); val bottom = argb(biome.sky2)
         val p = Paint(Paint.ANTI_ALIAS_FLAG)
         p.shader = LinearGradient(0f, 0f, 0f, ground, intArrayOf(top, mid, blend(biome.sky2, biome.sky1, 0.35f)), floatArrayOf(0f, 0.55f, 1f), Shader.TileMode.CLAMP)
@@ -49,8 +55,8 @@ class Backdrop(val biome: Biome, seed: Long, val screenW: Int, val screenH: Int,
         layerWidthDp = FloatArray(3) { i -> viewWdp + (worldWdp - viewWdp).coerceAtLeast(0f) * factors[i] + 40f }
         layers = Array(3) { i ->
             val wdp = layerWidthDp[i]
-            val bmp = Bitmap.createBitmap((wdp * pxPerDp).toInt().coerceAtLeast(1), screenH, Bitmap.Config.ARGB_8888)
-            val lc = Canvas(bmp)
+            val bmp = Bitmap.createBitmap((wdp * pxPerDp * scale).toInt().coerceAtLeast(1), (screenH * scale).toInt().coerceAtLeast(1), Bitmap.Config.ARGB_8888)
+            val lc = Canvas(bmp).apply { scale(scale, scale) }
             when (i) {
                 0 -> if (n >= 3) ridge(lc, r, wdp, 0.55f, 96f, 60f, blend(biome.silhouette, biome.sky2, 0.45f), 0.7f)
                 1 -> { ridge(lc, r, wdp, 0.78f, 70f, 46f, argb(biome.silhouette), 1f); pillars(lc, r, wdp, blend(biome.silhouette, 0xFF000000, 0.3f)) }
@@ -113,7 +119,6 @@ class Backdrop(val biome: Biome, seed: Long, val screenW: Int, val screenH: Int,
         }
     }
 
-    fun recycle() { sky.recycle(); layers.forEach { it.recycle() } }
 
     companion object {
         fun argb(c: Long): Int = c.toInt()

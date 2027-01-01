@@ -118,7 +118,7 @@ data class EconomyBalance(
     val levelCostPerLevel: Long = 100,
     /** Essence to ascend from S to S+1 stars = ascendCostPerStar × S (min 1 star of cost) + ascendCostQuadratic × S². */
     val ascendCostPerStar: Long = 90,
-    val ascendCostQuadratic: Long = 6,
+    val ascendCostQuadratic: Long = 2,
     val skillCoinPerLevel: Long = 1500,
     val skillEssencePerLevel: Long = 20,
     val recycleValue: List<Long> = listOf(10, 25, 60, 150, 400),
@@ -166,15 +166,23 @@ data class RewardSpec(
 data class CampaignBalance(
     val stagesPerChapter: Int = 10,
     /** P(n) = p0 × (1 + a × n)^k. */
-    val p0: Double = 820.0,
+    val p0: Double = 460.0,
     val a: Double = 0.08,
     val k: Double = 1.9,
     val rampStart: Double = 0.85,
     val rampEnd: Double = 1.05,
-    val bossMultiplier: Double = 1.15,
+    val bossMultiplier: Double = 1.08,
     val oneFighterUntil: Int = 4,
     val twoFightersUntil: Int = 19,
     val modifiersFromChapter: Int = 5,
+    /**
+     * Enemy AI skill by stage: start + (max − start) × (1 − e^(−n / scale)), plus a boss bump.
+     * Gentle on purpose: power should decide most fights, not a near-perfect AI.
+     */
+    val aiStart: Double = 0.05,
+    val aiMax: Double = 0.65,
+    val aiScale: Double = 200.0,
+    val aiBossBonus: Double = 0.05,
     /** Rewards grow with g(n) = 1 + rewardGrowth × n. coins = coinsBase × g^coinsExponent. */
     val rewardGrowth: Double = 0.1,
     val coinsBase: Double = 240.0,
@@ -182,7 +190,7 @@ data class CampaignBalance(
     val playerXpBase: Double = 19.0,
     val playerXpExponent: Double = 0.9,
     val essenceBase: Double = 10.0,
-    val essencePerStage: Double = 0.8,
+    val essencePerStage: Double = 1.4,
     val firstClearGems: Long = 10,
     val firstClearBossGems: Long = 40,
     val firstClearCores: Long = 1,

@@ -712,6 +712,24 @@ class Battle(val setup: BattleSetup, val b: Balance) {
     }
 
     /** Player-side results for star goals, quests and achievements. */
+    /** Hash of the whole simulation state; equal seeds and inputs must give equal hashes (tests, replays). */
+    fun stateHash(): Long {
+        var h = 1125899906842597L
+        fun mix(v: Long) { h = 31 * h + v }
+        fun mix(d: Double) = mix(java.lang.Double.doubleToLongBits(d))
+        mix(tick.toLong()); mix(outcome.ordinal.toLong()); mix(freeze.toLong()); mix(hitStop.toLong())
+        for (s in sides) {
+            mix(s.active.toLong()); mix(s.tagCd.toLong()); mix(s.lost.toLong())
+            for (f in s.fighters) {
+                mix(f.x.toLong()); mix(f.y.toLong()); mix(f.vx.toLong()); mix(f.vy.toLong()); mix(f.facing.toLong())
+                mix(f.st.ordinal.toLong()); mix(f.sf.toLong()); mix(f.move.ordinal.toLong()); mix(f.comboStep.toLong())
+                mix(f.hp); mix(f.energy); mix(f.shieldHp); mix(f.cd[0].toLong()); mix(f.cd[1].toLong())
+                mix(f.burn.toLong()); mix(f.soak.toLong()); mix(f.stagger.toLong()); mix(f.comboTaken.toLong())
+            }
+        }
+        return h
+    }
+
     fun stats(): BattleStats {
         val p = sides[0]
         return BattleStats(
@@ -724,20 +742,6 @@ class Battle(val setup: BattleSetup, val b: Balance) {
             timeUp = limitTicks > 0 && tick >= limitTicks,
             ultimateKos = p.ultimateKos, advantageHits = p.advantageHits, tagStrikes = p.tagStrikes, bestHit = p.bestHit.toLong(),
         )
-    }
-
-    /** Hash of the full simulation state, for determinism tests. */
-    fun stateHash(): Long {
-        var h = 1469598103934665603L
-        fun mix(v: Long) { h = (h xor v) * 1099511628211L }
-        mix(tick.toLong()); mix(outcome.ordinal.toLong())
-        for (s in sides) {
-            mix(s.active.toLong()); mix(s.tagCd.toLong())
-            for (f in s.fighters) {
-                mix(f.x.toLong()); mix(f.y.toLong()); mix(f.st.ordinal.toLong()); mix(f.hp.toRawBits()); mix(f.energy.toRawBits())
-            }
-        }
-        return h
     }
 
     companion object {

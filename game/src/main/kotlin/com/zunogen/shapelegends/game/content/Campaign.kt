@@ -112,6 +112,12 @@ object StageGenerator {
         return c.p0 * (1 + c.a * index).pow(c.k) * ramp
     }
 
+    /** Enemy AI skill for a progress index (see CampaignBalance.aiStart). */
+    fun difficulty(index: Long, b: Balance): Double {
+        val c = b.campaign
+        return c.aiStart + (c.aiMax - c.aiStart) * (1 - kotlin.math.exp(-index.toDouble().coerceAtLeast(0.0) / c.aiScale))
+    }
+
     fun teamSize(index: Long, b: Balance): Int = when {
         index <= b.campaign.oneFighterUntil -> 1
         index <= b.campaign.twoFightersUntil -> 2
@@ -151,8 +157,7 @@ object StageGenerator {
             else -> 1 + r.nextInt(2)
         }
         val mods = Modifiers.roll(modCount, Modifiers.CAMPAIGN_POOL, { r.nextInt(it) }, { element })
-        // Gentle start: the first chapter barely guards; difficulty climbs with progress.
-        val diff = (0.04 + index / 120.0).coerceAtMost(0.9) + if (boss) 0.1 else 0.0
+        val diff = difficulty(index, b) + if (boss) c.aiBossBonus else 0.0
         return StageSpec(
             index = index, chapter = chapter, inChapter = inCh, boss = boss,
             chapterName = Biomes.chapterName(chapter, salt), element = element,

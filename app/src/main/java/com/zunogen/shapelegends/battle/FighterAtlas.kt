@@ -71,9 +71,6 @@ class FighterAtlas(val genome: Genome, skin: Int, val k: Float) {
         return Part(img.asAndroidBitmap(), -bounds.left * k, -bounds.top * k, k)
     }
 
-    fun recycle() {
-        back?.bitmap?.recycle(); weapon?.bitmap?.recycle(); limb.bitmap.recycle(); core.forEach { it.bitmap.recycle() }
-    }
 
     private companion object {
         /** Square bounds covering the path at any rotation around the origin. */
