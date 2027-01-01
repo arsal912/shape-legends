@@ -65,6 +65,8 @@ fun ftueNext(s: SaveState): Any = when {
 @Composable
 fun ShapeLegendsRoot(app: AppContainer, activity: Activity) {
     val settings by app.store.settings.collectAsState()
+    // Re-arm the optional reminders whenever their settings are known or change.
+    LaunchedEffect(settings.reminders, settings.seasonReminder) { Reminders.sync(app) }
     val toaster = remember { Toaster() }
     val feedback = remember {
         object : UiFeedback {

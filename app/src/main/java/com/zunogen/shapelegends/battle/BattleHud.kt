@@ -41,6 +41,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.draw.shadow
@@ -130,6 +131,8 @@ fun BattleHud(
     controls: Map<String, ControlSpot>,
     controlsOpacity: Float,
     leftHanded: Boolean,
+    floatingStick: Boolean,
+    buttonScale: Float,
     onPause: () -> Unit,
     onModifierInfo: (String) -> Unit,
     onTagCooldown: (Int) -> Unit,
@@ -154,7 +157,7 @@ fun BattleHud(
         val d = controls[key] ?: ControlDefaults.spots.getValue(key)
         // Right-side controls stay anchored to the right edge on wider screens.
         val x = if (d.x > 400f) d.x + extra else d.x
-        return if (leftHanded) d.copy(x = 800f + extra - x) else d.copy(x = x)
+        return d.copy(x = if (leftHanded) 800f + extra - x else x, scale = d.scale * buttonScale)
     }
 
     Box(Modifier.fillMaxSize()) {
@@ -253,7 +256,7 @@ fun BattleHud(
 
         // Controls.
         val alpha = controlsOpacity
-        Joystick(session, spot("stick"), alpha)
+        Joystick(session, spot("stick"), alpha, floatingStick, 800f + extra)
         val ultReady = ui.energy[0].floatValue >= 100f
         UltButton(spot("ult"), ui.energy[0].floatValue, ultReady, alpha) {
             if (ultReady) { fx.claim(); session.latch.press(InputLatch.ULT) } else fx.error()
@@ -333,22 +336,37 @@ private fun FighterPanel(modifier: Modifier, g: Genome, level: Int, skin: Int, h
 
 private fun Modifier.controlAt(s: ControlSpot, size: Float): Modifier = this.offset((s.x - size * s.scale / 2).dp, (s.y - size * s.scale / 2).dp).size((size * s.scale).dp)
 
+/**
+ * Movement stick. Fixed: it stays where the layout puts it. Floating: a touch anywhere in the
+ * stick's half of the lower screen centres the stick under the finger.
+ */
 @Composable
-private fun Joystick(session: BattleSession, spot: ControlSpot, alpha: Float) {
+private fun Joystick(session: BattleSession, spot: ControlSpot, alpha: Float, floating: Boolean, frameW: Float) {
     var knob by remember { mutableStateOf(Offset.Zero) }
+    var held by remember { mutableStateOf<Offset?>(null) }
     val size = ControlDefaults.STICK * spot.scale
     val shape = RoundedCornerShape(999.dp)
+    val density = LocalDensity.current
+    val leftSide = spot.x < frameW / 2
+    val zoneX = if (!floating) spot.x - size / 2 else if (leftSide) 0f else frameW * 0.55f
+    val zoneY = if (floating) 120f else spot.y - size / 2
+    val zoneW = if (floating) frameW * 0.45f else size
+    val zoneH = if (floating) 360f - zoneY else size
     Box(
-        Modifier.controlAt(spot, ControlDefaults.STICK).graphicsLayer { this.alpha = alpha }.clip(shape).background(Color(0x730B1020)).border(2.dp, Color.White.copy(alpha = 0.22f), shape)
+        Modifier.offset(zoneX.dp, zoneY.dp).size(zoneW.dp, zoneH.dp)
             .semantics { contentDescription = "Movement joystick. Drag to move, push up to jump, double-tap a direction to dash." }
-            .pointerInput(session) {
-                val radius = this.size.width / 2f
+            .pointerInput(session, floating, zoneX, zoneY, size) {
+                val radius = size.dp.toPx() / 2f
                 var lastDir = 0
                 var lastTapAt = 0L
                 var lastTapDir = 0
                 awaitEachGesture {
                     val down = awaitFirstDown(requireUnconsumed = false)
-                    val c = Offset(radius, radius)
+                    val c = if (floating) Offset(
+                        down.position.x.coerceIn(radius, (this.size.width - radius).coerceAtLeast(radius)),
+                        down.position.y.coerceIn(radius, (this.size.height - radius).coerceAtLeast(radius)),
+                    ) else Offset(radius, radius)
+                    if (floating) held = c
                     var jumped = false
                     fun apply(pos: Offset, t: Long) {
                         var d = pos - c
@@ -375,17 +393,23 @@ private fun Joystick(session: BattleSession, spot: ControlSpot, alpha: Float) {
                         if (ch.positionChange() != Offset.Zero) apply(ch.position, ch.uptimeMillis)
                         ch.consume()
                     }
-                    knob = Offset.Zero; lastDir = 0
+                    knob = Offset.Zero; lastDir = 0; held = null
                     session.latch.moveX = 0
                 }
             },
-        contentAlignment = Alignment.Center,
     ) {
-        Box(Modifier.size((size - 44f).dp).clip(shape).border(1.dp, Color.White.copy(alpha = 0.18f), shape))
+        val centre = held?.let { with(density) { Offset(it.x.toDp().value, it.y.toDp().value) } } ?: Offset(spot.x - zoneX, spot.y - zoneY)
         Box(
-            Modifier.graphicsLayer { translationX = knob.x; translationY = knob.y }.size(46.dp)
-                .shadow(8.dp, shape).clip(shape).background(Color(0xD9F4F6FF)),
-        )
+            Modifier.offset((centre.x - size / 2).dp, (centre.y - size / 2).dp).size(size.dp).graphicsLayer { this.alpha = alpha }
+                .clip(shape).background(Color(0x730B1020)).border(2.dp, Color.White.copy(alpha = 0.22f), shape),
+            contentAlignment = Alignment.Center,
+        ) {
+            Box(Modifier.size((size - 44f).dp).clip(shape).border(1.dp, Color.White.copy(alpha = 0.18f), shape))
+            Box(
+                Modifier.graphicsLayer { translationX = knob.x; translationY = knob.y }.size(46.dp)
+                    .shadow(8.dp, shape).clip(shape).background(Color(0xD9F4F6FF)),
+            )
+        }
     }
 }
 

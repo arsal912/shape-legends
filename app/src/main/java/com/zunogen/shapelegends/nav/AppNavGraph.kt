@@ -60,6 +60,14 @@ import com.zunogen.shapelegends.feature.shapes.ShapeLevelUpScreen
 import com.zunogen.shapelegends.feature.shapes.ShapeNav
 import com.zunogen.shapelegends.feature.shapes.SkillsScreen
 import com.zunogen.shapelegends.feature.shapes.SkinsScreen
+import com.zunogen.shapelegends.feature.profile.EditProfileScreen
+import com.zunogen.shapelegends.feature.profile.ProfileScreen
+import com.zunogen.shapelegends.feature.settings.AboutScreen
+import com.zunogen.shapelegends.feature.settings.ControlsEditorScreen
+import com.zunogen.shapelegends.feature.settings.DataScreen
+import com.zunogen.shapelegends.feature.settings.HowToPlayScreen
+import com.zunogen.shapelegends.feature.settings.SettingsNav
+import com.zunogen.shapelegends.feature.settings.SettingsScreen
 
 /** Single-activity navigation graph. Every design screen ID maps to one route. */
 @Composable
@@ -75,7 +83,7 @@ fun AppNavGraph(nav: NavHostController, app: AppContainer, activity: Activity, t
         override fun next(stage: Long) { nav.navigate(S22StageDetail(stage)) { popUpTo(S10Home) } }
         override fun levelUp() { nav.navigate(S36LevelUp) }
         override fun editTeam() { last()?.let { nav.navigate(S23Team(it.mode, it.key)) { popUpTo(S10Home) } } }
-        override fun howToPlay() = soon("How to play")
+        override fun howToPlay() { nav.navigate(S92HowToPlay) }
         override fun defeatTips() { nav.navigate(S34Defeat) { popUpTo(S10Home) } }
         override fun victory() { nav.navigate(S33Victory) { popUpTo(S10Home) } }
     }
@@ -90,6 +98,15 @@ fun AppNavGraph(nav: NavHostController, app: AppContainer, activity: Activity, t
         override fun collection() { nav.navigate(S40Collection) { popUpTo(S10Home) } }
         override fun fusionResult() { nav.navigate(S54FusionResult) { popUpTo(S53Fusion) { inclusive = true } } }
         override fun cores() { nav.navigate(S85Purchase("Cores")) }
+    }
+
+    val settingsNav = object : SettingsNav {
+        override fun back() { nav.popBackStack() }
+        override fun controls() { nav.navigate(S91ControlsEditor) }
+        override fun howToPlay() { nav.navigate(S92HowToPlay) }
+        override fun data() { nav.navigate(S93Data) }
+        override fun about() { nav.navigate(S94About) }
+        override fun restart() { nav.navigate(S01Splash) { popUpTo(0) { inclusive = true } } }
     }
 
     val metaNav = object : MetaNav {
@@ -133,15 +150,19 @@ fun AppNavGraph(nav: NavHostController, app: AppContainer, activity: Activity, t
                 override fun replay() = Unit
                 override fun home() = Unit
                 override fun settings() = Unit
-                override fun tutorialDone() { nav.navigate(S07TutorialDone) { popUpTo(0) { inclusive = true } } }
+                override fun tutorialDone() {
+                    // A replay from How to play goes back to Home; the first run continues to the starter rewards.
+                    if ("ftue:rewards" in app.store.current.claims) home()
+                    else nav.navigate(S07TutorialDone) { popUpTo(0) { inclusive = true } }
+                }
             })
         }
         composable<S07TutorialDone> { TutorialDoneScreen { nav.navigate(S10Home) { popUpTo(0) { inclusive = true } } } }
 
         composable<S10Home> {
             HomeScreen(object : HomeNav {
-                override fun profile() = soon("Profile")
-                override fun settings() = soon("Settings")
+                override fun profile() = nav.navigate(S11Profile)
+                override fun settings() = nav.navigate(S90Settings)
                 override fun purchase(currency: String) = nav.navigate(S85Purchase(currency))
                 override fun quests() = nav.navigate(S80Quests)
                 override fun daily() = nav.navigate(S13DailyLogin)
@@ -201,11 +222,20 @@ fun AppNavGraph(nav: NavHostController, app: AppContainer, activity: Activity, t
                 }
                 override fun replay() { nav.navigate(S24Versus(r.mode, r.key)) { popUpTo(S30Battle(r.mode, r.key)) { inclusive = true } } }
                 override fun home() = home()
-                override fun settings() = soon("Settings")
+                override fun settings() { nav.navigate(S90Settings) }
                 override fun tutorialDone() = Unit
             })
         }
         composable<S33Victory> { VictoryScreen(resultNav) }
+
+        // Profile and settings.
+        composable<S11Profile> { ProfileScreen(onBack = { nav.popBackStack() }, onEdit = { nav.navigate(S12EditProfile) }, onAchievements = { nav.navigate(S81Achievements) }) }
+        composable<S12EditProfile> { EditProfileScreen(onDone = { nav.popBackStack() }, onMoreAvatars = { nav.navigate(S40Collection) }) }
+        composable<S90Settings> { SettingsScreen(settingsNav) }
+        composable<S91ControlsEditor> { ControlsEditorScreen { nav.popBackStack() } }
+        composable<S92HowToPlay> { HowToPlayScreen(onBack = { nav.popBackStack() }, onReplayTutorial = { nav.navigate(S06Tutorial) }) }
+        composable<S93Data> { DataScreen(settingsNav) }
+        composable<S94About> { AboutScreen { nav.popBackStack() } }
 
         // Meta.
         composable<S13DailyLogin> { DailyLoginScreen(metaNav) }

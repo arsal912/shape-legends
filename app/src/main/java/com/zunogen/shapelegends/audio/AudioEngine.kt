@@ -14,7 +14,7 @@ import com.zunogen.shapelegends.data.Settings
 import java.util.concurrent.Executors
 
 /** Every sound the game can make. Code plays cues, never file names. Files come from tools/sfx/make_audio.py. */
-enum class Cue(val file: String, val maxVoices: Int = 2, val minGapMs: Int = 35, val gain: Float = 1f) {
+enum class Cue(val file: String, val maxVoices: Int = 2, val minGapMs: Int = 35, val gain: Float = 1f, val voice: Boolean = false) {
     UiTap("ui_tap", 2, 40, 0.7f), UiBack("ui_back", 1, 60, 0.7f), UiConfirm("ui_confirm", 1, 80), UiError("ui_error", 1, 150), UiToggle("ui_toggle", 2, 40, 0.8f),
     Claim("claim", 2, 120), RewardPop("reward_pop", 3, 40), LevelUp("level_up", 1, 500), Star1("star_1", 1, 50), Star2("star_2", 1, 50), Star3("star_3", 1, 50),
     ChestOpen("chest_open", 1, 300), ForgeCharge("forge_charge", 1, 300), ForgeReveal("forge_reveal", 1, 300), RevealRare("reveal_rare", 1, 300), Purchase("purchase", 1, 150),
@@ -23,7 +23,10 @@ enum class Cue(val file: String, val maxVoices: Int = 2, val minGapMs: Int = 35,
     Ko("ko", 1, 200), Jump("jump", 2, 60, 0.6f), Land("land", 2, 60, 0.6f), Dash("dash", 2, 60, 0.7f), Tag("tag", 1, 150), Projectile("projectile", 3, 40, 0.8f),
     SkillFire("skill_fire", 2, 80), SkillWater("skill_water", 2, 80), SkillEarth("skill_earth", 2, 80), SkillAir("skill_air", 2, 80), SkillLight("skill_light", 2, 80), SkillShadow("skill_shadow", 2, 80),
     UltCharge("ult_charge", 1, 300), UltHit("ult_hit", 2, 60), Heal("heal", 1, 150, 0.8f), Shield("shield", 1, 150, 0.8f), Status("status", 2, 100, 0.5f),
-    Tick("tick", 1, 500, 0.8f), TimeUp("time_up", 1, 500), JingleVictory("jingle_victory", 1, 1000), JingleDefeat("jingle_defeat", 1, 1000);
+    Tick("tick", 1, 500, 0.8f), TimeUp("time_up", 1, 500), JingleVictory("jingle_victory", 1, 1000), JingleDefeat("jingle_defeat", 1, 1000),
+    // Fighter shouts; follow the Voices volume instead of Sound effects.
+    VoAttack("vo_attack", 2, 250, 0.8f, true), VoHeavy("vo_heavy", 2, 350, 0.9f, true), VoHurt("vo_hurt", 2, 450, 0.85f, true),
+    VoKo("vo_ko", 1, 600, 1f, true), VoUlt("vo_ult", 1, 800, 1f, true), VoVictory("vo_victory", 1, 1000, 1f, true);
 
     companion object {
         fun skill(element: Int): Cue = when (element) { 0 -> SkillFire; 1 -> SkillWater; 2 -> SkillEarth; 3 -> SkillAir; 4 -> SkillLight; else -> SkillShadow }
@@ -87,7 +90,8 @@ class AudioEngine(private val context: Context, private val settings: () -> Sett
     fun play(cue: Cue, pitch: Float = 1f, pan: Float = 0f, gain: Float = 1f) {
         val i = cue.ordinal
         if (!ready[i] || inBackground) return
-        val vol = settings().sfx * cue.gain * gain
+        val st = settings()
+        val vol = if (st.mute) 0f else (if (cue.voice) st.voice else st.sfx) * cue.gain * gain
         if (vol <= 0.001f) return
         val now = SystemClock.uptimeMillis()
         synchronized(last) {
@@ -134,7 +138,7 @@ class AudioEngine(private val context: Context, private val settings: () -> Sett
         if (fade < 1f) main.postDelayed({ stepFade() }, 40) else { fadingOut?.release(); fadingOut = null }
     }
 
-    private fun baseMusic(): Float = settings().music * duck * focusDuck
+    private fun baseMusic(): Float = settings().let { if (it.mute) 0f else it.music } * duck * focusDuck
 
     private fun applyVolume() {
         val v = baseMusic() * fade

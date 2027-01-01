@@ -88,7 +88,7 @@ fun VictoryScreen(nav: ResultNav) {
     val stageIdx = r.key.toLongOrNull() ?: 0
     val spec = remember(r.id) { if (r.mode == "campaign") StageGenerator.generate(stageIdx, s.installSalt, b) else null }
     val mvp = s.leader
-    val reduce = LocalReduceMotion.current
+    val reduce = com.zunogen.shapelegends.feature.common.skipRewardAnims()
     val starAnim = remember { List(3) { Animatable(if (reduce) 1f else 0f) } }
     LaunchedEffect(r.id) {
         if (!reduce) for (i in 0 until r.stars) {
@@ -320,7 +320,8 @@ fun LevelUpScreen(onNice: () -> Unit) {
     val gems = perks.sumOf { it.gems }
     val slots = perks.sumOf { it.slots }
     val titles = perks.mapNotNull { it.title }
-    val pop = remember { Animatable(0.6f) }
+    val skip = com.zunogen.shapelegends.feature.common.skipRewardAnims()
+    val pop = remember { Animatable(if (skip) 1f else 0.6f) }
     LaunchedEffect(Unit) { app.audio.play(Cue.LevelUp); pop.animateTo(1f, tween(500, easing = CubicBezierEasing(0.2f, 0f, 0f, 1f))) }
     Box(Modifier.fillMaxSize().background(ZunoColors.surfaceNight)) {
         Canvas(Modifier.fillMaxSize()) {

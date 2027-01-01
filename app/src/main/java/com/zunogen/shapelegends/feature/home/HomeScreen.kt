@@ -128,7 +128,7 @@ fun HomeScreen(nav: HomeNav) {
                     verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp),
                 ) {
                     val avatar = s.shape(s.profile.avatarShapeId) ?: leader
-                    Box(Modifier.size(40.dp).clip(pill).background(ZunoColors.surfaceRaised2).border(2.dp, avatar.genome.rarity.frame(), pill), contentAlignment = Alignment.TopCenter) {
+                    Box(Modifier.size(40.dp).clip(pill).background(ZunoColors.surfaceRaised2).border(2.dp, com.zunogen.shapelegends.feature.profile.Frames.brush(s.profile.frame), pill), contentAlignment = Alignment.TopCenter) {
                         ShapeFighter(avatar.genome, 46.dp, Modifier.requiredSize(46.dp, 50.6.dp), skin = avatar.skin, showShadow = false)
                     }
                     Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {

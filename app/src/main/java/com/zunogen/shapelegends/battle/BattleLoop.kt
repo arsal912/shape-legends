@@ -108,7 +108,7 @@ class BattleSurface(context: Context, private val session: BattleSession) : Surf
             last = frameTimeNanos
             val renderer = session.renderer ?: return
             if (!session.paused) {
-                val speed = battle.speed * (if (renderer.slowMo > 0f) 0.35 else 1.0)
+                val speed = battle.speed * session.playback * (if (renderer.slowMo > 0f) 0.35 else 1.0)
                 acc += dt * speed
                 var steps = 0
                 while (acc >= tickNs && steps < 5) {

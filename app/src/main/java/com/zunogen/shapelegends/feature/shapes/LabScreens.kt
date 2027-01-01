@@ -287,10 +287,10 @@ fun ForgeRevealScreen(count: Int, nav: LabNav) {
     val s = saveState() ?: return
     val ids = s.lastForged
     val shapes = ids.mapNotNull { s.shape(it) }.ifEmpty { return }
-    val reduce = LocalReduceMotion.current
+    val reduce = com.zunogen.shapelegends.feature.common.skipRewardAnims()
     var opened by rememberSaveable { mutableStateOf(reduce) }
     val best = shapes.maxOf { it.genome.rarity }
-    val pop = remember { Animatable(0.3f) }
+    val pop = remember { Animatable(if (reduce) 1f else 0.3f) }
     LaunchedEffect(opened) {
         if (opened) {
             app.audio.play(if (best >= Rarity.Epic) Cue.RevealRare else Cue.ForgeReveal)
@@ -493,7 +493,8 @@ fun FusionResultScreen(nav: LabNav) {
     val s = saveState() ?: return
     val child = s.shape(s.lastFused) ?: return
     val parents = s.lastFusedParents
-    val pop = remember { Animatable(0.4f) }
+    val skip = com.zunogen.shapelegends.feature.common.skipRewardAnims()
+    val pop = remember { Animatable(if (skip) 1f else 0.4f) }
     LaunchedEffect(Unit) { app.audio.play(if (child.genome.rarity >= Rarity.Epic) Cue.RevealRare else Cue.ForgeReveal); pop.animateTo(1f, tween(450, easing = CubicBezierEasing(0.2f, 0f, 0f, 1f))) }
     val g = child.genome
     fun from(pick: (Genome) -> Any?): String {

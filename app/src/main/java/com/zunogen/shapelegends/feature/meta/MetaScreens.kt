@@ -549,8 +549,9 @@ private fun CurrencyIconFor(c: Currency, label: String) {
 
 @Composable
 private fun RowScope.FlyCard(i: Int, border: Color = Color.White.copy(alpha = 0.12f), bg: Brush = Brush.verticalGradient(listOf(ZunoColors.surfaceRaised, ZunoColors.surfaceRaised)), content: @Composable () -> Unit) {
-    val a = remember { Animatable(0f) }
-    LaunchedEffect(Unit) { delay(i * 100L); a.animateTo(1f, tween(400, easing = CubicBezierEasing(0.2f, 0f, 0f, 1f))) }
+    val skip = com.zunogen.shapelegends.feature.common.skipRewardAnims()
+    val a = remember { Animatable(if (skip) 1f else 0f) }
+    LaunchedEffect(Unit) { if (skip) return@LaunchedEffect; delay(i * 100L); a.animateTo(1f, tween(400, easing = CubicBezierEasing(0.2f, 0f, 0f, 1f))) }
     Column(Modifier.weight(1f).height(190.dp).graphicsLayer { alpha = a.value; translationY = (1 - a.value) * 60 * density; scaleX = 0.8f + 0.2f * a.value; scaleY = 0.8f + 0.2f * a.value }
         .clip(RoundedCornerShape(18.dp)).background(bg).border(2.dp, border, RoundedCornerShape(18.dp)).padding(horizontal = 8.dp, vertical = 12.dp),
         horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterVertically)) { content() }

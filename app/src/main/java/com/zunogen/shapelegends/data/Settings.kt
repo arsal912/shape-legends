@@ -27,4 +27,13 @@ data class Settings(
     val leftHanded: Boolean = false,
     val controls: Map<String, ControlSpot> = emptyMap(),
     val controlsOpacity: Float = 0.9f,
+    val mute: Boolean = false,
+    val floatingStick: Boolean = true,
+    val buttonScale: Float = 1f,
+    val skipRewardAnimations: Boolean = false,
+    val confirmRecycle: Boolean = true,
+    val fastCleared: Boolean = false,
+    val autoTeam: Boolean = false,
+    val seasonReminder: Boolean = false,
+    val language: String = "en",
 )

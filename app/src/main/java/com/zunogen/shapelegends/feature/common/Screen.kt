@@ -49,3 +49,7 @@ fun saveState(): SaveState? {
 
 @Composable
 fun settingsState(): State<Settings> = LocalApp.current.store.settings.collectAsState()
+
+/** Reward reveals play instantly with Reduce motion or "Skip reward animations". */
+@Composable
+fun skipRewardAnims(): Boolean = com.zunogen.shapelegends.ui.theme.LocalReduceMotion.current || settingsState().value.skipRewardAnimations

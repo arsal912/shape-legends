@@ -70,6 +70,10 @@ import com.zunogen.shapelegends.game.util.localDay
 import com.zunogen.shapelegends.game.util.weekKey
 import com.zunogen.shapelegends.ui.components.ButtonKind
 import com.zunogen.shapelegends.ui.components.LocalToaster
+import com.zunogen.shapelegends.feature.settings.ControlsEditorScreen
+import com.zunogen.shapelegends.feature.settings.HowToPlayScreen
+import com.zunogen.shapelegends.feature.settings.SettingsNav
+import com.zunogen.shapelegends.feature.settings.SettingsScreen
 import com.zunogen.shapelegends.ui.components.ZButton
 import com.zunogen.shapelegends.ui.components.ZDialog
 import com.zunogen.shapelegends.ui.theme.LocalFrameSize
@@ -106,9 +110,24 @@ fun BattleScreen(mode: String, key: String, nav: BattleNav) {
         val s = app.store.current
         val plan = BattlePlans.build(app, s, mode, key, BattlePlans.newSeed(s, id))
         val q = when (settings.graphics) { GraphicsQuality.Low -> 0; GraphicsQuality.Medium -> 1; GraphicsQuality.High -> 2; GraphicsQuality.Auto -> when (settings.resolvedGraphics) { GraphicsQuality.Low -> 0; GraphicsQuality.High -> 2; else -> 1 } }
+        val lightSwings = IntArray(2)
         val fx = object : BattleFx {
+            // Each fighter shouts at its own pitch: bigger bodies sound deeper, the seed adds variety.
+            fun voicePitch(side: Int): Float {
+                val g = session?.battle?.sides?.getOrNull(side)?.let { it.fighters.getOrNull(it.active)?.genome } ?: return 1f
+                val base = 0.88f + ((g.seed ushr 5) % 32) / 100f
+                return (base * (1.06f - (g.size.toFloat() - 0.9f) * 1.1f)).coerceIn(0.72f, 1.32f)
+            }
             override fun onEvent(type: EventType, side: Int, amount: Long, element: Int, extra: Int, pan: Float) {
                 val a = app.audio
+                when (type) {
+                    EventType.Attack -> if (extra == 1) a.play(Cue.VoHeavy, voicePitch(side), pan) else if (++lightSwings[side and 1] % 3 == 0) a.play(Cue.VoAttack, voicePitch(side), pan)
+                    EventType.Hit -> if (extra >= 4) a.play(Cue.VoHurt, voicePitch(1 - side), -pan)
+                    EventType.Crit, EventType.UltimateHit -> a.play(Cue.VoHurt, voicePitch(1 - side), -pan)
+                    EventType.Ko -> a.play(Cue.VoKo, voicePitch(side), pan)
+                    EventType.UltimateStart -> a.play(Cue.VoUlt, voicePitch(side))
+                    else -> Unit
+                }
                 when (type) {
                     EventType.Attack -> a.play(if (extra == 1) Cue.SwingHeavy else Cue.SwingLight, pitch = 0.95f + (amount % 7) * 0.02f, pan = pan)
                     EventType.Hit -> a.play(if (extra >= 4) Cue.HitHeavy else Cue.HitLight, pitch = 0.92f + (extra % 5) * 0.04f, pan = pan)
@@ -140,6 +159,7 @@ fun BattleScreen(mode: String, key: String, nav: BattleNav) {
             }
         }
         session = BattleSession(plan, id, context.applicationContext, app.balance, RenderOptions(q, settings.screenShake, settings.reduceMotion, settings.damageNumbers, settings.colorblind), settings.fps, fx)
+        if (settings.fastCleared && plan.mode == Modes.CAMPAIGN && plan.firstClear == null) session?.playback = 1.5
         app.audio.music(if (plan.stage?.boss == true) MusicTrack.Boss else MusicTrack.Battle)
     }
     val sess = session ?: run { Box(Modifier.fillMaxSize().background(ZunoColors.surfaceNight)); return }
@@ -149,6 +169,8 @@ fun BattleScreen(mode: String, key: String, nav: BattleNav) {
     var timeUp by remember { mutableStateOf(false) }
     var ultOn by remember { mutableStateOf(-1) }
     var quitAsk by remember { mutableStateOf(false) }
+    // Settings open on top of the paused battle; leaving the screen would end the fight.
+    var overlay by remember { mutableStateOf("") }
 
     fun setPaused(p: Boolean) { paused = p; sess.paused = p || ended != null }
     BackHandler(ended == null) { if (sess.plan.isTutorial) Unit else setPaused(true) }
@@ -192,6 +214,7 @@ fun BattleScreen(mode: String, key: String, nav: BattleNav) {
                 sess.resultApplied = true
                 app.audio.music(null)
                 app.audio.play(if (f.outcome == Outcome.Win) Cue.JingleVictory else Cue.JingleDefeat)
+                if (f.outcome == Outcome.Win) app.audio.play(Cue.VoVictory, sess.battle.sides[0].let { sd -> sd.fighters[sd.active].genome }.let { 0.9f + ((it.seed ushr 5) % 32) / 100f })
                 ended = f.outcome
                 sess.paused = true
                 break
@@ -205,7 +228,7 @@ fun BattleScreen(mode: String, key: String, nav: BattleNav) {
             val frameW = LocalFrameSize.current.width
             if (ended == null) {
                 BattleHud(
-                    sess, frameW, settings.controls, settings.controlsOpacity, settings.leftHanded,
+                    sess, frameW, settings.controls, settings.controlsOpacity, settings.leftHanded, settings.floatingStick, settings.buttonScale,
                     onPause = { if (!sess.plan.isTutorial) setPaused(true) },
                     onModifierInfo = { toaster.show(it) },
                     onTagCooldown = { toaster.show("Tag in ${it}s") },
@@ -221,26 +244,44 @@ fun BattleScreen(mode: String, key: String, nav: BattleNav) {
                     nav.tutorialDone()
                 }
             })
-            if (paused && ended == null) PauseDialog(
-                onResume = { setPaused(false) },
-                onRestart = { scope.launch { app.store.update { GameLogic.resolveAbandoned(it) }; nav.replay() } },
-                onSettings = { nav.settings() },
-                onQuit = { quitAsk = true },
-            )
-            if (quitAsk) ZDialog({ quitAsk = false }, width = 340.dp) {
-                Text("Quit this battle?", fontFamily = Rubik, fontWeight = FontWeight.Bold, fontSize = 18.sp, color = ZunoColors.textPrimary)
-                Text("It counts as a loss and gives no rewards.", fontFamily = Rubik, fontSize = 13.sp, color = ZunoColors.textSoft)
-                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    ZButton("Keep fighting", { quitAsk = false }, Modifier.weight(1f), fontSize = 14.sp, glow = false)
-                    ZButton("Quit", { scope.launch { app.store.update { GameLogic.resolveAbandoned(it) }; nav.home() } }, Modifier.weight(1f), kind = ButtonKind.Danger, fontSize = 14.sp)
-                }
+        }
+        // Full-bleed, outside the safe-area padding, like every other screen.
+        if (paused && ended == null) PauseDialog(
+            onResume = { setPaused(false) },
+            onRestart = { scope.launch { app.store.update { GameLogic.resolveAbandoned(it) }; nav.replay() } },
+            onSettings = { overlay = "settings" },
+            onQuit = { quitAsk = true },
+        )
+        if (quitAsk) ZDialog({ quitAsk = false }, width = 340.dp) {
+            Text("Quit this battle?", fontFamily = Rubik, fontWeight = FontWeight.Bold, fontSize = 18.sp, color = ZunoColors.textPrimary)
+            Text("It counts as a loss and gives no rewards.", fontFamily = Rubik, fontSize = 13.sp, color = ZunoColors.textSoft)
+            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                ZButton("Keep fighting", { quitAsk = false }, Modifier.weight(1f), fontSize = 14.sp, glow = false)
+                ZButton("Quit", { scope.launch { app.store.update { GameLogic.resolveAbandoned(it) }; nav.home() } }, Modifier.weight(1f), kind = ButtonKind.Danger, fontSize = 14.sp)
             }
-            ended?.let { o ->
-                EndOverlay(
-                    o, timeUp, sess.plan.title,
-                    onReplay = { nav.replay() },
-                    onResults = { nav.results(if (o == Outcome.Win) "win" else if (o == Outcome.Draw) "draw" else "loss", timeUp) },
-                )
+        }
+        ended?.let { o ->
+            EndOverlay(
+                o, timeUp, sess.plan.title,
+                onReplay = { nav.replay() },
+                onResults = { nav.results(if (o == Outcome.Win) "win" else if (o == Outcome.Draw) "draw" else "loss", timeUp) },
+            )
+        }
+        if (overlay.isNotEmpty()) {
+            BackHandler { overlay = if (overlay == "settings") "" else "settings" }
+            Box(Modifier.fillMaxSize().clickable(remember { MutableInteractionSource() }, null) {}) {
+                when (overlay) {
+                    "controls" -> ControlsEditorScreen { overlay = "settings" }
+                    "howto" -> HowToPlayScreen(onBack = { overlay = "settings" }, onReplayTutorial = { toaster.show("Replay the tutorial from Settings on the Home screen.") })
+                    else -> SettingsScreen(object : SettingsNav {
+                        override fun back() { overlay = "" }
+                        override fun controls() { overlay = "controls" }
+                        override fun howToPlay() { overlay = "howto" }
+                        override fun data() = toaster.show("Save data options are in Settings on the Home screen.")
+                        override fun about() = toaster.show("About is in Settings on the Home screen.")
+                        override fun restart() = Unit
+                    })
+                }
             }
         }
     }

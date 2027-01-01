@@ -404,8 +404,68 @@ def music():
     jingle("jingle_defeat", [(67, 1), (66, 1), (65, 1), (64, 2.5)], 100, "lose")
 
 
+# ---- voices -------------------------------------------------------------------------------------
+# Wordless fighter shouts from a small formant synthesizer: a glottal pulse train shaped by three
+# vowel resonances, with breath noise for the "h" onsets. The game pitches them per fighter.
+
+VOWEL = {  # F1, F2, F3 in Hz
+    "a": (780, 1250, 2550), "e": (520, 1850, 2600), "i": (330, 2250, 3000),
+    "o": (520, 900, 2450), "u": (370, 820, 2350), "uh": (640, 1180, 2450),
+}
+
+
+def formant_voice(dur, f0_pts, vowel_pts, breath_pts=(0.0,), gain_pts=(1.0,), block=256):
+    """f0_pts, vowel_pts, breath_pts and gain_pts are spread evenly over the duration."""
+    n = int(dur * SR)
+    x = np.linspace(0, 1, n)
+    def curve(pts):
+        return np.interp(x, np.linspace(0, 1, len(pts)), pts)
+    vib = 1 + 0.012 * np.sin(2 * np.pi * 5.5 * np.arange(n) / SR) + 0.01 * lp_fast(rng.uniform(-1, 1, n), 25) * 8
+    f0 = curve(f0_pts) * vib
+    ph = np.cumsum(f0) / SR % 1.0
+    # Rosenberg-like glottal flow derivative: smooth open phase, sharp closure.
+    op = 0.6
+    pulse = np.where(ph < op, np.sin(np.pi * ph / op) ** 2, 0.0)
+    src = np.diff(pulse, prepend=0.0) * 30
+    src = lp_fast(src, 4200)
+    breath = curve(breath_pts)
+    src = src * (1 - 0.7 * breath) + breath * 0.9 * rng.uniform(-1, 1, n)
+    # Vowel formant tracks.
+    names = [VOWEL[v] for v in vowel_pts]
+    tracks = [curve([f[k] for f in names]) for k in range(3)]
+    bws, gains = (90, 110, 160), (1.0, 0.55, 0.28)
+    out = np.zeros(n)
+    for k in range(3):
+        zi = np.zeros(2)
+        y = np.zeros(n)
+        for s0 in range(0, n, block):
+            s1 = min(n, s0 + block)
+            f = tracks[k][(s0 + s1) // 2]
+            r = np.exp(-np.pi * bws[k] / SR)
+            th = 2 * np.pi * f / SR
+            a = [1, -2 * r * np.cos(th), r * r]
+            y[s0:s1], zi = lfilter([1 - r], a, src[s0:s1], zi=zi)
+        out += gains[k] * y
+    out *= curve(gain_pts)
+    return softclip(out / (np.max(np.abs(out)) + 1e-9) * 1.3, 1.4)
+
+
+def voices():
+    V = {}
+    V["vo_attack"] = formant_voice(0.24, (230, 250, 190), ("a", "a", "uh"), (0.9, 0.1, 0.05, 0.2), (0, 1, 0.8, 0))
+    V["vo_heavy"] = formant_voice(0.36, (240, 300, 290, 210), ("i", "a", "a", "uh"), (0.8, 0.1, 0.05, 0.05, 0.3), (0, 1, 1, 0.7, 0))
+    V["vo_hurt"] = formant_voice(0.26, (200, 170, 120), ("uh", "uh", "u"), (0.3, 0.1, 0.4), (0, 1, 0.6, 0))
+    V["vo_ko"] = formant_voice(0.9, (260, 230, 160, 100), ("a", "a", "o", "u"), (0.2, 0.05, 0.1, 0.5), (0, 1, 0.9, 0.6, 0.3, 0))
+    V["vo_ult"] = formant_voice(0.7, (200, 240, 300, 330, 280), ("uh", "a", "a", "a", "a"), (0.9, 0.2, 0.05, 0.05, 0.1, 0.4), (0, 0.7, 1, 1, 1, 0))
+    V["vo_victory"] = formant_voice(0.55, (220, 300, 320, 260), ("i", "e", "a", "a"), (0.2, 0.05, 0.05, 0.3), (0, 1, 1, 0.8, 0))
+    for name, x in V.items():
+        write(name, normalize(fade(reverb(x, 0.12, 0.4), 0.003, 0.04), -3.0, -17.0))
+    return list(V)
+
+
 if __name__ == "__main__":
     names = sfx()
     music()
+    names += voices()
     total = sum(os.path.getsize(os.path.join(OUT, f)) for f in os.listdir(OUT))
-    print(f"wrote {len(names)} sfx + 5 music files to {OUT} ({total // 1024} KB)")
+    print(f"wrote {len(names)} sfx and voice + 5 music files to {OUT} ({total // 1024} KB)")

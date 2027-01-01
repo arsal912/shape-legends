@@ -52,6 +52,8 @@ class BattleSession(
     val fx: BattleFx?,
 ) {
     val battle = Battle(plan.setup, balance)
+    /** Real-time playback rate; 1.5 on cleared campaign stages when the player turns that on. Never changes the simulation. */
+    @Volatile var playback = 1.0
     val latch = InputLatch()
     @Volatile var paused = false
     @Volatile var renderer: BattleRenderer? = null

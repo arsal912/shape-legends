@@ -231,6 +231,12 @@ fun RecycleScreen(onBack: () -> Unit, preselect: Long = 0) {
     val list = remember(s.shapes) { sortShapes(s.shapes, ShapeSort.Rarity, b).reversed() }
     val valid = sel.filter { id -> s.shape(id)?.let { ShapeOps.recyclable(s, it) } == true }
     val gain = ShapeOps.recycleValue(s, valid, b)
+    val askFirst = com.zunogen.shapelegends.feature.common.settingsState().value.confirmRecycle ||
+        valid.any { id -> (s.shape(id)?.genome?.rarity?.ordinal ?: 0) >= Rarity.Legendary.ordinal }
+    fun recycleNow() {
+        val n = valid.size; val g = gain
+        scope.launch { if (applyOp(app) { ShapeOps.recycle(it, valid, b) } == null) { fx.claim(); sel = emptyList(); toast.show("Recycled $n Shape${if (n == 1) "" else "s"} for +${Num.full(g)} Essence.") } }
+    }
     Box(Modifier.fillMaxSize().screenBackground(ZunoColors.surfaceBase, Glow(400f, 180f, 420f, 220f, Color(0xFF2A0F33)))) {
         DesignStage {
             ScreenHeader("Recycle", onBack, "Back", top = 10.dp) { CurrencyPill(Currency.Essence, s.wallet.essence, compact = false) }
@@ -259,7 +265,7 @@ fun RecycleScreen(onBack: () -> Unit, preselect: Long = 0) {
                 Box(Modifier.weight(1f))
                 ZButton("All Commons", { sel = list.filter { ShapeOps.recyclable(s, it) && it.genome.rarity == Rarity.Common }.map { it.id } }, kind = ButtonKind.Secondary, height = 36.dp, radius = 10.dp, fontSize = 12.sp)
                 ZButton("Clear", { sel = emptyList() }, kind = ButtonKind.Secondary, height = 36.dp, radius = 10.dp, fontSize = 12.sp)
-                ZButton("Recycle", { confirm = true }, height = 36.dp, radius = 10.dp, fontSize = 13.sp, glow = false, enabled = valid.isNotEmpty(), onDisabledClick = { toast.show("Select Shapes to recycle.") })
+                ZButton("Recycle", { if (askFirst) confirm = true else recycleNow() }, height = 36.dp, radius = 10.dp, fontSize = 13.sp, glow = false, enabled = valid.isNotEmpty(), onDisabledClick = { toast.show("Select Shapes to recycle.") })
             }
         }
         if (confirm) ZDialog({ confirm = false }, width = 360.dp) {
@@ -269,8 +275,7 @@ fun RecycleScreen(onBack: () -> Unit, preselect: Long = 0) {
                 ZButton("Cancel", { confirm = false }, Modifier.weight(1f), kind = ButtonKind.Secondary, fontSize = 14.sp)
                 ZButton("Recycle", {
                     confirm = false
-                    val n = valid.size; val g = gain
-                    scope.launch { if (applyOp(app) { ShapeOps.recycle(it, valid, b) } == null) { fx.claim(); sel = emptyList(); toast.show("Recycled $n Shapes for +${Num.full(g)} Essence.") } }
+                    recycleNow()
                 }, Modifier.weight(1f), kind = ButtonKind.Alert, fontSize = 14.sp, glow = false)
             }
         }

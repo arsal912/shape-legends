@@ -102,6 +102,16 @@ fun TeamScreen(mode: String, key: String, onBack: () -> Unit, onStart: (() -> Un
         val ids = next.filter { it >= 0 }
         if (ids.isNotEmpty()) scope.launch { app.store.update { GameLogic.setTeam(it, ids, preset) } }
     }
+    // "Auto-pick team before battles": fill the best team for this fight once on arrival.
+    val autoPick = com.zunogen.shapelegends.feature.common.settingsState().value.autoTeam
+    var autoDone by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(Unit) {
+        if (autoPick && onStart != null && !autoDone) {
+            autoDone = true
+            val ids = GameLogic.autoTeam(s, info?.enemies.orEmpty(), b)
+            if (ids.isNotEmpty()) commit(List(3) { i -> ids.getOrElse(i) { -1L } })
+        }
+    }
     val chosen = slots.mapNotNull { id -> s.shape(id) }
     val power = chosen.sumOf { it.power(b) }
     Box(Modifier.fillMaxSize().screenBackground(ZunoColors.surfaceBase, Glow(270f, 130f, 420f, 200f, Color(0xFF1E1A52)))) {
