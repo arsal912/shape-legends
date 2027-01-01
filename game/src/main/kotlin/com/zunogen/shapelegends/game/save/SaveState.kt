@@ -47,6 +47,9 @@ data class SaveState(
     /** Exactly-once ledger. Bounded: time-keyed ids expire, see [Claims]. */
     val claims: List<String> = emptyList(),
     val pendingBattle: PendingBattle? = null,
+    /** Shapes from the latest Forge pull (S52) and the latest Fusion child (S54). */
+    val lastForged: List<Long> = emptyList(),
+    val lastFused: Long = 0,
     val lastResult: BattleRecord? = null,
     val clock: ClockState = ClockState(),
 ) {

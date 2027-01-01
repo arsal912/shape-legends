@@ -34,6 +34,13 @@ import com.zunogen.shapelegends.feature.home.HomeNav
 import com.zunogen.shapelegends.feature.home.HomeScreen
 import com.zunogen.shapelegends.ftueNext
 import com.zunogen.shapelegends.ui.components.Toaster
+import com.zunogen.shapelegends.feature.shapes.AscendScreen
+import com.zunogen.shapelegends.feature.shapes.CollectionScreen
+import com.zunogen.shapelegends.feature.shapes.ShapeDetailScreen
+import com.zunogen.shapelegends.feature.shapes.ShapeLevelUpScreen
+import com.zunogen.shapelegends.feature.shapes.ShapeNav
+import com.zunogen.shapelegends.feature.shapes.SkillsScreen
+import com.zunogen.shapelegends.feature.shapes.SkinsScreen
 
 /** Single-activity navigation graph. Every design screen ID maps to one route. */
 @Composable
@@ -45,7 +52,7 @@ fun AppNavGraph(nav: NavHostController, app: AppContainer, activity: Activity, t
         private fun last() = app.store.current.lastResult
         override fun home() = home()
         override fun replay() { last()?.let { nav.navigate(S24Versus(it.mode, it.key)) { popUpTo(S10Home) } } }
-        override fun upgrade(shapeId: Long) = soon("Shape upgrades")
+        override fun upgrade(shapeId: Long) { nav.navigate(S41ShapeDetail(shapeId)) }
         override fun next(stage: Long) { nav.navigate(S22StageDetail(stage)) { popUpTo(S10Home) } }
         override fun levelUp() { nav.navigate(S36LevelUp) }
         override fun editTeam() { last()?.let { nav.navigate(S23Team(it.mode, it.key)) { popUpTo(S10Home) } } }
@@ -84,7 +91,7 @@ fun AppNavGraph(nav: NavHostController, app: AppContainer, activity: Activity, t
                 override fun daily() = soon("Daily rewards")
                 override fun inbox() = soon("Inbox")
                 override fun shop() = soon("Shop")
-                override fun collection() = soon("Shapes")
+                override fun collection() = nav.navigate(S40Collection)
                 override fun team() = nav.navigate(S23Team())
                 override fun shapeLab() = soon("Shape Lab")
                 override fun season() = soon("Season")
@@ -143,6 +150,40 @@ fun AppNavGraph(nav: NavHostController, app: AppContainer, activity: Activity, t
             })
         }
         composable<S33Victory> { VictoryScreen(resultNav) }
+
+        // Shapes.
+        composable<S40Collection> {
+            CollectionScreen(onBack = { nav.popBackStack() }, onShape = { nav.navigate(S41ShapeDetail(it)) }, onShapedex = { soon("Shapedex") }, onRecycle = { soon("Recycle") })
+        }
+        composable<S41ShapeDetail> { e ->
+            val r = e.toRoute<S41ShapeDetail>()
+            ShapeDetailScreen(r.id, object : ShapeNav {
+                override fun back() { nav.popBackStack() }
+                override fun levelUp(id: Long) = nav.navigate(S42ShapeLevelUp(id))
+                override fun ascend(id: Long) = nav.navigate(S43Ascend(id))
+                override fun skills(id: Long, slot: Int) = nav.navigate(S44Skills(id, slot))
+                override fun skins(id: Long) = nav.navigate(S45Skins(id))
+                override fun compare(a: Long, b: Long) = soon("Compare")
+                override fun recycle() = soon("Recycle")
+                override fun open(id: Long) = nav.navigate(S41ShapeDetail(id)) { popUpTo(S41ShapeDetail(r.id)) { inclusive = true } }
+            })
+        }
+        composable<S42ShapeLevelUp> { e ->
+            val r = e.toRoute<S42ShapeLevelUp>()
+            ShapeLevelUpScreen(r.id, onBack = { nav.popBackStack() }, onAscend = { nav.navigate(S43Ascend(r.id)) }, onCoins = { soon("Coin sources") })
+        }
+        composable<S43Ascend> { e ->
+            val r = e.toRoute<S43Ascend>()
+            AscendScreen(r.id, onBack = { nav.popBackStack() }, onRecycle = { soon("Recycle") })
+        }
+        composable<S44Skills> { e ->
+            val r = e.toRoute<S44Skills>()
+            SkillsScreen(r.id, r.slot, onBack = { nav.popBackStack() }, onAscend = { nav.navigate(S43Ascend(r.id)) })
+        }
+        composable<S45Skins> { e ->
+            val r = e.toRoute<S45Skins>()
+            SkinsScreen(r.id, onBack = { nav.popBackStack() }, onAscend = { nav.navigate(S43Ascend(r.id)) })
+        }
         composable<S34Defeat> { DefeatScreen(resultNav) }
         composable<S35TimeUp> { TimeUpScreen(resultNav) }
         composable<S36LevelUp> { LevelUpScreen { nav.popBackStack() } }

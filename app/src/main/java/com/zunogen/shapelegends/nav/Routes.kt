@@ -32,7 +32,7 @@ import kotlinx.serialization.Serializable
 @Serializable data class S41ShapeDetail(val id: Long)
 @Serializable data class S42ShapeLevelUp(val id: Long)
 @Serializable data class S43Ascend(val id: Long)
-@Serializable data class S44Skills(val id: Long)
+@Serializable data class S44Skills(val id: Long, val slot: Int = 0)
 @Serializable data class S45Skins(val id: Long)
 @Serializable object S46Shapedex
 @Serializable data class S47Compare(val a: Long, val b: Long)
