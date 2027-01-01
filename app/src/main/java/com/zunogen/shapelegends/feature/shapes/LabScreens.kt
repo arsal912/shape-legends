@@ -205,6 +205,7 @@ fun ForgeScreen(nav: LabNav) {
     val day = app.time.localDay()
     val free = ShapeOps.freeForgeAvailable(s, day)
     fun go(count: Int, isFree: Boolean) = scope.launch {
+        if (isFree && !app.clockOk()) { toast.show(com.zunogen.shapelegends.AppContainer.CLOCK_MESSAGE); return@launch }
         val r = applyOp(app) { ShapeOps.forge(it, count, isFree, day, app.time.weekKey(), app.time.now(), b) }
         when (r) {
             null -> { fx.confirm(); app.audio.play(Cue.ForgeCharge); nav.reveal(count) }

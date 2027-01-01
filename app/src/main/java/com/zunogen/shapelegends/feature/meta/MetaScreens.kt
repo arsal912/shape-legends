@@ -124,6 +124,7 @@ fun DailyLoginScreen(nav: MetaNav) {
     val s = saveState() ?: return
     val b = app.balance
     val fx = LocalFeedback.current
+    val toast = LocalToaster.current
     val scope = rememberCoroutineScope()
     val day = app.time.localDay(); val week = DailyLogin.cycleStart(day, app.time.dayOf(s.createdAt))
     val states = DailyLogin.states(s, day, week)
@@ -174,8 +175,8 @@ fun DailyLoginScreen(nav: MetaNav) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     Text("Come back every day. Day 7 is an Epic chest, then the calendar starts again.", Modifier.weight(1f), fontFamily = Rubik, fontSize = 12.sp, color = ZunoColors.textSecondary)
                     if (can) ZButton("CLAIM DAY ${today + 1}", {
-                        fx.claim()
-                        scope.launch { app.store.claim("login:$day") { DailyLogin.claim(it, day, week, b) } }
+                        if (!app.clockOk()) { fx.error(); toast.show(com.zunogen.shapelegends.AppContainer.CLOCK_MESSAGE) }
+                        else { fx.claim(); scope.launch { app.store.claim("login:$day") { DailyLogin.claim(it, day, week, b) } } }
                     }, Modifier.width(220.dp), kind = ButtonKind.Reward, height = 48.dp, fontSize = 18.sp, display = true, glow = false)
                     else ZButton("Done · see you tomorrow", nav::back, Modifier.width(220.dp), height = 48.dp, fontSize = 14.sp, glow = false)
                 }
@@ -421,7 +422,8 @@ fun ShopScreen(nav: MetaNav) {
             Column(Modifier.offset(24.dp, 64.dp).width(180.dp).height(284.dp).clip(fc).background(Brush.verticalGradient(0f to Color(0xFF3A2A08), 0.7f to ZunoColors.surfaceRaised))
                 .border(2.dp, if (freeReady) ZunoColors.feedbackReward else Color.White.copy(alpha = 0.14f), fc)
                 .pressable(label = if (freeReady) "Free chest, ready to open" else "Free chest, opens in ${Num.timer((s.shop.freeChestAt - now) / 1000)}") {
-                    if (freeReady) scope.launch { app.store.update { Shop.takeFreeChest(it, app.time.now(), b) ?: it }; nav.chest("free") }
+                    if (freeReady && !app.clockOk()) toast.show(com.zunogen.shapelegends.AppContainer.CLOCK_MESSAGE)
+                    else if (freeReady) scope.launch { app.store.update { Shop.takeFreeChest(it, app.time.now(), b) ?: it }; nav.chest("free") }
                     else toast.show("A new free chest every ${b.economy.freeChestHours} hours.")
                 }.padding(14.dp),
                 horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {

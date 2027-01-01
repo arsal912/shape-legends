@@ -10,15 +10,19 @@ import java.time.ZoneId
  * about 48 hours beyond elapsed time, marks time as untrusted until it is consistent again.
  * Untrusted time only pauses time-based rewards; it never removes progress.
  */
-class SystemTime : TimeSource {
-    private val startWall = System.currentTimeMillis()
-    private val startElapsed = SystemClock.elapsedRealtime()
+class SystemTime(
+    private val wall: () -> Long = System::currentTimeMillis,
+    private val elapsed: () -> Long = SystemClock::elapsedRealtime,
+    private val zoneOf: () -> ZoneId = ZoneId::systemDefault,
+) : TimeSource {
+    private val startWall = wall()
+    private val startElapsed = elapsed()
 
-    override fun now(): Long = System.currentTimeMillis()
-    override fun zone(): ZoneId = ZoneId.systemDefault()
+    override fun now(): Long = wall()
+    override fun zone(): ZoneId = zoneOf()
 
     /** Wall time predicted from elapsed real time since launch. */
-    private fun expected(): Long = startWall + (SystemClock.elapsedRealtime() - startElapsed)
+    private fun expected(): Long = startWall + (elapsed() - startElapsed)
 
     /** True when wall time is consistent with elapsed time and with the last trusted time on disk. */
     fun trusted(lastTrustedWall: Long): Boolean {

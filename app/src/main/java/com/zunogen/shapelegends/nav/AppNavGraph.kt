@@ -229,6 +229,7 @@ fun AppNavGraph(nav: NavHostController, app: AppContainer, activity: Activity, t
                 if (st == null) return@LaunchedEffect
                 // Season rollover first (S74 then S75), then feature announcements.
                 app.store.update { com.zunogen.shapelegends.game.save.SeasonLogic.sync(it, app.time.localDay(), app.time.now(), app.balance) }
+                app.markClockTrusted()
                 val cur = app.store.current
                 when {
                     cur.season.pendingEnd >= 0 && cur.lastSeason != null -> nav.navigate(S74SeasonEnd)
