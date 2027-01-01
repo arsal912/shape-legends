@@ -174,6 +174,7 @@ class Battle(val setup: BattleSetup, val b: Balance) {
                     if (f.skillTick > 16) f.move = MoveId.L1
                 } else if (input.attack) {
                     f.move = MoveId.AirAtk; f.skillTick = 0; f.moveHit = false
+                    events.push(EventType.Attack, f.side, f.x, f.y, extra = 0)
                 }
                 if (input.moveX != 0) f.vx = (input.moveX * walkSpeed(f) * 0.85).toInt()
             }
@@ -232,6 +233,7 @@ class Battle(val setup: BattleSetup, val b: Balance) {
         f.move = m; f.moveHit = false; f.chainQueued = false
         f.comboStep = when (m) { MoveId.L1 -> 1; MoveId.L2 -> 2; MoveId.L3 -> 3; MoveId.Fin -> 4; else -> 0 }
         f.vx = 0
+        events.push(EventType.Attack, f.side, f.x, f.height / 2, extra = if (m == MoveId.Fin || m == MoveId.Entry) 1 else 0)
     }
 
     private fun updateAttack(f: Fighter, input: Input) {

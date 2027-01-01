@@ -1,7 +1,7 @@
 package com.zunogen.shapelegends.game.engine
 
 /** What the renderer and audio should react to. Stored in a preallocated ring, no per-frame allocation. */
-enum class EventType { Hit, Crit, Blocked, PerfectGuard, Ko, Skill, UltimateStart, UltimateHit, Tag, Status, Heal, Projectile, Whiff, Land, Dash, Jump, TimeUp, RoundEnd, Shield, Counter }
+enum class EventType { Attack, Hit, Crit, Blocked, PerfectGuard, Ko, Skill, UltimateStart, UltimateHit, Tag, Status, Heal, Projectile, Whiff, Land, Dash, Jump, TimeUp, RoundEnd, Shield, Counter }
 
 class EventRing(capacity: Int = 256) {
     val type = arrayOfNulls<EventType>(capacity)

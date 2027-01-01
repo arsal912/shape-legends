@@ -57,6 +57,8 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.zunogen.shapelegends.Haptics
+import com.zunogen.shapelegends.audio.Cue
+import com.zunogen.shapelegends.audio.MusicTrack
 import com.zunogen.shapelegends.LocalApp
 import com.zunogen.shapelegends.data.GraphicsQuality
 import com.zunogen.shapelegends.feature.common.Derived
@@ -105,7 +107,29 @@ fun BattleScreen(mode: String, key: String, nav: BattleNav) {
         val plan = BattlePlans.build(app, s, mode, key, BattlePlans.newSeed(s, id))
         val q = when (settings.graphics) { GraphicsQuality.Low -> 0; GraphicsQuality.Medium -> 1; GraphicsQuality.High -> 2; GraphicsQuality.Auto -> when (settings.resolvedGraphics) { GraphicsQuality.Low -> 0; GraphicsQuality.High -> 2; else -> 1 } }
         val fx = object : BattleFx {
-            override fun onEvent(type: EventType, side: Int, amount: Long, element: Int) {
+            override fun onEvent(type: EventType, side: Int, amount: Long, element: Int, extra: Int, pan: Float) {
+                val a = app.audio
+                when (type) {
+                    EventType.Attack -> a.play(if (extra == 1) Cue.SwingHeavy else Cue.SwingLight, pitch = 0.95f + (amount % 7) * 0.02f, pan = pan)
+                    EventType.Hit -> a.play(if (extra >= 4) Cue.HitHeavy else Cue.HitLight, pitch = 0.92f + (extra % 5) * 0.04f, pan = pan)
+                    EventType.Crit, EventType.Counter -> a.play(Cue.HitCrit, pan = pan)
+                    EventType.UltimateHit -> a.play(Cue.UltHit, pan = pan)
+                    EventType.Blocked -> a.play(Cue.Block, pan = pan)
+                    EventType.PerfectGuard -> a.play(Cue.PerfectGuard, pan = pan)
+                    EventType.Ko -> a.play(Cue.Ko, pan = pan)
+                    EventType.Skill -> a.play(Cue.skill(element), pan = pan)
+                    EventType.UltimateStart -> { a.play(Cue.UltCharge); a.duckMusic(true); scope.launch { delay(1300); a.duckMusic(false) } }
+                    EventType.Tag -> a.play(Cue.Tag, pan = pan)
+                    EventType.Projectile -> a.play(Cue.Projectile, pan = pan)
+                    EventType.Jump -> a.play(Cue.Jump, pan = pan)
+                    EventType.Land -> a.play(Cue.Land, pan = pan, gain = 0.6f)
+                    EventType.Dash -> a.play(Cue.Dash, pan = pan)
+                    EventType.Heal -> a.play(Cue.Heal, pan = pan)
+                    EventType.Shield -> a.play(Cue.Shield, pan = pan)
+                    EventType.Status -> a.play(Cue.Status, pan = pan)
+                    EventType.TimeUp -> a.play(Cue.TimeUp)
+                    else -> Unit
+                }
                 when (type) {
                     EventType.Ko, EventType.UltimateStart -> app.haptics.play(Haptics.Level.Heavy)
                     EventType.PerfectGuard -> app.haptics.play(Haptics.Level.Medium)
@@ -116,6 +140,7 @@ fun BattleScreen(mode: String, key: String, nav: BattleNav) {
             }
         }
         session = BattleSession(plan, id, context.applicationContext, app.balance, RenderOptions(q, settings.screenShake, settings.reduceMotion, settings.damageNumbers, settings.colorblind), settings.fps, fx)
+        app.audio.music(if (plan.stage?.boss == true) MusicTrack.Boss else MusicTrack.Battle)
     }
     val sess = session ?: run { Box(Modifier.fillMaxSize().background(ZunoColors.surfaceNight)); return }
 
@@ -136,11 +161,13 @@ fun BattleScreen(mode: String, key: String, nav: BattleNav) {
     }
     // Watch for the end of the battle and the Ultimate cinematic.
     LaunchedEffect(sess) {
+        var lastTick = -1
         val f = HudFrame()
         while (true) {
             withFrameNanos { }
             sess.readHud(f)
             ultOn = if (f.freeze > 0) f.freezeSide else -1
+            if (f.timer in 1..10 && f.timer != lastTick && sess.plan.setup.timeLimit > 0) { lastTick = f.timer; app.audio.play(Cue.Tick) }
             if (f.outcome != Outcome.None && ended == null) {
                 timeUp = sess.battle.limitTicks > 0 && sess.battle.tick >= sess.battle.limitTicks
                 delay(1400)
@@ -161,6 +188,8 @@ fun BattleScreen(mode: String, key: String, nav: BattleNav) {
                     }
                 }
                 sess.resultApplied = true
+                app.audio.music(null)
+                app.audio.play(if (f.outcome == Outcome.Win) Cue.JingleVictory else Cue.JingleDefeat)
                 ended = f.outcome
                 sess.paused = true
                 break

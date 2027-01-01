@@ -28,7 +28,7 @@ class RenderOptions(val quality: Int, val shake: Boolean, val reduceMotion: Bool
 
 /** Sound/haptic hooks for battle events (implemented by the audio layer). */
 interface BattleFx {
-    fun onEvent(type: EventType, side: Int, amount: Long, element: Int)
+    fun onEvent(type: EventType, side: Int, amount: Long, element: Int, extra: Int, pan: Float)
 }
 
 /**
@@ -371,7 +371,7 @@ class BattleRenderer(
             val y = sy(ev.y[i].toFloat()) / px
             val el = ev.element[i]
             val col = if (el >= 0) elementColor[el] else Color.WHITE
-            fx?.onEvent(t, ev.side[i], ev.amount[i], el)
+            fx?.onEvent(t, ev.side[i], ev.amount[i], el, ev.extra[i], ((x - camX) / (viewWdp / 2)).coerceIn(-1f, 1f) * 0.6f)
             when (t) {
                 EventType.Hit, EventType.Crit, EventType.UltimateHit -> {
                     burst(x, y - 20f, if (t == EventType.Hit) 8 else 16, col, shapeFor(el))

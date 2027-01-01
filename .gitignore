@@ -21,3 +21,5 @@ keystore.properties
 # Kotlin / misc
 .kotlin/
 *.log
+# Python
+__pycache__/

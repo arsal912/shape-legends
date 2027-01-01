@@ -30,4 +30,13 @@ class AppContainer(val app: Application) {
     val store = GameStore(app, balance, time)
     val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     val haptics = Haptics(app) { store.settings.value.haptics }
+    val audio = com.zunogen.shapelegends.audio.AudioEngine(app) { store.settings.value }
+
+    init {
+        // Music and sound pause whenever the whole app leaves the screen.
+        androidx.lifecycle.ProcessLifecycleOwner.get().lifecycle.addObserver(object : androidx.lifecycle.DefaultLifecycleObserver {
+            override fun onStart(owner: androidx.lifecycle.LifecycleOwner) { audio.onForeground() }
+            override fun onStop(owner: androidx.lifecycle.LifecycleOwner) { audio.onBackground() }
+        })
+    }
 }

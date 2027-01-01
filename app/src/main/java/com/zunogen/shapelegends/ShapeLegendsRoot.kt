@@ -39,6 +39,10 @@ import com.zunogen.shapelegends.battle.BattleScreen
 import com.zunogen.shapelegends.battle.Modes
 import com.zunogen.shapelegends.feature.ftue.TutorialDoneScreen
 import androidx.navigation.toRoute
+import com.zunogen.shapelegends.audio.Cue
+import com.zunogen.shapelegends.audio.MusicTrack
+import androidx.compose.runtime.LaunchedEffect
+import androidx.navigation.compose.currentBackStackEntryAsState
 import com.zunogen.shapelegends.ui.components.LocalFeedback
 import com.zunogen.shapelegends.ui.components.LocalToaster
 import com.zunogen.shapelegends.ui.components.Toaster
@@ -64,11 +68,11 @@ fun ShapeLegendsRoot(app: AppContainer, activity: Activity) {
     val toaster = remember { Toaster() }
     val feedback = remember {
         object : UiFeedback {
-            override fun tap() = app.haptics.play(Haptics.Level.Light)
-            override fun confirm() = app.haptics.play(Haptics.Level.Light)
-            override fun claim() = app.haptics.play(Haptics.Level.Medium)
-            override fun error() = app.haptics.play(Haptics.Level.Light)
-            override fun toggle() = app.haptics.play(Haptics.Level.Light)
+            override fun tap() { app.audio.play(Cue.UiTap); app.haptics.play(Haptics.Level.Light) }
+            override fun confirm() { app.audio.play(Cue.UiConfirm); app.haptics.play(Haptics.Level.Light) }
+            override fun claim() { app.audio.play(Cue.Claim); app.haptics.play(Haptics.Level.Medium) }
+            override fun error() { app.audio.play(Cue.UiError); app.haptics.play(Haptics.Level.Light) }
+            override fun toggle() { app.audio.play(Cue.UiToggle); app.haptics.play(Haptics.Level.Light) }
         }
     }
     ZunoTheme {
@@ -82,6 +86,18 @@ fun ShapeLegendsRoot(app: AppContainer, activity: Activity) {
                 DesignFrame(textScale = if (settings.largerText) 1.2f else 1f) {
                     val nav = rememberNavController()
                     AppNavHost(nav, app, activity, toaster)
+                    // Music follows the screen: battle tracks in battle, the menu theme elsewhere.
+                    val entry by nav.currentBackStackEntryAsState()
+                    val route = entry?.destination?.route ?: ""
+                    LaunchedEffect(route) {
+                        // Battle screens pick their own track; the tutorial plays the battle theme.
+                        when {
+                            route.isEmpty() || route.contains("S01Splash") -> Unit
+                            route.contains("S30Battle") -> Unit
+                            route.contains("S06Tutorial") -> app.audio.music(MusicTrack.Battle)
+                            else -> app.audio.music(MusicTrack.Menu)
+                        }
+                    }
                     Box(Modifier.fillMaxSize()) { ToastHost(toaster) }
                 }
             }
