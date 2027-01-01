@@ -145,7 +145,7 @@
         "slotExpansion": 10,
         "slotExpansionGems": 400,
         "forgeCoreCost": 1,
-        "forgeTenCoreCost": 10,
+        "forgeTenCoreCost": 9,
         "gemsToCoinsGems": 100,
         "gemsToCoinsCoins": 10000,
         "gemsToCoresGems": 150,
@@ -343,7 +343,7 @@
     "fusion": {
         "mutationChance": 0.1,
         "sameRarityUpChance": 0.25,
-        "coinCostPerRank": 2000
+        "coinCost": 5000
     },
     "features": {
         "team": 1,

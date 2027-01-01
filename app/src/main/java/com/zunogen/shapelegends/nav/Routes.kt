@@ -36,7 +36,7 @@ import kotlinx.serialization.Serializable
 @Serializable data class S45Skins(val id: Long)
 @Serializable object S46Shapedex
 @Serializable data class S47Compare(val a: Long, val b: Long)
-@Serializable object S48Recycle
+@Serializable data class S48Recycle(val preselect: Long = 0)
 @Serializable object S50ShapeLab
 @Serializable object S51Forge
 @Serializable data class S52ForgeReveal(val count: Int)

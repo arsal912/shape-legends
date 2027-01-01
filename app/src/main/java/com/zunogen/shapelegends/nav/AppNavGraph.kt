@@ -35,6 +35,16 @@ import com.zunogen.shapelegends.feature.home.HomeScreen
 import com.zunogen.shapelegends.ftueNext
 import com.zunogen.shapelegends.ui.components.Toaster
 import com.zunogen.shapelegends.feature.shapes.AscendScreen
+import com.zunogen.shapelegends.feature.shapes.CompareScreen
+import com.zunogen.shapelegends.feature.shapes.ForgeRevealScreen
+import com.zunogen.shapelegends.feature.shapes.ForgeScreen
+import com.zunogen.shapelegends.feature.shapes.FusionResultScreen
+import com.zunogen.shapelegends.feature.shapes.FusionScreen
+import com.zunogen.shapelegends.feature.shapes.LabNav
+import com.zunogen.shapelegends.feature.shapes.OddsScreen
+import com.zunogen.shapelegends.feature.shapes.RecycleScreen
+import com.zunogen.shapelegends.feature.shapes.ShapeLabScreen
+import com.zunogen.shapelegends.feature.shapes.ShapedexScreen
 import com.zunogen.shapelegends.feature.shapes.CollectionScreen
 import com.zunogen.shapelegends.feature.shapes.ShapeDetailScreen
 import com.zunogen.shapelegends.feature.shapes.ShapeLevelUpScreen
@@ -59,6 +69,18 @@ fun AppNavGraph(nav: NavHostController, app: AppContainer, activity: Activity, t
         override fun howToPlay() = soon("How to play")
         override fun defeatTips() { nav.navigate(S34Defeat) { popUpTo(S10Home) } }
         override fun victory() { nav.navigate(S33Victory) { popUpTo(S10Home) } }
+    }
+
+    val labNav = object : LabNav {
+        override fun back() { nav.popBackStack() }
+        override fun forge() { nav.navigate(S51Forge) { popUpTo(S50ShapeLab) } }
+        override fun fusion() { nav.navigate(S53Fusion) { popUpTo(S50ShapeLab) } }
+        override fun odds(tab: String) { nav.navigate(S55Odds(tab)) }
+        override fun reveal(count: Int) { nav.navigate(S52ForgeReveal(count)) }
+        override fun shape(id: Long) { nav.navigate(S41ShapeDetail(id)) }
+        override fun collection() { nav.navigate(S40Collection) { popUpTo(S10Home) } }
+        override fun fusionResult() { nav.navigate(S54FusionResult) { popUpTo(S53Fusion) { inclusive = true } } }
+        override fun cores() = soon("Forge Core sources")
     }
 
     NavHost(
@@ -93,7 +115,7 @@ fun AppNavGraph(nav: NavHostController, app: AppContainer, activity: Activity, t
                 override fun shop() = soon("Shop")
                 override fun collection() = nav.navigate(S40Collection)
                 override fun team() = nav.navigate(S23Team())
-                override fun shapeLab() = soon("Shape Lab")
+                override fun shapeLab() = nav.navigate(S50ShapeLab)
                 override fun season() = soon("Season")
                 override fun campaign() = nav.navigate(S20WorldMap)
                 override fun tower() = soon("Tower")
@@ -153,7 +175,7 @@ fun AppNavGraph(nav: NavHostController, app: AppContainer, activity: Activity, t
 
         // Shapes.
         composable<S40Collection> {
-            CollectionScreen(onBack = { nav.popBackStack() }, onShape = { nav.navigate(S41ShapeDetail(it)) }, onShapedex = { soon("Shapedex") }, onRecycle = { soon("Recycle") })
+            CollectionScreen(onBack = { nav.popBackStack() }, onShape = { nav.navigate(S41ShapeDetail(it)) }, onShapedex = { nav.navigate(S46Shapedex) }, onRecycle = { nav.navigate(S48Recycle()) })
         }
         composable<S41ShapeDetail> { e ->
             val r = e.toRoute<S41ShapeDetail>()
@@ -163,18 +185,30 @@ fun AppNavGraph(nav: NavHostController, app: AppContainer, activity: Activity, t
                 override fun ascend(id: Long) = nav.navigate(S43Ascend(id))
                 override fun skills(id: Long, slot: Int) = nav.navigate(S44Skills(id, slot))
                 override fun skins(id: Long) = nav.navigate(S45Skins(id))
-                override fun compare(a: Long, b: Long) = soon("Compare")
-                override fun recycle() = soon("Recycle")
+                override fun compare(a: Long, b: Long) = nav.navigate(S47Compare(a, b))
+                override fun recycle() = nav.navigate(S48Recycle(r.id))
                 override fun open(id: Long) = nav.navigate(S41ShapeDetail(id)) { popUpTo(S41ShapeDetail(r.id)) { inclusive = true } }
             })
         }
+        composable<S46Shapedex> { ShapedexScreen { nav.popBackStack() } }
+        composable<S47Compare> { e ->
+            val r = e.toRoute<S47Compare>()
+            CompareScreen(r.a, r.b, onBack = { nav.popBackStack() }, onTeam = { nav.navigate(S23Team()) })
+        }
+        composable<S48Recycle> { e -> RecycleScreen({ nav.popBackStack() }, e.toRoute<S48Recycle>().preselect) }
+        composable<S50ShapeLab> { ShapeLabScreen(labNav) }
+        composable<S51Forge> { ForgeScreen(labNav) }
+        composable<S52ForgeReveal> { e -> ForgeRevealScreen(e.toRoute<S52ForgeReveal>().count, labNav) }
+        composable<S53Fusion> { FusionScreen(labNav) }
+        composable<S54FusionResult> { FusionResultScreen(labNav) }
+        composable<S55Odds> { e -> OddsScreen(e.toRoute<S55Odds>().tab) { nav.popBackStack() } }
         composable<S42ShapeLevelUp> { e ->
             val r = e.toRoute<S42ShapeLevelUp>()
             ShapeLevelUpScreen(r.id, onBack = { nav.popBackStack() }, onAscend = { nav.navigate(S43Ascend(r.id)) }, onCoins = { soon("Coin sources") })
         }
         composable<S43Ascend> { e ->
             val r = e.toRoute<S43Ascend>()
-            AscendScreen(r.id, onBack = { nav.popBackStack() }, onRecycle = { soon("Recycle") })
+            AscendScreen(r.id, onBack = { nav.popBackStack() }, onRecycle = { nav.navigate(S48Recycle()) })
         }
         composable<S44Skills> { e ->
             val r = e.toRoute<S44Skills>()

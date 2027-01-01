@@ -127,7 +127,7 @@ data class EconomyBalance(
     val slotExpansion: Int = 10,
     val slotExpansionGems: Long = 400,
     val forgeCoreCost: Long = 1,
-    val forgeTenCoreCost: Long = 10,
+    val forgeTenCoreCost: Long = 9,
     val gemsToCoinsGems: Long = 100,
     val gemsToCoinsCoins: Long = 10_000,
     val gemsToCoresGems: Long = 150,
@@ -251,7 +251,7 @@ data class ForgeBalance(
 data class FusionBalance(
     val mutationChance: Double = 0.10,
     val sameRarityUpChance: Double = 0.25,
-    val coinCostPerRank: Long = 2_000,
+    val coinCost: Long = 5_000,
 )
 
 /** Where each feature unlocks, as a campaign stage index (0-based, stage 1-1 = 0). */

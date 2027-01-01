@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -78,12 +79,12 @@ fun ShapeFighterCard(genome: Genome, px: Dp, modifier: Modifier = Modifier, anim
         Spacer(Modifier.height(4.dp))
         val big = px >= 160.dp
         Text(
-            genome.name, fontFamily = RussoOne, fontSize = if (big) 22.sp else if (px >= 100.dp) 14.sp else 11.sp,
-            color = ZunoColors.textPrimary, textAlign = TextAlign.Center, maxLines = 1, overflow = TextOverflow.Ellipsis,
+            genome.name, Modifier.wrapContentWidth(unbounded = true), fontFamily = RussoOne, fontSize = if (big) 22.sp else if (px >= 100.dp) 14.sp else 11.sp,
+            color = ZunoColors.textPrimary, textAlign = TextAlign.Center, maxLines = 1, softWrap = false,
         )
         Text(
-            "${genome.epithet} · ${genome.rarity.label}", fontFamily = Rubik, fontSize = if (big) 13.sp else 11.sp,
-            color = genome.rarity.text(), textAlign = TextAlign.Center, maxLines = 2,
+            "${genome.epithet} · ${genome.rarity.label}", Modifier.wrapContentWidth(unbounded = true), fontFamily = Rubik, fontSize = if (big) 13.sp else 11.sp,
+            color = genome.rarity.text(), textAlign = TextAlign.Center, maxLines = 1, softWrap = false,
         )
     }
 }

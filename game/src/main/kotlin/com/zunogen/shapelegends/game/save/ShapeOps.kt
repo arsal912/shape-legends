@@ -143,8 +143,8 @@ object ShapeOps {
 
     // ---- Fusion ---------------------------------------------------------------------------------
 
-    fun fusionCost(a: OwnedShape, c: OwnedShape, b: Balance): Long =
-        b.fusion.coinCostPerRank * (maxOf(a.genome.rarity.ordinal, c.genome.rarity.ordinal) + 1)
+    @Suppress("UNUSED_PARAMETER")
+    fun fusionCost(a: OwnedShape, c: OwnedShape, b: Balance): Long = b.fusion.coinCost
 
     /** The probabilities S53 shows. */
     data class FusionOdds(val element: List<Pair<Element?, Double>>, val shapeClass: List<Pair<ShapeClass?, Double>>, val rarity: List<Pair<Rarity, Double>>, val bodies: List<String>)
@@ -218,6 +218,6 @@ object ShapeOps {
         if (x.profile.avatarShapeId == aId || x.profile.avatarShapeId == cId) x = x.copy(profile = x.profile.copy(avatarShapeId = 0))
         val (x2, shape) = GameLogic.addShape(x, child, now)
         val withStars = x2.copy(shapes = x2.shapes.map { if (it.id == shape.id) it.copy(stars = maxOf(a.stars, c.stars) / 2) else it })
-        return OpResult.Ok(withStars.copy(lastFused = shape.id))
+        return OpResult.Ok(withStars.copy(lastFused = shape.id, lastFusedParents = listOf(a.genome, c.genome)))
     }
 }

@@ -50,6 +50,7 @@ data class SaveState(
     /** Shapes from the latest Forge pull (S52) and the latest Fusion child (S54). */
     val lastForged: List<Long> = emptyList(),
     val lastFused: Long = 0,
+    val lastFusedParents: List<Genome> = emptyList(),
     val lastResult: BattleRecord? = null,
     val clock: ClockState = ClockState(),
 ) {
