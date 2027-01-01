@@ -15,4 +15,12 @@ dependencies {
 tasks.test {
     // Golden files produced by tools/procgen_golden.mjs from the design's JS reference.
     systemProperty("golden.dir", rootProject.file("game/src/test/resources/golden").absolutePath)
+    systemProperty("balance.asset", rootProject.file("app/src/main/assets/balance/balance_v1.json").absolutePath)
+}
+
+// Writes the default balance to the app's assets: ./gradlew :game:writeBalance
+tasks.register<JavaExec>("writeBalance") {
+    classpath = sourceSets["main"].runtimeClasspath
+    mainClass.set("com.zunogen.shapelegends.game.balance.WriteBalanceKt")
+    args(rootProject.file("app/src/main/assets/balance/balance_v1.json").absolutePath)
 }

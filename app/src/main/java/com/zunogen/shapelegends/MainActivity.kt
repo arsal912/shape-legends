@@ -4,28 +4,31 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material3.Text
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
-import com.zunogen.shapelegends.ui.theme.Zuno
-import com.zunogen.shapelegends.ui.theme.ZunoColors
-import com.zunogen.shapelegends.ui.theme.ZunoTheme
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.WindowInsetsControllerCompat
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         installSplashScreen()
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        setContent {
-            ZunoTheme {
-                Box(Modifier.fillMaxSize().background(ZunoColors.surfaceBase), contentAlignment = Alignment.Center) {
-                    Text("Shape Legends", style = Zuno.type.display, color = ZunoColors.textPrimary)
-                }
-            }
+        hideSystemBars()
+        val app = (application as ShapeLegendsApp).container
+        setContent { ShapeLegendsRoot(app, this) }
+    }
+
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        if (hasFocus) hideSystemBars()
+    }
+
+    /** Landscape game: system bars stay hidden; a swipe reveals them briefly. */
+    private fun hideSystemBars() {
+        WindowCompat.getInsetsController(window, window.decorView).apply {
+            systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+            hide(WindowInsetsCompat.Type.systemBars())
         }
     }
 }

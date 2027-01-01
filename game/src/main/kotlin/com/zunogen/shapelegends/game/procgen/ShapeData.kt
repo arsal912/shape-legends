@@ -11,16 +11,16 @@ import kotlin.math.sin
  * exact order of the JS reference because the genome stores indices into them.
  */
 object ShapeData {
-    internal fun c(cx: Double, cy: Double, r: Double): String =
+    fun c(cx: Double, cy: Double, r: Double): String =
         "M${jsNum(cx - r)} ${jsNum(cy)} A${jsNum(r)} ${jsNum(r)} 0 1 0 ${jsNum(cx + r)} ${jsNum(cy)} " +
             "A${jsNum(r)} ${jsNum(r)} 0 1 0 ${jsNum(cx - r)} ${jsNum(cy)} Z "
 
-    internal fun c(cx: Number, cy: Number, r: Number) = c(cx.toDouble(), cy.toDouble(), r.toDouble())
+    fun c(cx: Number, cy: Number, r: Number) = c(cx.toDouble(), cy.toDouble(), r.toDouble())
 
     private fun r(x: Int, y: Int, w: Int, h: Int): String =
         "M$x $y L${x + w} $y L${x + w} ${y + h} L$x ${y + h} Z "
 
-    internal fun sp(cx: Number, cy: Number, r: Number): String {
+    fun sp(cx: Number, cy: Number, r: Number): String {
         val x = cx.toDouble(); val y = cy.toDouble(); val rr = r.toDouble()
         return "M${jsNum(x)} ${jsNum(y - rr)} Q${jsNum(x)} ${jsNum(y)} ${jsNum(x + rr)} ${jsNum(y)} " +
             "Q${jsNum(x)} ${jsNum(y)} ${jsNum(x)} ${jsNum(y + rr)} Q${jsNum(x)} ${jsNum(y)} ${jsNum(x - rr)} ${jsNum(y)} " +
