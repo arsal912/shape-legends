@@ -30,7 +30,15 @@ import com.zunogen.shapelegends.nav.S02Loading
 import com.zunogen.shapelegends.nav.S03Welcome
 import com.zunogen.shapelegends.nav.S04Starter
 import com.zunogen.shapelegends.nav.S05Name
+import com.zunogen.shapelegends.nav.S06Tutorial
+import com.zunogen.shapelegends.nav.S07TutorialDone
 import com.zunogen.shapelegends.nav.S10Home
+import com.zunogen.shapelegends.nav.S30Battle
+import com.zunogen.shapelegends.battle.BattleNav
+import com.zunogen.shapelegends.battle.BattleScreen
+import com.zunogen.shapelegends.battle.Modes
+import com.zunogen.shapelegends.feature.ftue.TutorialDoneScreen
+import androidx.navigation.toRoute
 import com.zunogen.shapelegends.ui.components.LocalFeedback
 import com.zunogen.shapelegends.ui.components.LocalToaster
 import com.zunogen.shapelegends.ui.components.Toaster
@@ -45,6 +53,8 @@ import com.zunogen.shapelegends.ui.theme.ZunoTheme
 fun ftueNext(s: SaveState): Any = when {
     !s.ftue.starterChosen -> S03Welcome
     !s.ftue.named -> S05Name
+    !s.ftue.tutorialDone && !s.ftue.tutorialSkipped -> S06Tutorial
+    "ftue:rewards" !in s.claims -> S07TutorialDone
     else -> S10Home
 }
 
@@ -98,6 +108,26 @@ private fun AppNavHost(nav: NavHostController, app: AppContainer, activity: Acti
         composable<S03Welcome> { WelcomeScreen { nav.navigate(S04Starter) } }
         composable<S04Starter> { StarterScreen { nav.navigate(S05Name) { popUpTo(S03Welcome) { inclusive = true } } } }
         composable<S05Name> { NameScreen { nav.navigate(ftueNext(app.store.current)) { popUpTo(0) { inclusive = true } } } }
+        composable<S06Tutorial> {
+            BattleScreen(Modes.TUTORIAL, "0", object : BattleNav {
+                override fun results(outcome: String, timeUp: Boolean) = Unit
+                override fun replay() = Unit
+                override fun home() = Unit
+                override fun settings() = Unit
+                override fun tutorialDone() { nav.navigate(S07TutorialDone) { popUpTo(0) { inclusive = true } } }
+            })
+        }
+        composable<S07TutorialDone> { TutorialDoneScreen { nav.navigate(S10Home) { popUpTo(0) { inclusive = true } } } }
+        composable<S30Battle> { entry ->
+            val r = entry.toRoute<S30Battle>()
+            BattleScreen(r.mode, r.key, object : BattleNav {
+                override fun results(outcome: String, timeUp: Boolean) { nav.popBackStack(S10Home, false) }
+                override fun replay() { nav.navigate(S30Battle(r.mode, r.key)) { popUpTo(S10Home) } }
+                override fun home() { nav.popBackStack(S10Home, false) }
+                override fun settings() = toaster.show("Settings arrives in the next build.")
+                override fun tutorialDone() = Unit
+            })
+        }
         composable<S10Home> {
             HomeScreen(object : HomeNav {
                 private fun soon(what: String) = toaster.show("$what arrives in the next build.")
@@ -116,7 +146,7 @@ private fun AppNavHost(nav: NavHostController, app: AppContainer, activity: Acti
                 override fun tower() = soon("Tower")
                 override fun arena() = soon("Arena")
                 override fun challenges() = soon("Challenges")
-                override fun battle(stage: Long) = soon("Battle")
+                override fun battle(stage: Long) = nav.navigate(S30Battle(Modes.CAMPAIGN, stage.toString()))
                 override fun exit() = activity.finish()
             })
         }

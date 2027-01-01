@@ -145,7 +145,8 @@ object StageGenerator {
             else -> 1 + r.nextInt(2)
         }
         val mods = Modifiers.roll(modCount, Modifiers.CAMPAIGN_POOL, { r.nextInt(it) }, { element })
-        val diff = (0.2 + index / 160.0).coerceAtMost(0.9) + if (boss) 0.1 else 0.0
+        // Gentle start: the first chapter barely guards; difficulty climbs with progress.
+        val diff = (0.04 + index / 120.0).coerceAtMost(0.9) + if (boss) 0.1 else 0.0
         return StageSpec(
             index = index, chapter = chapter, inChapter = inCh, boss = boss,
             chapterName = Biomes.chapterName(chapter, salt), element = element,

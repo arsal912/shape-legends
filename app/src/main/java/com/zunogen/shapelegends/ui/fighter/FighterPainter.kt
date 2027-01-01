@@ -163,66 +163,17 @@ object FighterPainter {
             rotate(rig.rot, Offset.Zero)
             scale(rig.sx, rig.sy, Offset.Zero)
         }) {
-            // back accessory
-            look.back?.let { b ->
-                val fill = if (sil) FighterLook.SIL else look.key(b.fill)
-                rotate(b.rotate.toFloat(), Offset.Zero) {
-                    drawPath(look.backPath!!, fill, alpha = b.opacity.toFloat())
-                    drawPath(look.backPath, ink, alpha = b.opacity.toFloat(), style = STROKE_2)
-                }
-            }
+            drawBackPart(look, sil, ink)
             val w = look.weapon
-            if (w != null && !w.front) drawWeapon(look, rig, sil, ink)
-            // body
-            val bodyFill: Brush = if (sil) Brush.linearGradient(listOf(FighterLook.SIL, FighterLook.SIL)) else {
-                val bb = look.bodyBounds
-                Brush.linearGradient(listOf(look.c1, look.c2), start = Offset(bb.left, bb.top), end = Offset(bb.left + 0.35f * bb.width, bb.bottom))
-            }
-            drawPath(look.bodyPath, bodyFill)
-            if (!sil) {
-                clipPath(look.bodyPath) {
-                    look.patternPath?.let { drawPath(it, if (look.patternInk) look.ink else look.accent, alpha = if (look.patternInk) 0.18f else 0.3f) }
-                    rotate(-24f, Offset(-16f, -26f)) { drawPath(shine, Color.White, alpha = 0.22f) }
-                    drawPath(shade, look.ink, alpha = 0.16f)
-                }
-            }
-            drawPath(look.bodyPath, ink, style = STROKE_35)
-            // face
-            if (!sil) {
-                val face = look.face(rig.expression)
-                val fp = look.body.face
-                withTransform({ translate(fp[0].toFloat(), fp[1].toFloat()); scale(fp[2].toFloat(), fp[2].toFloat(), Offset.Zero) }) {
-                    face.b?.let {
-                        drawPath(it, face.bFill)
-                        if (face.bStroke) drawPath(it, look.ink, style = STROKE_15)
-                    }
-                    face.p?.let { drawPath(it, face.pFill) }
-                    drawPath(face.mouth, FighterLook.FACE)
-                }
-            }
-            // head accessory
-            val top = look.body.top
-            translate(top[0].toFloat(), top[1].toFloat()) {
-                drawPath(look.headPath, if (sil) FighterLook.SIL else look.accent)
-                drawPath(look.headPath, ink, style = STROKE_25)
-            }
-            // limbs: feet (squashed), then hands
-            val limbFill = if (sil) FighterLook.SIL else look.c1
+            if (w != null && !w.front) translate(rig.hands[2] + w.dx.toFloat(), rig.hands[3] + w.dy.toFloat()) { drawWeaponPart(look, sil, ink) }
+            drawCorePart(look, rig.expression, sil, ink)
             for (i in 0 until 2) {
-                translate(rig.feet[i * 2], rig.feet[i * 2 + 1]) {
-                    scale(1f, 0.72f, Offset.Zero) {
-                        drawPath(look.limbPath, limbFill)
-                        drawPath(look.limbPath, ink, style = STROKE_25)
-                    }
-                }
+                translate(rig.feet[i * 2], rig.feet[i * 2 + 1]) { scale(1f, 0.72f, Offset.Zero) { drawLimbPart(look, sil, ink) } }
             }
             for (i in 0 until 2) {
-                translate(rig.hands[i * 2], rig.hands[i * 2 + 1]) {
-                    drawPath(look.limbPath, limbFill)
-                    drawPath(look.limbPath, ink, style = STROKE_25)
-                }
+                translate(rig.hands[i * 2], rig.hands[i * 2 + 1]) { drawLimbPart(look, sil, ink) }
             }
-            if (w != null && w.front) drawWeapon(look, rig, sil, ink)
+            if (w != null && w.front) translate(rig.hands[2] + w.dx.toFloat(), rig.hands[3] + w.dy.toFloat()) { drawWeaponPart(look, sil, ink) }
         }
         if (!sil && look.rank >= 3) {
             val spots = if (look.rank == 4) MYTHIC_SPOTS else LEGEND_SPOTS
@@ -235,15 +186,65 @@ object FighterPainter {
         }
     }
 
-    private fun DrawScope.drawWeapon(look: FighterLook, rig: Rig, sil: Boolean, ink: Color) {
-        val w = look.weapon!!
-        withTransform({
-            translate(rig.hands[2] + w.dx.toFloat(), rig.hands[3] + w.dy.toFloat())
-            rotate(w.rot.toFloat(), Offset.Zero)
-        }) {
-            drawPath(look.weaponPath!!, if (sil) FighterLook.SIL else look.accent)
-            drawPath(look.weaponPath, ink, style = STROKE_25)
+    /** Back accessory around the root origin (its own rotation included). */
+    fun DrawScope.drawBackPart(look: FighterLook, sil: Boolean, ink: Color = look.ink) {
+        val b = look.back ?: return
+        val fill = if (sil) FighterLook.SIL else look.key(b.fill)
+        val line = if (sil) FighterLook.SIL else ink
+        rotate(b.rotate.toFloat(), Offset.Zero) {
+            drawPath(look.backPath!!, fill, alpha = b.opacity.toFloat())
+            drawPath(look.backPath, line, alpha = b.opacity.toFloat(), style = STROKE_2)
         }
+    }
+
+    /** Weapon with its grip at the origin. */
+    fun DrawScope.drawWeaponPart(look: FighterLook, sil: Boolean, ink: Color = look.ink) {
+        val w = look.weapon ?: return
+        rotate(w.rot.toFloat(), Offset.Zero) {
+            drawPath(look.weaponPath!!, if (sil) FighterLook.SIL else look.accent)
+            drawPath(look.weaponPath, if (sil) FighterLook.SIL else ink, style = STROKE_25)
+        }
+    }
+
+    /** Body (gradient, pattern, shine, shade, outline), face for [expression], and head accessory. */
+    fun DrawScope.drawCorePart(look: FighterLook, expression: Pose, sil: Boolean, ink: Color = look.ink) {
+        val line = if (sil) FighterLook.SIL else ink
+        val bodyFill: Brush = if (sil) Brush.linearGradient(listOf(FighterLook.SIL, FighterLook.SIL)) else {
+            val bb = look.bodyBounds
+            Brush.linearGradient(listOf(look.c1, look.c2), start = Offset(bb.left, bb.top), end = Offset(bb.left + 0.35f * bb.width, bb.bottom))
+        }
+        drawPath(look.bodyPath, bodyFill)
+        if (!sil) {
+            clipPath(look.bodyPath) {
+                look.patternPath?.let { drawPath(it, if (look.patternInk) look.ink else look.accent, alpha = if (look.patternInk) 0.18f else 0.3f) }
+                rotate(-24f, Offset(-16f, -26f)) { drawPath(shine, Color.White, alpha = 0.22f) }
+                drawPath(shade, look.ink, alpha = 0.16f)
+            }
+        }
+        drawPath(look.bodyPath, line, style = STROKE_35)
+        if (!sil) {
+            val face = look.face(expression)
+            val fp = look.body.face
+            withTransform({ translate(fp[0].toFloat(), fp[1].toFloat()); scale(fp[2].toFloat(), fp[2].toFloat(), Offset.Zero) }) {
+                face.b?.let {
+                    drawPath(it, face.bFill)
+                    if (face.bStroke) drawPath(it, look.ink, style = STROKE_15)
+                }
+                face.p?.let { drawPath(it, face.pFill) }
+                drawPath(face.mouth, FighterLook.FACE)
+            }
+        }
+        val top = look.body.top
+        translate(top[0].toFloat(), top[1].toFloat()) {
+            drawPath(look.headPath, if (sil) FighterLook.SIL else look.accent)
+            drawPath(look.headPath, line, style = STROKE_25)
+        }
+    }
+
+    /** One floating limb centred on the origin. */
+    fun DrawScope.drawLimbPart(look: FighterLook, sil: Boolean, ink: Color = look.ink) {
+        drawPath(look.limbPath, if (sil) FighterLook.SIL else look.c1)
+        drawPath(look.limbPath, if (sil) FighterLook.SIL else ink, style = STROKE_25)
     }
 
     private val LEGEND_SPOTS = listOf(intArrayOf(30, 40, 7), intArrayOf(172, 58, 6), intArrayOf(38, 152, 5), intArrayOf(166, 160, 7))

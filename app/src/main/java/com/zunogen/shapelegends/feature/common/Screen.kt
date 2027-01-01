@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.State
 import androidx.compose.runtime.collectAsState
@@ -26,7 +27,7 @@ import com.zunogen.shapelegends.ui.theme.LocalFrameSize
 @Composable
 fun DesignStage(modifier: Modifier = Modifier, content: @Composable BoxScope.() -> Unit) {
     val frame = LocalFrameSize.current
-    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+    Box(Modifier.fillMaxSize().padding(com.zunogen.shapelegends.ui.theme.LocalSafePadding.current), contentAlignment = Alignment.Center) {
         Box(modifier.fillMaxWidth().height(maxOf(360.dp, minOf(frame.height, 420.dp))), content = content)
     }
 }

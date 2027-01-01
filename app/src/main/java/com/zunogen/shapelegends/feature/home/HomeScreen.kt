@@ -301,7 +301,7 @@ private fun RowScope.ModeTile(title: String, sub: String, icon: String, iconBg: 
             }
             Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(title, fontFamily = Rubik, fontWeight = FontWeight.SemiBold, fontSize = 13.sp, color = if (open) ZunoColors.textPrimary else ZunoColors.textSecondary, maxLines = 1)
-                Text(sub, fontFamily = Rubik, fontSize = 12.sp, color = ZunoColors.textSecondary, maxLines = 1)
+                Text(sub, fontFamily = Rubik, fontSize = 12.sp, color = ZunoColors.textSecondary, maxLines = 1, softWrap = false, overflow = androidx.compose.ui.text.style.TextOverflow.Visible)
             }
         }
         Badge(badge, Modifier.align(Alignment.TopEnd).offset(5.dp, (-5).dp))

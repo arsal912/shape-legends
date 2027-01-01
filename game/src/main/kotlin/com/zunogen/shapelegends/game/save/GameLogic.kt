@@ -89,6 +89,34 @@ object GameLogic {
         return s.copy(profile = s.profile.copy(name = chosen), ftue = s.ftue.copy(named = true))
     }
 
+    /** S07: starter rewards plus the two starters that were not picked. Claim id "ftue:rewards". */
+    val TUTORIAL_REWARD = RewardSpec(coins = 1_000, gems = 50, cores = 3)
+
+    fun tutorialRewards(s: SaveState, now: Long, b: Balance): SaveState {
+        var x = grant(s, TUTORIAL_REWARD, b)
+        val owned = x.shapes.map { it.genome.seed }.toSet()
+        val added = ArrayList<Long>()
+        for (st in Starters.ALL) if (st.seed !in owned) {
+            val (x2, shape) = addShape(x, st.genome, now)
+            x = x2; added += shape.id
+        }
+        return x.copy(team = (x.team + added).distinct().take(3))
+    }
+
+    /** A battle still marked as running when the app starts was abandoned: count it as a loss, no rewards. */
+    fun resolveAbandoned(s: SaveState): SaveState {
+        val p = s.pendingBattle ?: return s
+        var x = s.copy(pendingBattle = null, stats = s.stats.copy(battles = s.stats.battles + 1, losses = s.stats.losses + 1))
+        if (p.mode == "campaign") p.key.toLongOrNull()?.let { x = Results.campaignLoss(x, it) }
+        return x
+    }
+
+    /** Marks a battle as running and returns its id. */
+    fun startBattle(s: SaveState, mode: String, key: String, now: Long): Pair<SaveState, Long> {
+        val id = maxOf(s.lastResult?.id ?: 0, s.pendingBattle?.id ?: 0, s.stats.battles) + 1
+        return s.copy(pendingBattle = PendingBattle(id, mode, key, now)) to id
+    }
+
     fun finishTutorial(s: SaveState, skipped: Boolean): SaveState =
         s.copy(ftue = s.ftue.copy(tutorialDone = !skipped || s.ftue.tutorialDone, tutorialSkipped = skipped))
 
