@@ -196,7 +196,6 @@ data class CampaignBalance(
     val firstClearCores: Long = 1,
     val seasonXp: Long = 80,
     val sweepStars: Int = 3,
-    val sweepsPerDay: Int = 10,
     val boostAfterLosses: Int = 3,
     val boostMultiplier: Double = 1.10,
     val chapterChestStars: List<Int> = listOf(10, 20, 30),
@@ -286,8 +285,6 @@ data class SeasonBalance(
     val missionsPerWeek: Int = 8,
     val featuredBonus: Double = 0.2,
     val rivals: Int = 50,
-    val battleXp: Long = 80,
-    val bossXp: Long = 160,
 )
 
 @Serializable
@@ -307,14 +304,10 @@ data class FusionBalance(
 /** Where each feature unlocks, as a campaign stage index (0-based, stage 1-1 = 0). */
 @Serializable
 data class FeatureGates(
-    val team: Int = 1,
+    /** Campaign stage index (0-based) that must be reached before each feature opens. */
     val forge: Int = 2,
-    val quests: Int = 3,
     val tower: Int = 8,
     val challenges: Int = 10,
     val fusion: Int = 24,
     val arena: Int = 30,
-    val season: Int = 5,
-    val recycle: Int = 12,
-    val training: Int = 0,
 )

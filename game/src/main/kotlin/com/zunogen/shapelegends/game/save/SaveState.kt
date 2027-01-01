@@ -165,7 +165,7 @@ data class CampaignState(
 }
 
 @Serializable
-data class TowerState(val best: Long = 0, val next: Long = 1, val attemptsDay: Long = -1, val attemptsUsed: Int = 0)
+data class TowerState(val best: Long = 0, val next: Long = 1)
 
 @Serializable
 data class ArenaLogEntry(val at: Long, val opponent: String, val won: Boolean, val delta: Int, val rating: Int)

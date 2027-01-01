@@ -39,6 +39,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Color
@@ -407,12 +408,27 @@ private fun TutorialOverlay(sess: BattleSession, onDone: (skipped: Boolean) -> U
     }
     val pulse = rememberInfiniteTransition(label = "spot").animateFloat(0f, 1f, infiniteRepeatable(tween(1100), RepeatMode.Restart), label = "s").value
     Box(Modifier.fillMaxSize()) {
-        Canvas(Modifier.fillMaxSize().graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }) {
+        // The dim reaches past the safe-area padding (under a cutout too); the spotlight stays in HUD coordinates.
+        val safe = com.zunogen.shapelegends.ui.theme.LocalSafePadding.current
+        val dir = androidx.compose.ui.platform.LocalLayoutDirection.current
+        Canvas(
+            Modifier.fillMaxSize()
+                .layout { m, c ->
+                    val l = safe.calculateLeftPadding(dir).roundToPx(); val r = safe.calculateRightPadding(dir).roundToPx()
+                    val t = safe.calculateTopPadding().roundToPx(); val btm = safe.calculateBottomPadding().roundToPx()
+                    val w = c.maxWidth + l + r; val h = c.maxHeight + t + btm
+                    val pl = m.measure(androidx.compose.ui.unit.Constraints.fixed(w, h))
+                    layout(c.maxWidth, c.maxHeight) { pl.place(-l, -t) }
+                }
+                .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen },
+        ) {
             val d = density
+            val ox = safe.calculateLeftPadding(dir).toPx(); val oy = safe.calculateTopPadding().toPx()
+            val c0 = Offset(cx * d + ox, s.cy * d + oy)
             drawRect(Color(0xBD050814))
-            drawCircle(Color.Black, s.r * d, Offset(cx * d, s.cy * d), blendMode = BlendMode.Clear)
-            drawCircle(Color(0xFF22D3EE), s.r * d, Offset(cx * d, s.cy * d), style = Stroke(3 * d))
-            drawCircle(Color(0xFF22D3EE).copy(alpha = 0.8f * (1 - pulse)), (s.r + 14 * pulse) * d, Offset(cx * d, s.cy * d), style = Stroke(3 * d))
+            drawCircle(Color.Black, s.r * d, c0, blendMode = BlendMode.Clear)
+            drawCircle(Color(0xFF22D3EE), s.r * d, c0, style = Stroke(3 * d))
+            drawCircle(Color(0xFF22D3EE).copy(alpha = 0.8f * (1 - pulse)), (s.r + 14 * pulse) * d, c0, style = Stroke(3 * d))
         }
         val shape = RoundedCornerShape(16.dp)
         Column(

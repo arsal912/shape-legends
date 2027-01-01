@@ -216,7 +216,7 @@ fun SettingsScreen(nav: SettingsNav) {
                     }
                     5 -> {
                         SettingRow("Language") { ZSegment(listOf("English"), "English") { } }
-                        SettingRow("More languages", "Every word in the game is ready to translate. New languages arrive in updates.") { }
+                        SettingRow("More languages", "The game is in English for now. Other languages may come in later updates.") { }
                     }
                     6 -> {
                         SettingRow("Daily reward reminder", if (st.reminders) "A gentle reminder in the evening" else "Off by default") {

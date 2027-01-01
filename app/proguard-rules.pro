@@ -12,3 +12,6 @@
 }
 # Navigation type-safe routes are @Serializable objects/classes.
 -keep class com.zunogen.shapelegends.nav.** { *; }
+
+# play:review-ktx references an annotation that is not shipped (compile-time only).
+-dontwarn com.google.android.gms.common.annotation.NoNullnessRewrite

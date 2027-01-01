@@ -275,7 +275,6 @@
         "firstClearCores": 1,
         "seasonXp": 80,
         "sweepStars": 3,
-        "sweepsPerDay": 10,
         "boostAfterLosses": 3,
         "boostMultiplier": 1.1,
         "chapterChestStars": [
@@ -379,9 +378,7 @@
         "xpPerTier": 500,
         "missionsPerWeek": 8,
         "featuredBonus": 0.2,
-        "rivals": 50,
-        "battleXp": 80,
-        "bossXp": 160
+        "rivals": 50
     },
     "forge": {
         "rates": [
@@ -400,15 +397,10 @@
         "coinCost": 5000
     },
     "features": {
-        "team": 1,
         "forge": 2,
-        "quests": 3,
         "tower": 8,
         "challenges": 10,
         "fusion": 24,
-        "arena": 30,
-        "season": 5,
-        "recycle": 12,
-        "training": 0
+        "arena": 30
     }
 }

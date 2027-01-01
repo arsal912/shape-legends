@@ -1,0 +1,52 @@
+stage     1  day    1  tries  1  power        3,311 / target          391  (x8.47)  coins          440  gems     160  ess        10  cores   7  shapes   4  lv    6 ★  0
+stage     2  day    1  tries  1  power        3,394 / target          466  (x7.28)  coins          412  gems     170  ess        21  cores   8  shapes   4  lv    6 ★  0
+stage     3  day    1  tries  1  power        3,478 / target          549  (x6.34)  coins          316  gems     180  ess        94  cores   1  shapes   6  lv    6 ★  0
+stage     4  day    1  tries  1  power        3,478 / target          640  (x5.43)  coins          654  gems     190  ess       118  cores   1  shapes   6  lv    6 ★  0
+stage     5  day    1  tries  1  power        3,555 / target          741  (x4.80)  coins          426  gems     200  ess       144  cores   1  shapes   6  lv    7 ★  0
+stage     6  day    1  tries  1  power        3,555 / target          850  (x4.18)  coins          833  gems     310  ess       171  cores   1  shapes   6  lv    7 ★  0
+stage     7  day    1  tries  1  power        3,636 / target          969  (x3.75)  coins          775  gems     320  ess       199  cores   1  shapes   6  lv    7 ★  0
+stage     8  day    1  tries  1  power        3,714 / target        1,098  (x3.38)  coins          653  gems     330  ess       229  cores   1  shapes   6  lv    7 ★  0
+stage     9  day    1  tries  1  power        3,714 / target        1,236  (x3.00)  coins        1,168  gems     340  ess       260  cores   1  shapes   6  lv    7 ★  0
+stage    10  day    1  tries  1  power        3,790 / target        1,392  (x2.72)  coins        1,021  gems     380  ess       308  cores   1  shapes   6  lv    8 ★  0
+stage   100  day   10  tries  4  power       27,439 / target       31,760  (x0.86)  coins        5,663  gems     406  ess    23,128  cores   1  shapes   6  lv   66 ★  5
+stage   200  day   28  tries  4  power       89,642 / target      107,187  (x0.84)  coins       20,390  gems     374  ess    72,797  cores   1  shapes   6  lv  144 ★ 13
+stage   300  day   48  tries 20  power      198,698 / target      223,678  (x0.89)  coins          630  gems     336  ess   138,860  cores   0  shapes   6  lv  230 ★ 22
+stage   400  day   64  tries  1  power      330,742 / target      379,625  (x0.87)  coins       31,945  gems     371  ess   191,648  cores   1  shapes   6  lv  310 ★ 30
+stage   500  day   81  tries 12  power      531,370 / target      573,930  (x0.93)  coins       50,693  gems     472  ess   240,493  cores   1  shapes   6  lv  400 ★ 39
+stage   600  day  100  tries  3  power      785,230 / target      805,760  (x0.97)  coins       58,984  gems     401  ess   262,282  cores   1  shapes   6  lv  496 ★ 48
+stage   700  day  118  tries  1  power    1,089,512 / target    1,074,447  (x1.01)  coins      100,368  gems     433  ess   243,869  cores   1  shapes   6  lv  590 ★ 58
+stage   800  day  136  tries  2  power    1,434,876 / target    1,379,433  (x1.04)  coins      102,382  gems     450  ess   189,914  cores   1  shapes   6  lv  683 ★ 67
+stage   900  day  151  tries  3  power    1,798,840 / target    1,720,245  (x1.05)  coins       86,881  gems     377  ess    62,355  cores   1  shapes   6  lv  770 ★ 76
+stage  1000  day  166  tries  1  power    2,037,381 / target    2,096,466  (x0.97)  coins      131,981  gems     421  ess    18,809  cores   1  shapes   6  lv  810 ★ 79
+stage  1100  day  186  tries  3  power    2,408,924 / target    2,507,729  (x0.96)  coins   11,015,992  gems     359  ess     1,565  cores   1  shapes   6  lv  900 ★ 88
+stage  1200  day  207  tries  4  power    2,769,811 / target    2,953,705  (x0.94)  coins   27,025,410  gems     351  ess    19,722  cores   1  shapes   6  lv  960 ★ 94
+stage  1300  day  234  tries  1  power    3,259,129 / target    3,434,095  (x0.95)  coins   50,182,233  gems     490  ess     9,659  cores   1  shapes   6  lv 1050 ★103
+stage  1400  day  259  tries  1  power    3,721,128 / target    3,948,628  (x0.94)  coins   77,733,797  gems     395  ess    25,075  cores   1  shapes   6  lv 1120 ★110
+stage  1500  day  286  tries  2  power    4,237,516 / target    4,497,053  (x0.94)  coins  109,914,484  gems     397  ess     2,183  cores   1  shapes   6  lv 1200 ★118
+stage  1600  day  318  tries  3  power    4,811,734 / target    5,079,140  (x0.95)  coins  154,201,103  gems     394  ess    20,393  cores   1  shapes   6  lv 1280 ★126
+stage  1700  day  349  tries  1  power    5,397,437 / target    5,694,672  (x0.95)  coins  202,544,725  gems     354  ess    12,720  cores   1  shapes   6  lv 1360 ★134
+stage  1800  day  386  tries  2  power    6,069,546 / target    6,343,448  (x0.96)  coins  265,102,803  gems     459  ess    15,742  cores   1  shapes   6  lv 1440 ★142
+stage  1900  day  420  tries  5  power    6,722,279 / target    7,025,282  (x0.96)  coins  332,262,224  gems     358  ess    19,037  cores   1  shapes   6  lv 1510 ★149
+stage  2000  day  457  tries  1  power    7,411,371 / target    7,739,994  (x0.96)  coins  410,464,175  gems     372  ess    39,815  cores   1  shapes   6  lv 1590 ★157
+
+stages 2000, battles 11422, days 457, max tries 20, power/target x0.81..x8.47, walls 44, 4.3s
+WALL at stage 300: 20 tries, power 198698 vs 223678
+WALL at stage 339: 20 tries, power 246394 vs 272098
+WALL at stage 579: 20 tries, power 743270 vs 733054
+WALL at stage 696: 20 tries, power 1087032 vs 959652
+WALL at stage 729: 20 tries, power 1195268 vs 1126979
+WALL at stage 1065: 20 tries, power 2254266 vs 2075769
+WALL at stage 1119: 20 tries, power 2461615 vs 2517864
+WALL at stage 1210: 20 tries, power 2846416 vs 3000200
+WALL at stage 1259: 20 tries, power 3057914 vs 3143185
+WALL at stage 1289: 20 tries, power 3198460 vs 3285699
+WALL at stage 1340: 20 tries, power 3444548 vs 3635826
+WALL at stage 1440: 20 tries, power 3940378 vs 4163945
+WALL at stage 1449: 20 tries, power 4007683 vs 4096105
+WALL at stage 1480: 20 tries, power 4123960 vs 4384668
+WALL at stage 1486: 20 tries, power 4168304 vs 3988691
+WALL at stage 1501: 20 tries, power 4260380 vs 3543798
+WALL at stage 1519: 20 tries, power 4330353 vs 4477148
+WALL at stage 1552: 20 tries, power 4496639 vs 3885285
+WALL at stage 1553: 20 tries, power 4522133 vs 4001151
+WALL at stage 1578: 20 tries, power 4688753 vs 4696212
