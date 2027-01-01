@@ -24,6 +24,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -41,6 +43,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.zunogen.shapelegends.LocalApp
+import com.zunogen.shapelegends.game.util.localDay
 import com.zunogen.shapelegends.audio.Cue
 import com.zunogen.shapelegends.feature.common.DesignStage
 import com.zunogen.shapelegends.feature.common.Derived
@@ -93,11 +96,19 @@ fun VictoryScreen(nav: ResultNav) {
     val mvp = s.leader
     val reduce = com.zunogen.shapelegends.feature.common.skipRewardAnims()
     val starAnim = remember { List(3) { Animatable(if (reduce) 1f else 0f) } }
+    var rate by androidx.compose.runtime.saveable.rememberSaveable { androidx.compose.runtime.mutableStateOf(false) }
     LaunchedEffect(r.id) {
         if (!reduce) for (i in 0 until r.stars) {
             delay(if (i == 0) 100 else 250)
             app.audio.play(listOf(Cue.Star1, Cue.Star2, Cue.Star3)[i])
             starAnim[i].animateTo(1f, tween(350, easing = CubicBezierEasing(0.2f, 0f, 0f, 1f)))
+        }
+        // S96: after a 3-star boss win, at most once every 60 days.
+        val day = app.time.localDay()
+        if (spec?.boss == true && r.stars == 3 && com.zunogen.shapelegends.game.save.GameLogic.ratePromptDue(app.store.current, day)) {
+            delay(1200)
+            app.store.update { com.zunogen.shapelegends.game.save.GameLogic.markRatePrompt(it, day) }
+            rate = true
         }
     }
     Box(Modifier.fillMaxSize().screenBackground(ZunoColors.surfaceBase, Glow(144f, 200f, 260f, 220f, Color(0xFF3A2A08)))) {
@@ -189,6 +200,7 @@ fun VictoryScreen(nav: ResultNav) {
                 }
             }
         }
+        if (rate) RatePrompt(mvp?.genome, mvp?.skin ?: 0) { rate = false }
     }
 }
 

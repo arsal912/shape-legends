@@ -116,6 +116,7 @@ object Results {
         x = x.copy(shapes = x.shapes.map { if (it.id in ids) it.copy(battles = it.battles + 1, wins = it.wins + if (st.won) 1 else 0) else it })
         return x.copy(
             pendingBattle = null,
+            flags = x.flags - GameLogic.BOOST_ACTIVE,
             lastResult = BattleRecord(
                 id = battleId, mode = mode, key = key,
                 outcome = if (st.won) "win" else if (st.draw) "draw" else "loss",

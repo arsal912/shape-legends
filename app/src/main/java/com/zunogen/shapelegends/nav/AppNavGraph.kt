@@ -91,7 +91,6 @@ import com.zunogen.shapelegends.game.util.localDay
 /** Single-activity navigation graph. Every design screen ID maps to one route. */
 @Composable
 fun AppNavGraph(nav: NavHostController, app: AppContainer, activity: Activity, toaster: Toaster) {
-    fun soon(what: String) = toaster.show("$what arrives in the next build.")
     fun home() { if (!nav.popBackStack(S10Home, false)) nav.navigate(S10Home) { popUpTo(0) { inclusive = true } } }
 
     val resultNav = object : ResultNav {
@@ -187,7 +186,7 @@ fun AppNavGraph(nav: NavHostController, app: AppContainer, activity: Activity, t
                 "tower" -> openMode(Feature.Tower, modesNav::tower)
                 "arena" -> openMode(Feature.Arena, modesNav::arena)
                 "challenges" -> openMode(Feature.Challenges, modesNav::challenges)
-                else -> soon(key.replaceFirstChar { it.uppercase() })
+                else -> home()
             }
         }
         override fun chest(kind: String) { nav.navigate(S83ChestOpen(kind)) }

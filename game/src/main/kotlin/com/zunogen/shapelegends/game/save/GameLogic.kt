@@ -106,7 +106,7 @@ object GameLogic {
     /** A battle still marked as running when the app starts was abandoned: count it as a loss, no rewards. */
     fun resolveAbandoned(s: SaveState, b: Balance, now: Long): SaveState {
         val p = s.pendingBattle ?: return if (s.arena.pending != null) ArenaLogic.finish(s, false, now, b) else s
-        var x = s.copy(pendingBattle = null, stats = s.stats.copy(battles = s.stats.battles + 1, losses = s.stats.losses + 1))
+        var x = s.copy(pendingBattle = null, flags = s.flags - BOOST_ACTIVE, stats = s.stats.copy(battles = s.stats.battles + 1, losses = s.stats.losses + 1))
         when (p.mode) {
             "campaign" -> p.key.toLongOrNull()?.let { x = Results.campaignLoss(x, it) }
             "arena" -> x = ArenaLogic.finish(x, false, now, b)
@@ -114,10 +114,24 @@ object GameLogic {
         return x
     }
 
+    /** S96: asked at most once every [RATE_EVERY_DAYS] days. */
+    const val RATE_EVERY_DAYS = 60
+
+    fun ratePromptDue(s: SaveState, day: Long): Boolean =
+        s.flags.none { it.startsWith("rate:") && day - (it.removePrefix("rate:").toLongOrNull() ?: 0) < RATE_EVERY_DAYS }
+
+    fun markRatePrompt(s: SaveState, day: Long): SaveState = s.copy(flags = s.flags.filterNot { it.startsWith("rate:") }.toSet() + "rate:$day")
+
     /** Marks a battle as running and returns its id. */
     fun startBattle(s: SaveState, mode: String, key: String, now: Long): Pair<SaveState, Long> {
         val id = maxOf(s.lastResult?.id ?: 0, s.pendingBattle?.id ?: 0, s.stats.battles) + 1
-        return s.copy(pendingBattle = PendingBattle(id, mode, key, now)) to id
+        var x = s.copy(flags = s.flags - BOOST_ACTIVE)
+        // An armed Boost item is spent now and lasts this one battle.
+        if (mode == "campaign" && "boostItem:$key" in x.flags) {
+            x = x.copy(flags = x.flags - "boostItem:$key")
+            Items.use(x, "boost")?.let { x = it.copy(flags = it.flags + BOOST_ACTIVE) }
+        }
+        return x.copy(pendingBattle = PendingBattle(id, mode, key, now)) to id
     }
 
     fun finishTutorial(s: SaveState, skipped: Boolean): SaveState =
@@ -200,6 +214,12 @@ object GameLogic {
 
     fun setBoost(s: SaveState, stage: Long, on: Boolean): SaveState =
         s.copy(flags = if (on) s.flags + "boost:$stage" else s.flags - "boost:$stage")
+
+    /** A Boost +10% item armed for a stage; one is spent when that stage's battle starts. */
+    fun setBoostItem(s: SaveState, stage: Long, on: Boolean): SaveState =
+        s.copy(flags = if (on && s.item("boost") > 0) s.flags + "boostItem:$stage" else s.flags - "boostItem:$stage")
+
+    const val BOOST_ACTIVE = "boostActive"
 
     /** Sweeps available: Sweep Tickets from the inventory. */
     @Suppress("UNUSED_PARAMETER")

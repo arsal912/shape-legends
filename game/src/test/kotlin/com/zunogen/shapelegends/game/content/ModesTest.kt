@@ -148,5 +148,20 @@ class ModesTest {
         assertFalse(today.id in s.challenges.done)
     }
 
+    @Test
+    fun boostItemIsSpentOnceAndLastsOneBattle() {
+        var s = com.zunogen.shapelegends.game.save.Items.add(GameLogic.newGame(salt, 0, b), "boost", 2)
+        s = GameLogic.setBoostItem(s, 4, true)
+        val (started, _) = GameLogic.startBattle(s, "campaign", "4", 0)
+        assertEquals(1L, started.item("boost"))
+        assertTrue(GameLogic.BOOST_ACTIVE in started.flags)
+        assertFalse("boostItem:4" in started.flags)
+        val after = GameLogic.resolveAbandoned(started, b, 1)
+        assertFalse(GameLogic.BOOST_ACTIVE in after.flags)
+        // Not armed: nothing is spent.
+        val (plain, _) = GameLogic.startBattle(after, "campaign", "4", 2)
+        assertEquals(1L, plain.item("boost"))
+    }
+
     private val RewardSpecZero = com.zunogen.shapelegends.game.balance.RewardSpec()
 }

@@ -80,7 +80,8 @@ object BattlePlans {
             Modes.CAMPAIGN -> {
                 val idx = key.toLong()
                 val spec = StageGenerator.generate(idx, s.installSalt, b)
-                val boosted = "boost:$idx" in s.flags && (s.campaign.losses[idx] ?: 0) >= b.campaign.boostAfterLosses
+                val boosted = ("boost:$idx" in s.flags && (s.campaign.losses[idx] ?: 0) >= b.campaign.boostAfterLosses) ||
+                    com.zunogen.shapelegends.game.save.GameLogic.BOOST_ACTIVE in s.flags
                 val first = idx >= s.campaign.next
                 BattlePlan(
                     mode, key,

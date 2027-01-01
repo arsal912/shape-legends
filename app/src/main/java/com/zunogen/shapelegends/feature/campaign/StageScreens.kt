@@ -87,7 +87,12 @@ fun StageDetailScreen(stage: Long, onBack: () -> Unit, onTeam: () -> Unit, onBat
     val rec = spec.targetPower
     val losses = s.campaign.losses[stage] ?: 0
     val boostReady = losses >= b.campaign.boostAfterLosses
-    val boostOn = "boost:$stage" in s.flags
+    val freeOn = "boost:$stage" in s.flags
+    // Without the free boost, a Boost +10% item from the inventory can be armed instead.
+    val boostItems = s.item("boost")
+    val itemOn = "boostItem:$stage" in s.flags && boostItems > 0
+    val boostOn = if (boostReady) freeOn else itemOn
+    val canToggle = boostReady || boostItems > 0
     val stars = s.campaign.stars[stage] ?: 0
     val sweepLeft = GameLogic.sweepsLeft(s, app.time.localDay(), b)
     Box(Modifier.fillMaxSize().screenBackground(ZunoColors.surfaceBase, Glow(300f, 200f, 500f, 220f, spec.element.color().copy(alpha = 0.22f)))) {
@@ -177,16 +182,23 @@ fun StageDetailScreen(stage: Long, onBack: () -> Unit, onTeam: () -> Unit, onBat
                     val sw = RoundedCornerShape(999.dp)
                     Box(
                         Modifier.width(40.dp).height(22.dp).clip(sw).background(if (boostOn) ZunoColors.feedbackSuccess else ZunoColors.disabledFill)
-                            .pressable(role = Role.Switch, label = if (boostReady) "Boost ${if (boostOn) "on" else "off"}" else "Boost, unlocks after ${b.campaign.boostAfterLosses} losses", cue = { it.toggle() }) {
-                                if (boostReady) scope.launch { app.store.update { GameLogic.setBoost(it, stage, !boostOn) } }
-                                else toast.show("Lose ${b.campaign.boostAfterLosses - losses} more time(s) here to unlock a free +10% Boost.")
+                            .pressable(role = Role.Switch, label = if (canToggle) "Boost ${if (boostOn) "on" else "off"}" else "Boost, unlocks after ${b.campaign.boostAfterLosses} losses", cue = { it.toggle() }) {
+                                when {
+                                    boostReady -> scope.launch { app.store.update { GameLogic.setBoost(it, stage, !boostOn) } }
+                                    boostItems > 0 -> scope.launch { app.store.update { GameLogic.setBoostItem(it, stage, !boostOn) } }
+                                    else -> toast.show("Lose ${b.campaign.boostAfterLosses - losses} more time(s) here to unlock a free +10% Boost, or get Boost items in the Shop.")
+                                }
                             },
                     ) {
-                        Box(Modifier.offset(if (boostOn) 21.dp else 3.dp, 3.dp).size(16.dp).clip(sw).background(if (boostReady) Color.White else ZunoColors.textDisabled))
+                        Box(Modifier.offset(if (boostOn) 21.dp else 3.dp, 3.dp).size(16.dp).clip(sw).background(if (canToggle) Color.White else ZunoColors.textDisabled))
                     }
                     Text(
-                        if (boostReady) "Free Boost +10% stats ${if (boostOn) "on" else "available"}" else "Free +10% Boost after ${b.campaign.boostAfterLosses} losses (${losses.coerceAtMost(b.campaign.boostAfterLosses)}/${b.campaign.boostAfterLosses})",
-                        fontFamily = Rubik, fontSize = 12.sp, color = if (boostReady) ZunoColors.feedbackSuccessSoft else ZunoColors.textSecondary, maxLines = 1,
+                        when {
+                            boostReady -> "Free Boost +10% stats ${if (boostOn) "on" else "available"}"
+                            boostItems > 0 -> if (boostOn) "Boost +10% on · uses 1 of $boostItems at start" else "Use a Boost +10% item ($boostItems left)"
+                            else -> "Free +10% Boost after ${b.campaign.boostAfterLosses} losses (${losses.coerceAtMost(b.campaign.boostAfterLosses)}/${b.campaign.boostAfterLosses})"
+                        },
+                        fontFamily = Rubik, fontSize = 12.sp, color = if (canToggle) ZunoColors.feedbackSuccessSoft else ZunoColors.textSecondary, maxLines = 1,
                     )
                 }
             }
