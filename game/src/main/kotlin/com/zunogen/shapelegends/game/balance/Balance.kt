@@ -141,9 +141,10 @@ data class EconomyBalance(
     /** Player XP to reach the next account level = xpBase × L^xpExponent. */
     val playerXpBase: Double = 120.0,
     val playerXpExponent: Double = 1.35,
+    /** S13: seven days; day 7 is an Epic chest. Amounts grow a little every week you keep playing. */
     val dailyLogin: List<RewardSpec> = listOf(
-        RewardSpec(coins = 1_000), RewardSpec(gems = 20), RewardSpec(cores = 1), RewardSpec(essence = 50),
-        RewardSpec(coins = 3_000), RewardSpec(gems = 40), RewardSpec(cores = 3),
+        RewardSpec(coins = 500), RewardSpec(gems = 20), RewardSpec(cores = 1), RewardSpec(coins = 1_000),
+        RewardSpec(gems = 30), RewardSpec(cores = 2), RewardSpec(chests = 1),
     ),
     val dailyLoginScalePerWeek: Double = 0.15,
     val levelUpGems: Long = 100,

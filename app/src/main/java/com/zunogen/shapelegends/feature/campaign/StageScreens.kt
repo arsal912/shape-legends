@@ -198,7 +198,7 @@ fun StageDetailScreen(stage: Long, onBack: () -> Unit, onTeam: () -> Unit, onBat
                             fx.claim()
                             scope.launch { app.store.update { GameLogic.sweep(it, stage, app.time.localDay(), app.time.weekKey(), b) } }
                             toast.show("Swept ${spec.label}: " + spec.reward.copy(seasonXp = 0).items().joinToString(", ") { (c, n) -> "+${Num.compact(n)} ${c.label}" })
-                        } else toast.show("No sweeps left today. They refill at midnight.")
+                        } else toast.show("You have no Sweep Tickets. Find them in chests and Shop deals.")
                     },
                     Modifier.width(130.dp), kind = if (canSweep) ButtonKind.Secondary else ButtonKind.Ghost, fontSize = 13.sp, enabled = canSweep,
                     onDisabledClick = { toast.show("Clear this stage with 3 stars to unlock Sweep.") },

@@ -176,13 +176,15 @@ fun BattleScreen(mode: String, key: String, nav: BattleNav) {
                 val b = app.balance
                 val season = Derived.season(app, app.store.current)
                 val stars = Results.stars(plan.goals, st).count { it }
+                val day = app.time.localDay(); val week = app.time.weekKey()
+                val doubled = app.store.current.doubleCoinsUntil > app.time.now()
+                val reward = if (doubled) plan.reward.copy(coins = plan.reward.coins * 2) else plan.reward
                 if (plan.mode == Modes.CAMPAIGN) {
                     val idx = plan.key.toLong()
                     app.store.claim("battle:${sess.battleId}") { s ->
                         Results.finishBattle(
-                            s, b, plan.mode, plan.key, sess.battleId, st, plan.goals, plan.reward, plan.firstClear, season.element,
-                            app.time.localDay(), app.time.weekKey(),
-                            onWin = { Results.campaignWin(it, idx, stars, plan.stage?.boss == true) },
+                            s, b, plan.mode, plan.key, sess.battleId, st, plan.goals, reward, plan.firstClear, season.element, day, week,
+                            onWin = { Results.campaignWin(it, idx, stars, plan.stage?.boss == true, day, week) },
                             onLoss = { Results.campaignLoss(it, idx) },
                         )
                     }

@@ -23,6 +23,10 @@ class Side(val id: Int, val fighters: List<Fighter>) {
     var perfectGuards = 0
     var ultimates = 0
     var skillsUsed = 0
+    var ultimateKos = 0
+    var advantageHits = 0
+    var tagStrikes = 0
+    var bestHit = 0.0
     var autoSwapAt = -1
     val input = Input()
     var ai: Ai? = null
@@ -499,6 +503,10 @@ class Battle(val setup: BattleSetup, val b: Balance) {
         d.hp -= dmg
         a.damageDealt += dmg
         a.hitsLanded++
+        val aSide = sides[a.side]
+        if (dmg > aSide.bestHit) aSide.bestHit = dmg
+        if (a.genome.element.beats(d.genome.element)) aSide.advantageHits++
+        if (a.move == MoveId.Entry && a.st == St.TagIn) aSide.tagStrikes++
         d.hitFlash = 6
         // Energy.
         val ov = if (overcharge) 2.0 else 1.0
@@ -528,7 +536,7 @@ class Battle(val setup: BattleSetup, val b: Balance) {
             events.push(if (crit) EventType.Crit else if (kind == HitKind.Ult) EventType.UltimateHit else EventType.Hit, a.side, d.x, d.y + d.height / 2, dmg.toLong(), a.genome.element.ordinal, d.comboTaken)
             hitStop = if (kind == HitKind.Light) e.hitStopLight else e.hitStopHeavy
         }
-        if (d.hp <= 0) ko(d)
+        if (d.hp <= 0) { if (kind == HitKind.Ult) sides[a.side].ultimateKos++; ko(d) }
     }
 
     private fun applyStatus(a: Fighter, d: Fighter, seconds: Double, dmg: Double) {
@@ -682,6 +690,7 @@ class Battle(val setup: BattleSetup, val b: Balance) {
             damageDealt = p.fighters.sumOf { it.damageDealt }.toLong(),
             enemyHpPercent = (sides[1].hpFrac() * 100).toInt(),
             timeUp = limitTicks > 0 && tick >= limitTicks,
+            ultimateKos = p.ultimateKos, advantageHits = p.advantageHits, tagStrikes = p.tagStrikes, bestHit = p.bestHit.toLong(),
         )
     }
 

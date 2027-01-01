@@ -44,3 +44,6 @@ fun TimeSource.secondsToDay(day: Long): Long {
     val target = java.time.LocalDate.ofEpochDay(day).atStartOfDay(zone())
     return ChronoUnit.SECONDS.between(zoned(), target).coerceAtLeast(0)
 }
+
+/** Local epoch day of a wall-clock time. */
+fun TimeSource.dayOf(millis: Long): Long = Instant.ofEpochMilli(millis).atZone(zone()).toLocalDate().toEpochDay()

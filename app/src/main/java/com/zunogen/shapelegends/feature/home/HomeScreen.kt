@@ -44,6 +44,9 @@ import com.zunogen.shapelegends.feature.common.atRight
 import com.zunogen.shapelegends.feature.common.saveState
 import com.zunogen.shapelegends.game.model.Formulas
 import com.zunogen.shapelegends.game.util.Num
+import com.zunogen.shapelegends.game.util.localDay
+import com.zunogen.shapelegends.game.util.weekKey
+import com.zunogen.shapelegends.game.util.dayOf
 import com.zunogen.shapelegends.ui.components.Badge
 import com.zunogen.shapelegends.ui.components.Bar
 import com.zunogen.shapelegends.ui.components.ButtonKind
@@ -146,8 +149,10 @@ fun HomeScreen(nav: HomeNav) {
 
             // Daily activities rail.
             Column(Modifier.at(24.dp, 72.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                RailButton("Quests", IconPaths.QUESTS, 0, nav::quests)
-                RailButton("Daily", IconPaths.CALENDAR, if (Derived.dailyAvailable(app, s)) 1 else 0, nav::daily)
+                val day = app.time.localDay(); val week = app.time.weekKey()
+                RailButton("Quests", IconPaths.QUESTS, com.zunogen.shapelegends.game.save.Quests.readyCount(s, day, week, b), nav::quests)
+                val loginWeek = com.zunogen.shapelegends.game.save.DailyLogin.cycleStart(day, app.time.dayOf(s.createdAt))
+                RailButton("Daily", IconPaths.CALENDAR, if (com.zunogen.shapelegends.game.save.DailyLogin.available(s, day, loginWeek)) 1 else 0, nav::daily)
                 RailButton("Inbox", IconPaths.MAIL, Derived.inboxUnclaimed(s), nav::inbox)
                 RailButton("Shop", IconPaths.BAG, 0, nav::shop)
             }

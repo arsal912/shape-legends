@@ -433,7 +433,7 @@ fun FusionScreen(nav: LabNav) {
                 ZButton("Fuse", {
                     confirm = false
                     scope.launch {
-                        val r = applyOp(app) { ShapeOps.fuse(it, a.id, c.id, app.time.now(), b) }
+                        val r = applyOp(app) { ShapeOps.fuse(it, a.id, c.id, app.time.now(), b, app.time.localDay(), app.time.weekKey()) }
                         if (r == null) { fx.claim(); nav.fusionResult() } else toast.show("These Shapes can't be fused right now.")
                     }
                 }, Modifier.weight(1f), kind = ButtonKind.Success, fontSize = 14.sp, glow = false)

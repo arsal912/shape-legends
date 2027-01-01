@@ -51,7 +51,7 @@ object GameLogic {
     fun addShape(s: SaveState, genome: Genome, now: Long, level: Int = 1): Pair<SaveState, OwnedShape> {
         val shape = OwnedShape(id = s.nextShapeId, genome = genome, level = level, createdAt = now)
         val key = discoveryKey(genome)
-        return s.copy(shapes = s.shapes + shape, nextShapeId = s.nextShapeId + 1, discovered = s.discovered + key) to shape
+        return s.copy(shapes = s.shapes + shape, nextShapeId = s.nextShapeId + 1, discovered = s.discovered + key, stats = s.stats.copy(shapesFound = s.stats.shapesFound + 1)) to shape
     }
 
     /** Shapedex entries: one per body shape and element. */
@@ -198,14 +198,14 @@ object GameLogic {
     fun setBoost(s: SaveState, stage: Long, on: Boolean): SaveState =
         s.copy(flags = if (on) s.flags + "boost:$stage" else s.flags - "boost:$stage")
 
-    fun sweepsLeft(s: SaveState, day: Long, b: Balance): Int =
-        if (s.campaign.sweepDay != day) b.campaign.sweepsPerDay else (b.campaign.sweepsPerDay - s.campaign.sweepsUsed).coerceAtLeast(0)
+    /** Sweeps available: Sweep Tickets from the inventory. */
+    @Suppress("UNUSED_PARAMETER")
+    fun sweepsLeft(s: SaveState, day: Long, b: Balance): Int = s.item("sweep").coerceAtMost(Int.MAX_VALUE.toLong()).toInt()
 
-    /** Sweep: instant repeat reward for a 3-star stage, limited per day. */
+    /** Sweep: spend a Sweep Ticket for the repeat reward of a 3-star stage. */
     fun sweep(s: SaveState, stage: Long, day: Long, week: Long, b: Balance): SaveState {
-        if ((s.campaign.stars[stage] ?: 0) < b.campaign.sweepStars || sweepsLeft(s, day, b) <= 0) return s
-        val used = if (s.campaign.sweepDay == day) s.campaign.sweepsUsed else 0
-        var x = s.copy(campaign = s.campaign.copy(sweepDay = day, sweepsUsed = used + 1))
+        if ((s.campaign.stars[stage] ?: 0) < b.campaign.sweepStars || s.item("sweep") <= 0) return s
+        var x = s.copy(items = s.items + ("sweep" to s.item("sweep") - 1))
         x = grant(x, com.zunogen.shapelegends.game.content.StageGenerator.reward(stage, b), b)
         x = Progress.track(x, Metric.STAGES, 0, day, week)
         return Progress.track(x, Metric.BATTLES, 1, day, week)

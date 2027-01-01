@@ -25,6 +25,11 @@ object Metric {
     const val FEATURED_WINS = "featuredWins"
     const val COINS_SPENT = "coinsSpent"
     const val KOS = "kos"
+    const val COMBO30 = "combo30"
+    const val SKILLS_USED = "skillsUsed"
+    const val FUSED = "fused"
+    const val STARS = "stars"
+    const val ULT_USE = "ultimates"
 }
 
 object Progress {
@@ -54,6 +59,8 @@ object Progress {
         x = track(x, Metric.PERFECT_GUARDS, st.perfectGuards.toLong(), day, week)
         x = track(x, Metric.KOS, st.kos.toLong(), day, week)
         if (st.maxCombo >= 10) x = track(x, Metric.COMBO10, 1, day, week)
+        if (st.maxCombo >= 30) x = track(x, Metric.COMBO30, 1, day, week)
+        x = track(x, Metric.SKILLS_USED, st.skillsUsed.toLong(), day, week)
         val ls = x.stats
         return x.copy(
             stats = ls.copy(
@@ -61,6 +68,9 @@ object Progress {
                 losses = ls.losses + if (!st.won && !st.draw) 1 else 0, draws = ls.draws + if (st.draw) 1 else 0,
                 kos = ls.kos + st.kos, maxCombo = maxOf(ls.maxCombo, st.maxCombo),
                 perfectGuards = ls.perfectGuards + st.perfectGuards, ultimates = ls.ultimates + st.ultimates,
+                ultimateKos = ls.ultimateKos + st.ultimateKos, advantageHits = ls.advantageHits + st.advantageHits,
+                flawlessWins = ls.flawlessWins + if (st.won && st.fightersLost == 0 && st.hpPercent >= 100) 1 else 0,
+                tagStrikes = ls.tagStrikes + st.tagStrikes, bestHit = maxOf(ls.bestHit, st.bestHit), skillsUsed = ls.skillsUsed + st.skillsUsed,
             ),
         )
     }
@@ -117,10 +127,17 @@ object Results {
     }
 
     /** Campaign stage bookkeeping for a win: stars, next stage, counters. */
-    fun campaignWin(s: SaveState, index: Long, stars: Int, boss: Boolean): SaveState {
+    fun campaignWin(s: SaveState, index: Long, stars: Int, boss: Boolean, day: Long = -1, week: Long = -1): SaveState {
         val c = s.campaign
         val best = maxOf(c.stars[index] ?: 0, stars)
         val first = index == c.next
+        val gained = (best - (c.stars[index] ?: 0)).toLong()
+        val tracked = if (day >= 0) Progress.track(Progress.track(s, Metric.STARS, gained, day, week), Metric.STAGES, if (first) 1 else 0, day, week) else s
+        return campaignWinInner(tracked, index, best, first, boss)
+    }
+
+    private fun campaignWinInner(s: SaveState, index: Long, best: Int, first: Boolean, boss: Boolean): SaveState {
+        val c = s.campaign
         return s.copy(
             campaign = c.copy(stars = c.stars + (index to best), next = if (first) c.next + 1 else c.next, losses = c.losses - index),
             stats = s.stats.copy(stagesCleared = s.stats.stagesCleared + if (first) 1 else 0, bossesBeaten = s.stats.bossesBeaten + if (first && boss) 1 else 0),

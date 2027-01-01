@@ -198,7 +198,7 @@ object ShapeOps {
         )
     }
 
-    fun fuse(s: SaveState, aId: Long, cId: Long, now: Long, b: Balance): OpResult {
+    fun fuse(s: SaveState, aId: Long, cId: Long, now: Long, b: Balance, day: Long = -1, week: Long = -1): OpResult {
         if (aId == cId) return OpResult.Refused(Reason.SameShape)
         val a = s.shape(aId) ?: return OpResult.Refused(Reason.NotFound)
         val c = s.shape(cId) ?: return OpResult.Refused(Reason.NotFound)
@@ -218,6 +218,7 @@ object ShapeOps {
         if (x.profile.avatarShapeId == aId || x.profile.avatarShapeId == cId) x = x.copy(profile = x.profile.copy(avatarShapeId = 0))
         val (x2, shape) = GameLogic.addShape(x, child, now)
         val withStars = x2.copy(shapes = x2.shapes.map { if (it.id == shape.id) it.copy(stars = maxOf(a.stars, c.stars) / 2) else it })
-        return OpResult.Ok(withStars.copy(lastFused = shape.id, lastFusedParents = listOf(a.genome, c.genome)))
+        val done = withStars.copy(lastFused = shape.id, lastFusedParents = listOf(a.genome, c.genome))
+        return OpResult.Ok(if (day >= 0) Progress.track(done, Metric.FUSED, 1, day, week) else done)
     }
 }

@@ -34,6 +34,15 @@ import com.zunogen.shapelegends.feature.home.HomeNav
 import com.zunogen.shapelegends.feature.home.HomeScreen
 import com.zunogen.shapelegends.ftueNext
 import com.zunogen.shapelegends.ui.components.Toaster
+import com.zunogen.shapelegends.feature.meta.AchievementsScreen
+import com.zunogen.shapelegends.feature.meta.ChestOpenScreen
+import com.zunogen.shapelegends.feature.meta.DailyLoginScreen
+import com.zunogen.shapelegends.feature.meta.InboxScreen
+import com.zunogen.shapelegends.feature.meta.InventoryScreen
+import com.zunogen.shapelegends.feature.meta.MetaNav
+import com.zunogen.shapelegends.feature.meta.PurchaseScreen
+import com.zunogen.shapelegends.feature.meta.QuestsScreen
+import com.zunogen.shapelegends.feature.meta.ShopScreen
 import com.zunogen.shapelegends.feature.shapes.AscendScreen
 import com.zunogen.shapelegends.feature.shapes.CompareScreen
 import com.zunogen.shapelegends.feature.shapes.ForgeRevealScreen
@@ -80,7 +89,32 @@ fun AppNavGraph(nav: NavHostController, app: AppContainer, activity: Activity, t
         override fun shape(id: Long) { nav.navigate(S41ShapeDetail(id)) }
         override fun collection() { nav.navigate(S40Collection) { popUpTo(S10Home) } }
         override fun fusionResult() { nav.navigate(S54FusionResult) { popUpTo(S53Fusion) { inclusive = true } } }
-        override fun cores() = soon("Forge Core sources")
+        override fun cores() { nav.navigate(S85Purchase("Cores")) }
+    }
+
+    val metaNav = object : MetaNav {
+        override fun back() { nav.popBackStack() }
+        override fun home() = home()
+        override fun link(key: String) {
+            when (key) {
+                "battle" -> nav.navigate(S22StageDetail(app.store.current.campaign.next))
+                "campaign" -> nav.navigate(S20WorldMap)
+                "forge" -> nav.navigate(S51Forge)
+                "fusion" -> nav.navigate(S53Fusion)
+                "collection" -> nav.navigate(S40Collection)
+                "quests" -> nav.navigate(S80Quests)
+                "daily" -> nav.navigate(S13DailyLogin)
+                "shop" -> nav.navigate(S82Shop)
+                "recycle" -> nav.navigate(S48Recycle())
+                "achievements" -> nav.navigate(S81Achievements)
+                else -> soon(key.replaceFirstChar { it.uppercase() })
+            }
+        }
+        override fun chest(kind: String) { nav.navigate(S83ChestOpen(kind)) }
+        override fun shape(id: Long) { nav.navigate(S41ShapeDetail(id)) }
+        override fun purchase(currency: String) { nav.navigate(S85Purchase(currency)) }
+        override fun inventory() { nav.navigate(S84Inventory) }
+        override fun shop() { nav.navigate(S82Shop) }
     }
 
     NavHost(
@@ -108,11 +142,11 @@ fun AppNavGraph(nav: NavHostController, app: AppContainer, activity: Activity, t
             HomeScreen(object : HomeNav {
                 override fun profile() = soon("Profile")
                 override fun settings() = soon("Settings")
-                override fun purchase(currency: String) = soon("$currency sources")
-                override fun quests() = soon("Quests")
-                override fun daily() = soon("Daily rewards")
-                override fun inbox() = soon("Inbox")
-                override fun shop() = soon("Shop")
+                override fun purchase(currency: String) = nav.navigate(S85Purchase(currency))
+                override fun quests() = nav.navigate(S80Quests)
+                override fun daily() = nav.navigate(S13DailyLogin)
+                override fun inbox() = nav.navigate(S14Inbox)
+                override fun shop() = nav.navigate(S82Shop)
                 override fun collection() = nav.navigate(S40Collection)
                 override fun team() = nav.navigate(S23Team())
                 override fun shapeLab() = nav.navigate(S50ShapeLab)
@@ -173,6 +207,16 @@ fun AppNavGraph(nav: NavHostController, app: AppContainer, activity: Activity, t
         }
         composable<S33Victory> { VictoryScreen(resultNav) }
 
+        // Meta.
+        composable<S13DailyLogin> { DailyLoginScreen(metaNav) }
+        composable<S14Inbox> { InboxScreen(metaNav) }
+        composable<S80Quests> { QuestsScreen(metaNav) }
+        composable<S81Achievements> { AchievementsScreen(metaNav) }
+        composable<S82Shop> { ShopScreen(metaNav) }
+        composable<S83ChestOpen> { e -> ChestOpenScreen(e.toRoute<S83ChestOpen>().source, metaNav) }
+        composable<S84Inventory> { InventoryScreen(metaNav) }
+        composable<S85Purchase> { e -> PurchaseScreen(e.toRoute<S85Purchase>().currency, metaNav) }
+
         // Shapes.
         composable<S40Collection> {
             CollectionScreen(onBack = { nav.popBackStack() }, onShape = { nav.navigate(S41ShapeDetail(it)) }, onShapedex = { nav.navigate(S46Shapedex) }, onRecycle = { nav.navigate(S48Recycle()) })
@@ -204,7 +248,7 @@ fun AppNavGraph(nav: NavHostController, app: AppContainer, activity: Activity, t
         composable<S55Odds> { e -> OddsScreen(e.toRoute<S55Odds>().tab) { nav.popBackStack() } }
         composable<S42ShapeLevelUp> { e ->
             val r = e.toRoute<S42ShapeLevelUp>()
-            ShapeLevelUpScreen(r.id, onBack = { nav.popBackStack() }, onAscend = { nav.navigate(S43Ascend(r.id)) }, onCoins = { soon("Coin sources") })
+            ShapeLevelUpScreen(r.id, onBack = { nav.popBackStack() }, onAscend = { nav.navigate(S43Ascend(r.id)) }, onCoins = { nav.navigate(S85Purchase("Coins")) })
         }
         composable<S43Ascend> { e ->
             val r = e.toRoute<S43Ascend>()

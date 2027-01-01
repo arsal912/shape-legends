@@ -45,6 +45,10 @@ data class BattleStats(
     val damageDealt: Long = 0,
     val enemyHpPercent: Int = 0,
     val timeUp: Boolean = false,
+    val ultimateKos: Int = 0,
+    val advantageHits: Int = 0,
+    val tagStrikes: Int = 0,
+    val bestHit: Long = 0,
 )
 
 object Goals {

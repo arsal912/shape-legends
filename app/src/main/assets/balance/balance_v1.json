@@ -160,7 +160,7 @@
         "playerXpExponent": 1.35,
         "dailyLogin": [
             {
-                "coins": 1000,
+                "coins": 500,
                 "gems": 0,
                 "essence": 0,
                 "cores": 0,
@@ -190,17 +190,7 @@
                 "chests": 0
             },
             {
-                "coins": 0,
-                "gems": 0,
-                "essence": 50,
-                "cores": 0,
-                "tickets": 0,
-                "seasonXp": 0,
-                "playerXp": 0,
-                "chests": 0
-            },
-            {
-                "coins": 3000,
+                "coins": 1000,
                 "gems": 0,
                 "essence": 0,
                 "cores": 0,
@@ -211,7 +201,7 @@
             },
             {
                 "coins": 0,
-                "gems": 40,
+                "gems": 30,
                 "essence": 0,
                 "cores": 0,
                 "tickets": 0,
@@ -223,11 +213,21 @@
                 "coins": 0,
                 "gems": 0,
                 "essence": 0,
-                "cores": 3,
+                "cores": 2,
                 "tickets": 0,
                 "seasonXp": 0,
                 "playerXp": 0,
                 "chests": 0
+            },
+            {
+                "coins": 0,
+                "gems": 0,
+                "essence": 0,
+                "cores": 0,
+                "tickets": 0,
+                "seasonXp": 0,
+                "playerXp": 0,
+                "chests": 1
             }
         ],
         "dailyLoginScalePerWeek": 0.15,

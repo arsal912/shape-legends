@@ -53,7 +53,12 @@ data class SaveState(
     val lastFusedParents: List<Genome> = emptyList(),
     val lastResult: BattleRecord? = null,
     val clock: ClockState = ClockState(),
+    /** Consumable items: "sweep", "boost", "doubleCoins", chests "chest:epic", "chest:free", "chest:bonus". */
+    val items: Map<String, Long> = emptyMap(),
+    /** Wall time until which battle Coins are doubled. */
+    val doubleCoinsUntil: Long = 0,
 ) {
+    fun item(k: String): Long = items[k] ?: 0
     fun shape(id: Long): OwnedShape? = shapes.firstOrNull { it.id == id }
     val teamShapes: List<OwnedShape> get() = team.mapNotNull { shape(it) }
     val leader: OwnedShape? get() = teamShapes.firstOrNull() ?: shapes.firstOrNull()
@@ -225,7 +230,14 @@ data class ShopState(
 )
 
 @Serializable
-data class LoginState(val lastDay: Long = -1, val streak: Int = 0, val totalDays: Int = 0)
+data class LoginState(
+    val lastDay: Long = -1,
+    val streak: Int = 0,
+    val totalDays: Int = 0,
+    /** The Monday (epoch day) of the 7-day calendar on S13, and which of its days were claimed (0–6). */
+    val weekKey: Long = -1,
+    val claimedDays: Set<Int> = emptySet(),
+)
 
 @Serializable
 data class ForgeState(val pity: Int = 0, val freeDay: Long = -1, val total: Long = 0, val fusions: Long = 0)
@@ -271,6 +283,14 @@ data class LifetimeStats(
     val levelsGained: Long = 0,
     val ascensions: Long = 0,
     val playDays: Long = 0,
+    val shapesFound: Long = 0,
+    val ultimateKos: Long = 0,
+    val advantageHits: Long = 0,
+    val flawlessWins: Long = 0,
+    val tagStrikes: Long = 0,
+    val bestHit: Long = 0,
+    val seasonsPlayed: Long = 0,
+    val skillsUsed: Long = 0,
 )
 
 /** A battle that was started but not yet resolved. If the app dies, it is treated as abandoned. */
