@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>S83 Chest opening</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Russo+One&amp;family=Rubik:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#FFFFFF}a:hover{color:#FFFFFF}
+button{font-family:Rubik, system-ui, sans-serif}
+@keyframes wobble { 0% { transform: rotate(0deg); } 25% { transform: rotate(-6deg); } 75% { transform: rotate(6deg); } 100% { transform: rotate(0deg); } }
+.wobble { animation: wobble 0.5s ease-in-out infinite; transform-origin: 50% 90%; }
+@keyframes fly { from { transform: translateY(40px) scale(0.6); } to { transform: translateY(0px) scale(1); } }
+.fly { animation: fly 0.45s cubic-bezier(0.2, 0, 0, 1) both; }
+@media (prefers-reduced-motion: reduce) { .wobble, .fly { animation: none; } }
+</style>
+</helmet>
+<div style="position: relative; width: 800px; height: 360px; overflow: hidden; background: repeating-conic-gradient(from 0deg at 400px 180px, rgba(255,200,61,0.07) 0deg 9deg, rgba(11,16,32,0) 9deg 18deg), radial-gradient(circle at 400px 180px, #3A2A08 0%, #0B1020 65%); color: #F4F6FF; font-family: Rubik, system-ui, sans-serif">
+  <sc-if value="{{ closed }}" hint-placeholder-val="{{ true }}">
+    <button type="button" onClick="{{ open }}" aria-label="Tap the chest to open it" style="position: absolute; inset: 0; width: 800px; height: 360px; padding: 0; border: 0; background: none; color: #F4F6FF; cursor: pointer">
+      <svg class="wobble" width="180" height="180" viewBox="0 0 24 24" aria-hidden="true" style="position: absolute; left: 310px; top: 60px"><path d="M2 10 H22 V21 H2 Z M4 4 H20 L22 10 H2 Z" fill="#FFC83D" stroke="#7A4E00" stroke-width="0.8"></path><path d="M10 10 H14 V15 H10 Z" fill="#7A4E00"></path></svg>
+      <span style="position: absolute; left: 0; right: 0; top: 262px; text-align: center; font-family: 'Russo One', Rubik, sans-serif; font-size: 20px; letter-spacing: 3px">TAP TO OPEN</span>
+      <span style="position: absolute; left: 0; right: 0; top: 294px; text-align: center; font-size: 13px; color: #C9D2F2">Free chest · 4 rewards inside</span>
+    </button>
+  </sc-if>
+  <sc-if value="{{ opened }}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; left: 0; right: 0; top: 24px; text-align: center; font-family: 'Russo One', Rubik, sans-serif; font-size: 26px; color: #FFC83D">CHEST OPENED</div>
+    <div style="position: absolute; left: 80px; right: 80px; top: 76px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px">
+      <sc-for list="{{ rewards }}" as="r" hint-placeholder-count="4">
+        <div class="fly" style="height: 190px; box-sizing: border-box; padding: 12px 8px; border-radius: 18px; background: {{ r.bg }}; border: 2px solid {{ r.bd }}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; animation-delay: {{ r.delay }}">
+          <sc-if value="{{ r.isShape }}" hint-placeholder-val="{{ false }}"><dc-import name="ShapeFighter" seed="6606" px="{{ 96 }}" force-rarity="Rare" hint-size="96px,106px"></dc-import></sc-if>
+          <sc-if value="{{ r.isItem }}" hint-placeholder-val="{{ true }}"><svg width="64" height="64" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ r.icon }}" fill="{{ r.fill }}" stroke="{{ r.stroke }}" stroke-width="1.2" stroke-linejoin="round"></path></svg></sc-if>
+          <span style="font-size: 16px; font-weight: 700">{{ r.label }}</span>
+          <span style="font-size: 12px; color: {{ r.subColor }}">{{ r.sub }}</span>
+        </div>
+      </sc-for>
+    </div>
+    <div style="position: absolute; left: 0; right: 0; top: 296px; display: flex; justify-content: center; gap: 10px">
+      <a href="S40-Collection.dc.html" style="width: 160px; height: 44px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.16); background: #1A2347; color: #F4F6FF; text-decoration: none; font-size: 14px; font-weight: 600; display: flex; align-items: center; justify-content: center">See new Shape</a>
+      <a href="S82-Shop.dc.html" style="width: 200px; height: 44px; border-radius: 14px; background: linear-gradient(180deg, #FFD966 0%, #FFB82E 100%); color: #3A2600; text-decoration: none; font-size: 15px; font-weight: 700; display: flex; align-items: center; justify-content: center">Collect all</a>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":800,"height":360}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { opened: false }; }
+  renderVals() {
+    var self = this;
+    var o = this.state.opened;
+    var item = function (label, sub, icon, fill, stroke, delay) { return { label: label, sub: sub, icon: icon, fill: fill, stroke: stroke, isShape: false, isItem: true, bg: '#121933', bd: 'rgba(255,255,255,0.12)', subColor: '#A9B3D6', delay: delay }; };
+    return {
+      closed: !o, opened: o,
+      open: function () { self.setState({ opened: true }); },
+      rewards: [
+        item('800', 'Coins', 'M2 12 A10 10 0 1 0 22 12 A10 10 0 1 0 2 12 Z', '#FFC83D', '#B7791F', '0s'),
+        item('15', 'Gems', 'M6 4 H18 L22 9 L12 21 L2 9 Z', '#5EEAD4', '#0F766E', '0.1s'),
+        item('1', 'Forge Core', 'M12 2 L21 7 L21 17 L12 22 L3 17 L3 7 Z', '#8B5CF6', '#4C1D95', '0.2s'),
+        { label: 'New Shape!', sub: 'Rare', isShape: true, isItem: false, bg: 'linear-gradient(180deg, #14264A 0%, #121933 100%)', bd: '#3B82F6', subColor: '#7DB2FF', delay: '0.3s', icon: '', fill: '', stroke: '' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

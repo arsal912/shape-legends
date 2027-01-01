@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>S34 Defeat</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Russo+One&amp;family=Rubik:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#FFFFFF}a:hover{color:#FFFFFF}
+button{font-family:Rubik, system-ui, sans-serif}
+</style>
+</helmet>
+<div style="position: relative; width: 800px; height: 360px; overflow: hidden; background: radial-gradient(ellipse 240px 220px at 130px 210px, #2A1A2E 0%, #0B1020 100%); color: #F4F6FF; font-family: Rubik, system-ui, sans-serif">
+  <svg width="800" height="360" viewBox="0 0 800 360" aria-hidden="true" style="position: absolute; inset: 0">
+    <ellipse cx="130" cy="318" rx="100" ry="16" fill="#121933"></ellipse>
+  </svg>
+  <div style="position: absolute; left: 50px; top: 140px; width: 160px; opacity: 0.9"><dc-import name="ShapeFighter" seed="2012" px="{{ 160 }}" pose="hurt" force-element="Fire" force-class="Blitz" force-rarity="Epic" hint-size="160px,176px"></dc-import></div>
+
+  <div style="position: absolute; left: 256px; top: 22px; width: 520px; display: flex; flex-direction: column; gap: 10px">
+    <div style="display: flex; align-items: baseline; gap: 14px">
+      <h1 style="margin: 0; font-family: 'Russo One', Rubik, sans-serif; font-weight: 400; font-size: 36px; line-height: 40px; color: #FCA5A5; text-shadow: 0 3px 0 #5C1608">DEFEATED</h1>
+      <span style="font-size: 14px; color: #C9D2F2">Stage 3-7 · the enemy kept 41% HP</span>
+    </div>
+    <div style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 14px; background: rgba(239,68,68,0.10); border: 1px solid rgba(239,68,68,0.35)">
+      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 C13 6 18 8.5 18 14 A6 6 0 0 1 6 14 C6 10.5 8.5 9 9 6 C10 8 11 8.6 12 9 C12.3 6.5 11.2 4.4 12 2 Z" fill="#FF8A4C"></path></svg>
+      <span style="font-size: 13px; line-height: 18px">Burning Ground cost you 18% HP. That was the difference.</span>
+    </div>
+    <h2 style="margin: 2px 0 0; font-size: 12px; font-weight: 600; letter-spacing: 2px; color: #8C96BE">TRY THIS</h2>
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+      <sc-for list="{{ tips }}" as="tp" hint-placeholder-count="3">
+        <div style="height: 110px; box-sizing: border-box; padding: 10px 12px; border-radius: 14px; background: #121933; border: 1px solid rgba(255,255,255,0.08); display: flex; flex-direction: column; gap: 4px">
+          <span style="font-size: 14px; font-weight: 700">{{ tp.title }}</span>
+          <span style="flex: 1; font-size: 12px; line-height: 16px; color: #A9B3D6">{{ tp.body }}</span>
+          <sc-if value="{{ tp.isLink }}" hint-placeholder-val="{{ false }}">
+            <a href="S23-Team.dc.html" style="height: 32px; border-radius: 10px; background: #0E2A33; border: 1px solid rgba(94,234,212,0.5); color: #5EEAD4; text-decoration: none; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center">{{ tp.cta }}</a>
+          </sc-if>
+          <sc-if value="{{ tp.isLevel }}" hint-placeholder-val="{{ false }}">
+            <a href="S42-ShapeLevelUp.dc.html" style="height: 32px; border-radius: 10px; background: #0E2A33; border: 1px solid rgba(94,234,212,0.5); color: #5EEAD4; text-decoration: none; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center">{{ tp.cta }}</a>
+          </sc-if>
+          <sc-if value="{{ tp.isButton }}" hint-placeholder-val="{{ false }}">
+            <a href="S92-HowToPlay.dc.html" style="height: 32px; border-radius: 10px; background: #0E2A33; border: 1px solid rgba(94,234,212,0.5); color: #5EEAD4; text-decoration: none; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center">{{ tp.cta }}</a>
+          </sc-if>
+        </div>
+      </sc-for>
+    </div>
+    <div style="font-size: 12px; color: #A9B3D6">Lose 2 more times here and a free +10% Boost unlocks for this stage.</div>
+    <div style="display: flex; gap: 10px">
+      <a href="S10-Home.dc.html" style="width: 100px; height: 44px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.16); background: #1A2347; color: #F4F6FF; text-decoration: none; font-size: 14px; font-weight: 600; display: flex; align-items: center; justify-content: center">Home</a>
+      <a href="S23-Team.dc.html" style="width: 120px; height: 44px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.16); background: #1A2347; color: #F4F6FF; text-decoration: none; font-size: 14px; font-weight: 600; display: flex; align-items: center; justify-content: center">Edit team</a>
+      <a href="S24-Versus.dc.html" style="flex: 1; height: 44px; border-radius: 14px; background: linear-gradient(180deg, #7C3AED 0%, #4F46E5 100%); box-shadow: 0 0 0 1px rgba(255,255,255,0.18) inset, 0 6px 18px rgba(124,58,237,0.45); color: #FFFFFF; text-decoration: none; font-family: 'Russo One', Rubik, sans-serif; font-size: 18px; letter-spacing: 2px; display: flex; align-items: center; justify-content: center">RETRY</a>
+    </div>
+  </div>
+
+  <sc-if value="{{ hasToast }}" hint-placeholder-val="{{ false }}">
+    <div role="status" style="position: absolute; left: 50%; top: 12px; transform: translateX(-50%); max-width: 420px; padding: 8px 14px; border-radius: 12px; background: #1A2347; border: 1px solid rgba(94,234,212,0.5); font-size: 13px; color: #F4F6FF; text-align: center">{{ toast }}</div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":800,"height":360}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { toast: '' }; }
+  componentWillUnmount() { clearTimeout(this._t); }
+  renderVals() {
+    var self = this;
+    var say = function (msg) { return function () { clearTimeout(self._t); self.setState({ toast: msg }); self._t = setTimeout(function () { self.setState({ toast: '' }); }, 2000); }; };
+    return {
+      hasToast: !!this.state.toast, toast: this.state.toast,
+      tips: [
+        { title: 'Level up your lead', body: 'Lv 24 → 25 costs 2,400 Coins.', cta: 'Level up', isLink: false, isLevel: true, isButton: false, go: null },
+        { title: 'Swap in Fire', body: 'Fire hits Air for +30% damage.', cta: 'Edit team', isLink: true, isLevel: false, isButton: false, go: null },
+        { title: 'Keep moving', body: 'Dash between combos to dodge the burn.', cta: 'How to play', isLink: false, isLevel: false, isButton: true, go: null }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

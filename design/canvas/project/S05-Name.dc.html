@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>S05 Name your hero</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Russo+One&amp;family=Rubik:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#FFFFFF}a:hover{color:#FFFFFF}
+button{font-family:Rubik, system-ui, sans-serif}
+</style>
+</helmet>
+<div style="position: relative; width: 800px; height: 360px; overflow: hidden; background: radial-gradient(ellipse 240px 220px at 180px 200px, #3A1A3A 0%, rgba(11,16,32,0) 100%), #0B1020; color: #F4F6FF; font-family: Rubik, system-ui, sans-serif">
+  <svg width="800" height="360" viewBox="0 0 800 360" aria-hidden="true" style="position: absolute; inset: 0">
+    <ellipse cx="180" cy="300" rx="120" ry="20" fill="#121933"></ellipse>
+    <ellipse cx="180" cy="296" rx="120" ry="20" fill="none" stroke="#FF8A4C" stroke-opacity="0.5" stroke-width="2"></ellipse>
+  </svg>
+  <div style="position: absolute; left: 95px; top: 110px; width: 170px"><dc-import name="ShapeFighter" seed="2012" px="{{ 170 }}" pose="victory" animate="{{ true }}" force-element="Fire" force-class="Blitz" force-rarity="Epic" hint-size="170px,187px"></dc-import></div>
+  <div style="position: absolute; left: 24px; top: 20px; display: flex; flex-direction: column; gap: 2px">
+    <span style="font-size: 12px; font-weight: 700; letter-spacing: 2px; color: #FFB48F">YOUR FIRST SHAPE</span>
+    <dc-import name="ShapeFighter" seed="2012" mode="name" px="{{ 20 }}" force-element="Fire" force-class="Blitz" force-rarity="Epic" hint-size="80px,24px"></dc-import>
+  </div>
+
+  <section aria-label="Name your hero" style="position: absolute; left: 360px; top: 24px; width: 416px; box-sizing: border-box; padding: 16px 22px; border-radius: 20px; background: #121933; border: 1px solid rgba(255,255,255,0.10); display: flex; flex-direction: column; gap: 8px">
+    <h1 style="margin: 0; font-family: 'Russo One', Rubik, sans-serif; font-weight: 400; font-size: 24px; line-height: 28px">Name your hero</h1>
+    <p style="margin: 0; font-size: 13px; line-height: 18px; color: #A9B3D6">Shown on your profile. You can change it later in Profile.</p>
+    <label for="hero-name" style="font-size: 12px; font-weight: 600; letter-spacing: 2px; color: #8C96BE; margin-top: 4px">HERO NAME</label>
+    <div style="display: flex; gap: 8px">
+      <input id="hero-name" type="text" maxlength="20" value="{{ name }}" onChange="{{ onName }}" aria-describedby="name-hint" style="flex: 1; min-width: 0; height: 48px; box-sizing: border-box; padding: 0 14px; border-radius: 12px; border: 2px solid {{ inputBorder }}; background: #0B1020; color: #F4F6FF; font-family: 'Russo One', Rubik, sans-serif; font-size: 20px">
+      <button type="button" onClick="{{ dice }}" aria-label="Random name" style="width: 48px; height: 48px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.16); background: #1A2347; display: flex; align-items: center; justify-content: center">
+        <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="#F4F6FF" stroke-width="2"></rect><circle cx="8" cy="8" r="1.6" fill="#F4F6FF"></circle><circle cx="16" cy="8" r="1.6" fill="#F4F6FF"></circle><circle cx="12" cy="12" r="1.6" fill="#F4F6FF"></circle><circle cx="8" cy="16" r="1.6" fill="#F4F6FF"></circle><circle cx="16" cy="16" r="1.6" fill="#F4F6FF"></circle></svg>
+      </button>
+    </div>
+    <div id="name-hint" role="status" style="display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: {{ msgColor }}">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="{{ msgColor }}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ msgIcon }}"></path></svg>{{ msg }}</div>
+    <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap">
+      <span style="font-size: 12px; color: #A9B3D6">Ideas:</span>
+      <sc-for list="{{ ideas }}" as="idea" hint-placeholder-count="3">
+        <button type="button" onClick="{{ idea.use }}" style="height: 32px; padding: 0 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.16); background: #0B1020; color: #C9D2F2; font-size: 13px; font-weight: 600">{{ idea.label }}</button>
+      </sc-for>
+    </div>
+    <div style="display: flex; gap: 10px; margin-top: 4px">
+      <a href="S06-Tutorial.dc.html" style="width: 120px; height: 48px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.16); background: #1A2347; color: #F4F6FF; text-decoration: none; font-size: 14px; font-weight: 600; display: flex; align-items: center; justify-content: center">Skip</a>
+      <sc-if value="{{ valid }}" hint-placeholder-val="{{ true }}">
+        <a href="S06-Tutorial.dc.html" style="flex: 1; height: 48px; border-radius: 14px; background: linear-gradient(180deg, #7C3AED 0%, #4F46E5 100%); color: #FFFFFF; text-decoration: none; font-size: 15px; font-weight: 700; display: flex; align-items: center; justify-content: center">Continue</a>
+      </sc-if>
+      <sc-if value="{{ invalid }}" hint-placeholder-val="{{ false }}">
+        <button type="button" disabled style="flex: 1; height: 48px; border: 0; border-radius: 14px; background: #2A3358; color: #6B76A0; font-size: 15px; font-weight: 700">Continue</button>
+      </sc-if>
+    </div>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":800,"height":360}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { name: 'Nova', n: 0 };
+  }
+  renderVals() {
+    var self = this;
+    var POOL = ['Kairo', 'Lumen', 'Pixa', 'Sable', 'Orin', 'Juno', 'Tarek', 'Mira', 'Zed', 'Rook', 'Ember', 'Vale'];
+    var BANNED = ['ass', 'sex', 'fuk', 'tit', 'cum', 'kkk', 'dik', 'nazi'];
+    var raw = this.state.name;
+    var t = raw.trim();
+    var low = t.toLowerCase();
+    var bad = BANNED.some(function (b) { return low.indexOf(b) >= 0; });
+    var msg, ok = false;
+    if (t.length < 3) msg = 'At least 3 characters';
+    else if (t.length > 12) msg = '12 characters at most';
+    else if (!/^[A-Za-z0-9 ]+$/.test(t)) msg = 'Letters, numbers and spaces only';
+    else if (bad) msg = 'Please choose a different name';
+    else { msg = 'Looks great!'; ok = true; }
+    var n = this.state.n;
+    var ideas = [0, 1, 2].map(function (k) {
+      var nm = POOL[(n * 3 + k) % POOL.length];
+      return { label: nm, use: function () { self.setState({ name: nm }); } };
+    });
+    return {
+      name: raw, valid: ok, invalid: !ok, msg: msg,
+      msgColor: ok ? '#4ADE80' : '#FCA5A5',
+      msgIcon: ok ? 'M5 12 L10 17 L19 7' : 'M12 7 V13 M12 17 V17.5',
+      inputBorder: ok ? 'rgba(74,222,128,0.6)' : 'rgba(252,165,165,0.8)',
+      ideas: ideas,
+      onName: function (e) { self.setState({ name: e && e.target ? e.target.value : '' }); },
+      dice: function () { var k = Math.floor(Math.random() * POOL.length); self.setState({ name: POOL[k], n: self.state.n + 1 }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>S03 Welcome</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Russo+One&amp;family=Rubik:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#FFFFFF}a:hover{color:#FFFFFF}
+button{font-family:Rubik, system-ui, sans-serif}
+</style>
+</helmet>
+<div style="position: relative; width: 800px; height: 360px; overflow: hidden; background: radial-gradient(ellipse 260px 220px at 200px 200px, #2A2166 0%, rgba(11,16,32,0) 100%), #0B1020; color: #F4F6FF; font-family: Rubik, system-ui, sans-serif">
+  <svg width="800" height="360" viewBox="0 0 800 360" aria-hidden="true" style="position: absolute; inset: 0">
+    <ellipse cx="200" cy="314" rx="170" ry="22" fill="#121933"></ellipse>
+    <ellipse cx="200" cy="310" rx="170" ry="22" fill="none" stroke="#5EEAD4" stroke-opacity="0.45" stroke-width="2"></ellipse>
+  </svg>
+  <div style="position: absolute; left: 40px; top: 150px; width: 120px"><dc-import name="ShapeFighter" seed="{{ l.seed }}" px="{{ 120 }}" animate="{{ true }}" force-element="{{ l.fe }}" force-class="{{ l.fc }}" force-rarity="{{ l.fr }}" hint-size="120px,132px"></dc-import></div>
+  <div style="position: absolute; left: 240px; top: 150px; width: 120px"><dc-import name="ShapeFighter" seed="{{ r.seed }}" px="{{ 120 }}" flip="{{ true }}" animate="{{ true }}" force-element="{{ r.fe }}" force-class="{{ r.fc }}" force-rarity="{{ r.fr }}" hint-size="120px,132px"></dc-import></div>
+  <div style="position: absolute; left: 115px; top: 140px; width: 170px"><dc-import name="ShapeFighter" seed="{{ c.seed }}" px="{{ 170 }}" pose="victory" animate="{{ true }}" force-element="{{ c.fe }}" force-class="{{ c.fc }}" force-rarity="{{ c.fr }}" hint-size="170px,187px"></dc-import></div>
+
+  <div style="position: absolute; left: 420px; top: 28px; width: 356px; display: flex; flex-direction: column; gap: 14px">
+    <h1 style="margin: 0; font-family: 'Russo One', Rubik, sans-serif; font-weight: 400; font-size: 26px; line-height: 30px">Welcome to Shape Legends</h1>
+    <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px">
+      <sc-for list="{{ points }}" as="pt" hint-placeholder-count="3">
+        <li style="display: flex; align-items: center; gap: 12px">
+          <span style="width: 36px; height: 36px; flex-shrink: 0; border-radius: 10px; background: {{ pt.bg }}; display: flex; align-items: center; justify-content: center">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{ pt.stroke }}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ pt.icon }}"></path></svg>
+          </span>
+          <span style="font-size: 14px; line-height: 19px">{{ pt.text }}</span>
+        </li>
+      </sc-for>
+    </ul>
+    <p style="margin: 0; font-size: 12px; line-height: 17px; color: #A9B3D6">By playing you agree to the <button type="button" onClick="{{ openTerms }}" style="padding: 0; border: 0; background: none; color: #7DD3FC; font-size: 12px; text-decoration: underline; cursor: pointer">Terms</button> and <button type="button" onClick="{{ openPrivacy }}" style="padding: 0; border: 0; background: none; color: #7DD3FC; font-size: 12px; text-decoration: underline; cursor: pointer">Privacy Policy</button>.</p>
+    <a href="S04-Starter.dc.html" style="height: 52px; border-radius: 16px; background: linear-gradient(180deg, #7C3AED 0%, #4F46E5 100%); box-shadow: 0 0 0 1px rgba(255,255,255,0.18) inset, 0 8px 24px rgba(124,58,237,0.45); color: #FFFFFF; text-decoration: none; font-family: 'Russo One', Rubik, sans-serif; font-size: 20px; letter-spacing: 2px; display: flex; align-items: center; justify-content: center">PLAY</a>
+  </div>
+
+  <sc-if value="{{ docOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; inset: 0; background: rgba(5,8,20,0.8); display: flex; align-items: center; justify-content: center">
+      <div role="dialog" aria-label="{{ docTitle }}" style="width: 480px; box-sizing: border-box; padding: 20px 22px; border-radius: 20px; background: #121933; border: 1px solid rgba(255,255,255,0.12); display: flex; flex-direction: column; gap: 10px">
+        <div style="display: flex; justify-content: space-between; align-items: center">
+          <h2 style="margin: 0; font-size: 18px; font-weight: 700">{{ docTitle }}</h2>
+          <button type="button" onClick="{{ closeDoc }}" aria-label="Close" style="width: 44px; height: 44px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.14); background: #1A2347; display: flex; align-items: center; justify-content: center">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F4F6FF" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6 L18 18 M18 6 L6 18"></path></svg>
+          </button>
+        </div>
+        <p style="margin: 0; font-size: 13px; line-height: 20px; color: #C9D2F2; white-space: pre-line">{{ docText }}</p>
+        <div style="font-size: 12px; color: #8C96BE">The full text opens as a scrolling page in the game. You can read it again any time in Settings › About.</div>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":800,"height":360}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { doc: '' };
+  }
+  renderVals() {
+    var self = this;
+    var docs = {
+      privacy: { title: 'Privacy Policy', text: 'Shape Legends works fully offline.\nWe do not collect, store or share any personal data.\nYour progress is saved only on this device. You can export or delete it in Settings › Data.' },
+      terms: { title: 'Terms', text: 'Shape Legends is free to play and needs no account.\nAll rewards are earned in the game and have no cash value.\nPlease play fair and have fun.' }
+    };
+    var d = docs[this.state.doc];
+    return {
+      l: { seed: 2401, fe: 'Water', fc: 'Guardian', fr: 'Epic' },
+      c: { seed: 2012, fe: 'Fire', fc: 'Blitz', fr: 'Epic' },
+      r: { seed: 2402, fe: 'Air', fc: 'Mystic', fr: 'Epic' },
+      points: [
+        { text: 'Collect endless fighters made of shapes', bg: '#2E2A7A', stroke: '#C4B5FD', icon: 'M4 4 H11 V11 H4 Z M13 4 H20 V11 H13 Z M4 13 H11 V20 H4 Z M13 13 H20 V20 H13 Z' },
+        { text: 'Fast 1v1 battles with tag-team swaps', bg: '#3A1A14', stroke: '#FF8A4C', icon: 'M14.5 3 L21 3 L21 9.5 L11 19.5 L8.5 17 L6.5 19 L5 17.5 L7 15.5 L4.5 13 Z' },
+        { text: 'Play offline. No account, no sign-in.', bg: '#0E3A44', stroke: '#5EEAD4', icon: 'M5 12 L10 17 L19 7' }
+      ],
+      docOpen: !!d, docTitle: d ? d.title : '', docText: d ? d.text : '',
+      openPrivacy: function () { self.setState({ doc: 'privacy' }); },
+      openTerms: function () { self.setState({ doc: 'terms' }); },
+      closeDoc: function () { self.setState({ doc: '' }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

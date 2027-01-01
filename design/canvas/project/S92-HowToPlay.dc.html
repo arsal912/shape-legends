@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>S92 How to play</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Russo+One&amp;family=Rubik:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#FFFFFF}a:hover{color:#FFFFFF}
+button{font-family:Rubik, system-ui, sans-serif}
+</style>
+</helmet>
+<div style="position: relative; width: 800px; height: 360px; overflow: hidden; background: radial-gradient(ellipse 420px 200px at 400px 100px, #161D42 0%, #0B1020 100%); color: #F4F6FF; font-family: Rubik, system-ui, sans-serif">
+  <header style="position: absolute; left: 24px; right: 24px; top: 10px; height: 44px; display: flex; align-items: center; gap: 12px">
+    <a href="S90-Settings.dc.html" aria-label="Back" style="width: 44px; height: 44px; flex-shrink: 0; border-radius: 14px; border: 1px solid rgba(255,255,255,0.14); background: rgba(18,25,51,0.85); display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F4F6FF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 L8 12 L15 19"></path></svg></a>
+    <h1 style="margin: 0; font-family: 'Russo One', Rubik, sans-serif; font-weight: 400; font-size: 22px">How to play</h1>
+    <div role="tablist" aria-label="Topics" style="margin-left: auto; display: flex; gap: 4px; padding: 3px; border-radius: 12px; background: #0B1020">
+      <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="5">
+        <button type="button" role="tab" aria-selected="{{ t.sel }}" onClick="{{ t.pick }}" style="height: 36px; padding: 0 12px; border-radius: 10px; border: 0; background: {{ t.bg }}; color: {{ t.fg }}; font-size: 13px; font-weight: 700">{{ t.label }}</button>
+      </sc-for>
+    </div>
+  </header>
+
+  <section role="tabpanel" aria-label="{{ tabName }}" style="position: absolute; left: 24px; right: 24px; top: 64px; height: 284px; box-sizing: border-box; padding: 14px 16px; border-radius: 18px; background: rgba(18,25,51,0.92); border: 1px solid rgba(255,255,255,0.08); overflow: hidden">
+    <sc-if value="{{ isList }}" hint-placeholder-val="{{ true }}">
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 16px">
+        <sc-for list="{{ entries }}" as="e" hint-placeholder-count="6">
+          <div style="display: flex; gap: 10px; align-items: flex-start">
+            <span style="width: 36px; height: 36px; flex-shrink: 0; border-radius: 10px; background: #0B1020; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{ e.color }}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ e.icon }}"></path></svg></span>
+            <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 700">{{ e.title }}</span><span style="font-size: 12px; line-height: 17px; color: #C9D2F2">{{ e.text }}</span></span>
+          </div>
+        </sc-for>
+      </div>
+    </sc-if>
+    <sc-if value="{{ isElements }}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; align-items: center; gap: 24px; height: 100%">
+        <svg width="250" height="250" viewBox="0 0 250 250" role="img" aria-label="Fire beats Air, Air beats Earth, Earth beats Water, Water beats Fire">
+          <defs><marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#C9D2F2"></path></marker></defs>
+          <path d="M125 48 Q196 54 200 112" fill="none" stroke="#C9D2F2" stroke-width="2.5" marker-end="url(#ar)"></path>
+          <path d="M202 140 Q196 196 138 202" fill="none" stroke="#C9D2F2" stroke-width="2.5" marker-end="url(#ar)"></path>
+          <path d="M110 202 Q54 196 48 140" fill="none" stroke="#C9D2F2" stroke-width="2.5" marker-end="url(#ar)"></path>
+          <path d="M48 110 Q54 54 110 48" fill="none" stroke="#C9D2F2" stroke-width="2.5" marker-end="url(#ar)"></path>
+          <circle cx="125" cy="36" r="26" fill="#FF5A36"></circle><text x="125" y="41" text-anchor="middle" font-size="13" font-weight="700" fill="#0B1020">Fire</text>
+          <circle cx="214" cy="125" r="26" fill="#5EEAD4"></circle><text x="214" y="130" text-anchor="middle" font-size="13" font-weight="700" fill="#0B1020">Air</text>
+          <circle cx="125" cy="214" r="26" fill="#C98B3A"></circle><text x="125" y="219" text-anchor="middle" font-size="13" font-weight="700" fill="#0B1020">Earth</text>
+          <circle cx="36" cy="125" r="26" fill="#2F8BFF"></circle><text x="36" y="130" text-anchor="middle" font-size="13" font-weight="700" fill="#0B1020">Water</text>
+        </svg>
+        <div style="flex: 1; display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 15px; font-weight: 700">Arrows point at the element each one beats.</span>
+          <span style="display: flex; align-items: center; gap: 10px; font-size: 14px"><span style="height: 28px; padding: 0 10px; border-radius: 999px; background: #FFD84D; color: #0B1020; font-size: 13px; font-weight: 700; display: flex; align-items: center">Light</span><svg width="40" height="14" viewBox="0 0 40 14" aria-hidden="true"><path d="M2 7 H38 M32 2 L38 7 L32 12 M8 2 L2 7 L8 12" fill="none" stroke="#C9D2F2" stroke-width="2"></path></svg><span style="height: 28px; padding: 0 10px; border-radius: 999px; background: #B04BFF; color: #0B1020; font-size: 13px; font-weight: 700; display: flex; align-items: center">Shadow</span><span style="font-size: 13px; color: #C9D2F2">beat each other</span></span>
+          <span style="font-size: 14px; color: #C9D2F2">Advantage: <b style="color: #4ADE80">+30% damage</b>. Disadvantage: <b style="color: #FCA5A5">−20% damage</b>.</span>
+          <span style="font-size: 13px; line-height: 19px; color: #A9B3D6">Check the element tip on every stage screen, then lead with the Shape that has the advantage.</span>
+        </div>
+      </div>
+    </sc-if>
+    <sc-if value="{{ isClasses }}" hint-placeholder-val="{{ false }}">
+      <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; height: 100%">
+        <sc-for list="{{ classes }}" as="c" hint-placeholder-count="4">
+          <div style="border-radius: 14px; background: #0E1430; padding: 10px; display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center">
+            <dc-import name="ShapeFighter" seed="{{ c.seed }}" px="{{ 110 }}" force-class="{{ c.name }}" force-rarity="Epic" hint-size="110px,121px"></dc-import>
+            <span style="font-size: 15px; font-weight: 700">{{ c.name }}</span>
+            <span style="font-size: 12px; line-height: 17px; color: #C9D2F2">{{ c.text }}</span>
+          </div>
+        </sc-for>
+      </div>
+    </sc-if>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":800,"height":360}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { tab: 'controls' }; }
+  renderVals() {
+    var self = this;
+    var t = this.state.tab;
+    var LISTS = {
+      controls: [
+        { title: 'Move', text: 'Drag the stick. Push up to jump, double-tap a direction to dash.', icon: 'M12 3 V21 M3 12 H21 M12 3 L9 6 M12 3 L15 6', color: '#C9D2F2' },
+        { title: 'Attack', text: 'Tap again and again for a 4-hit combo. Hit 4 knocks down.', icon: 'M14.5 3 L21 3 L21 9.5 L11 19.5 L8.5 17 L6.5 19 L5 17.5 L7 15.5 L4.5 13 Z', color: '#A78BFA' },
+        { title: 'Guard', text: 'Hold to block. Tap just before a hit for a Perfect Guard and +15 Energy.', icon: 'M12 2 L20 5 V11 C20 16 16.5 19.5 12 22 C7.5 19.5 4 16 4 11 V5 Z', color: '#C9D2F2' },
+        { title: 'Skills', text: 'Two strong moves per Shape. They recharge in a few seconds.', icon: 'M3 13 L13 13 L10 20 L21 9 L11 9 L14 3 Z', color: '#FF8A4C' },
+        { title: 'Ultimate', text: 'Hits fill your Energy ring. When it glows, unleash the Ultimate.', icon: 'M12 1 L14.6 8.4 L22 9.2 L16.4 14 L18.2 21.6 L12 17.6 L5.8 21.6 L7.6 14 L2 9.2 L9.4 8.4 Z', color: '#22D3EE' },
+        { title: 'Tag', text: 'Tap a teammate to swap them in with a free strike. 8 s cooldown.', icon: 'M7 7 H17 L14 4 M17 17 H7 L10 20', color: '#5EEAD4' }
+      ],
+      modes: [
+        { title: 'Campaign', text: 'Chapters that never end. Each has 10 stages and a boss.', icon: 'M5 21 V4 M5 4 H16 L14 8 L16 12 H5', color: '#C4B5FD' },
+        { title: 'Endless Tower', text: 'Climb one floor at a time. Elite every 5th, boss every 10th.', icon: 'M7 21 V9 H17 V21 Z M11 21 V17 H13 V21', color: '#5EEAD4' },
+        { title: 'Arena', text: 'Ranked fights against rival teams. Climb from Bronze to Legend.', icon: 'M5 19 L19 5 M19 19 L5 5', color: '#FCA5A5' },
+        { title: 'Challenges', text: 'Daily, weekly and 3-day fights with twisted rules.', icon: 'M13 2 L5 14 H11 L10 22 L18 10 H12 Z', color: '#FFC83D' },
+        { title: 'Seasons', text: 'A new 28-day season with a free pass, missions and rivals.', icon: 'M12 2 C13 6 18 8.5 18 14 A6 6 0 0 1 6 14 C6 10.5 8.5 9 9 6 Z', color: '#FF8A4C' },
+        { title: 'Shape Lab', text: 'Forge brand-new Shapes or fuse two into one.', icon: 'M9 3 H15 M10 3 V9 L5 19 H19 L14 9 V3', color: '#8B5CF6' }
+      ],
+      glossary: [
+        { title: 'Energy', text: 'Fills as you fight. A full ring powers your Ultimate.', icon: 'M3 12 A9 9 0 1 0 21 12 A9 9 0 1 0 3 12', color: '#22D3EE' },
+        { title: 'Essence', text: 'Made by recycling Shapes. Spent to Ascend and upgrade skills.', icon: 'M12 2 L19 12 L12 22 L5 12 Z', color: '#F0ABFC' },
+        { title: 'Ascend', text: 'Adds a star, raises the level cap by 10 and boosts all stats.', icon: 'M12 2 L14.9 8.6 L22 9.3 L16.6 14 L18.2 21 L12 17.3 L5.8 21 L7.4 14 L2 9.3 L9.1 8.6 Z', color: '#FFC83D' },
+        { title: 'Forge Core', text: 'Spent in the Forge to create a new Shape.', icon: 'M12 2 L21 7 L21 17 L12 22 L3 17 L3 7 Z', color: '#8B5CF6' },
+        { title: 'Modifier', text: 'A special rule for one battle, like Low Gravity or Burning Ground.', icon: 'M4 6 H20 M4 12 H20 M4 18 H20', color: '#FFE7A3' },
+        { title: 'Guarantee', text: 'Forge 50 times without a Legendary and the next one is Legendary+.', icon: 'M5 12 L10 17 L19 7', color: '#4ADE80' }
+      ]
+    };
+    var NAMES = { controls: 'Controls', elements: 'Elements', classes: 'Classes', modes: 'Modes', glossary: 'Glossary' };
+    return {
+      tabs: ['controls', 'elements', 'classes', 'modes', 'glossary'].map(function (k) { var on = t === k; return { label: NAMES[k], sel: on ? 'true' : 'false', bg: on ? '#4F46E5' : 'transparent', fg: on ? '#FFFFFF' : '#C9D2F2', pick: function () { self.setState({ tab: k }); } }; }),
+      tabName: NAMES[t],
+      isList: !!LISTS[t], isElements: t === 'elements', isClasses: t === 'classes',
+      entries: LISTS[t] || [],
+      classes: [
+        { name: 'Guardian', seed: 5301, text: 'Tough and heavy. Big HP and DEF, slower moves.' },
+        { name: 'Blitz', seed: 5302, text: 'Fast and sharp. Quick combos, less HP.' },
+        { name: 'Mystic', seed: 5303, text: 'Ranged skills that hit from afar.' },
+        { name: 'Striker', seed: 5304, text: 'Balanced fighters that are good at everything.' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>S96 Rate the game</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Russo+One&amp;family=Rubik:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#FFFFFF}a:hover{color:#FFFFFF}
+button{font-family:Rubik, system-ui, sans-serif}
+</style>
+</helmet>
+<div style="position: relative; width: 800px; height: 360px; overflow: hidden; background: radial-gradient(circle at 400px 160px, #3A2A08 0%, #070A16 65%); color: #F4F6FF; font-family: Rubik, system-ui, sans-serif">
+  <sc-if value="{{ ask }}" hint-placeholder-val="{{ true }}">
+    <div role="dialog" aria-label="Enjoying Shape Legends?" style="position: absolute; left: 200px; top: 40px; width: 400px; box-sizing: border-box; padding: 18px 20px; border-radius: 22px; background: #121933; border: 1px solid rgba(255,200,61,0.45); display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center">
+      <dc-import name="ShapeFighter" seed="2012" px="{{ 110 }}" pose="victory" animate="{{ true }}" force-element="Fire" force-class="Blitz" force-rarity="Epic" hint-size="110px,121px"></dc-import>
+      <h1 style="margin: 0; font-size: 20px; font-weight: 700">Enjoying Shape Legends?</h1>
+      <p style="margin: 0; font-size: 13px; color: #C9D2F2">That boss never stood a chance. Would you tell us how we are doing?</p>
+      <div style="width: 100%; display: flex; gap: 10px; margin-top: 4px">
+        <button type="button" onClick="{{ no }}" style="flex: 1; height: 44px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.16); background: #1A2347; color: #F4F6FF; font-size: 14px; font-weight: 600">Not really</button>
+        <button type="button" onClick="{{ yes }}" style="flex: 1; height: 44px; border: 0; border-radius: 14px; background: linear-gradient(180deg, #FFD966 0%, #FFB82E 100%); color: #3A2600; font-size: 14px; font-weight: 700">Yes, love it!</button>
+      </div>
+    </div>
+  </sc-if>
+  <sc-if value="{{ sheet }}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; inset: 0; background: rgba(0,0,0,0.55)"></div>
+    <div role="dialog" aria-label="System review sheet" style="position: absolute; left: 190px; top: 70px; width: 420px; height: 290px; box-sizing: border-box; padding: 18px 20px; border-radius: 24px 24px 0 0; background: #F4F6FF; color: #101426; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center">
+      <span style="width: 40px; height: 4px; border-radius: 2px; background: #C3CAD8; display: block"></span>
+      <span style="font-size: 12px; font-weight: 700; letter-spacing: 2px; color: #5C6688">SYSTEM REVIEW SHEET · DRAWN BY ANDROID</span>
+      <span style="font-size: 16px; font-weight: 700">Rate Shape Legends</span>
+      <div style="display: flex; gap: 6px" aria-hidden="true">
+        <sc-for list="{{ stars }}" as="s" hint-placeholder-count="5"><svg width="34" height="34" viewBox="0 0 24 24"><path d="M12 2 L14.9 8.6 L22 9.3 L16.6 14 L18.2 21 L12 17.3 L5.8 21 L7.4 14 L2 9.3 L9.1 8.6 Z" fill="none" stroke="#5C6688" stroke-width="1.6"></path></svg></sc-for>
+      </div>
+      <span style="font-size: 12px; line-height: 17px; color: #5C6688">The game only asks Android to show its own review sheet. We never see your rating or account.</span>
+      <a href="S33-Victory.dc.html" style="margin-top: auto; width: 180px; height: 44px; border-radius: 14px; background: #101426; color: #F4F6FF; text-decoration: none; font-size: 14px; font-weight: 600; display: flex; align-items: center; justify-content: center">Close sheet</a>
+    </div>
+  </sc-if>
+  <sc-if value="{{ feedback }}" hint-placeholder-val="{{ false }}">
+    <div role="dialog" aria-label="Help us improve" style="position: absolute; left: 200px; top: 60px; width: 400px; box-sizing: border-box; padding: 18px 20px; border-radius: 22px; background: #121933; border: 1px solid rgba(255,255,255,0.14); display: flex; flex-direction: column; gap: 10px">
+      <h1 style="margin: 0; font-size: 20px; font-weight: 700">Sorry to hear that</h1>
+      <p style="margin: 0; font-size: 13px; line-height: 19px; color: #C9D2F2">Tell us what would make Shape Legends better. We read every message.</p>
+      <a href="mailto:zunogenofficial@gmail.com?subject=Shape%20Legends%20feedback" style="height: 44px; border-radius: 14px; background: linear-gradient(180deg, #7C3AED 0%, #4F46E5 100%); color: #FFFFFF; text-decoration: none; font-size: 14px; font-weight: 700; display: flex; align-items: center; justify-content: center">Send feedback by email</a>
+      <a href="S33-Victory.dc.html" style="height: 44px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.16); background: #1A2347; color: #F4F6FF; text-decoration: none; font-size: 14px; font-weight: 600; display: flex; align-items: center; justify-content: center">Maybe later</a>
+    </div>
+  </sc-if>
+  <div style="position: absolute; left: 24px; top: 12px; width: 160px; font-size: 11px; line-height: 15px; color: #8C96BE">Shown at most once every 60 days, only after a 3-star boss win</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":800,"height":360}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { step: 'ask' }; }
+  renderVals() {
+    var self = this;
+    var s = this.state.step;
+    return {
+      ask: s === 'ask', sheet: s === 'sheet', feedback: s === 'feedback',
+      yes: function () { self.setState({ step: 'sheet' }); },
+      no: function () { self.setState({ step: 'feedback' }); },
+      stars: [1, 2, 3, 4, 5]
+    };
+  }
+}
+</script>
+</body>
+</html>

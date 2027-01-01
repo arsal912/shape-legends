@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>S61 Endless Tower</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Russo+One&amp;family=Rubik:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#FFFFFF}a:hover{color:#FFFFFF}
+button{font-family:Rubik, system-ui, sans-serif}
+.ladder::-webkit-scrollbar{width:6px}.ladder::-webkit-scrollbar-thumb{background:#2A3358;border-radius:3px}
+</style>
+</helmet>
+<div style="position: relative; width: 800px; height: 360px; overflow: hidden; background: linear-gradient(180deg, #0A2A33 0%, #0B1020 60%); color: #F4F6FF; font-family: Rubik, system-ui, sans-serif">
+  <header style="position: absolute; left: 24px; right: 24px; top: 10px; height: 44px; display: flex; align-items: center; gap: 12px">
+    <a href="S60-Modes.dc.html" aria-label="Back to modes" style="width: 44px; height: 44px; flex-shrink: 0; border-radius: 14px; border: 1px solid rgba(255,255,255,0.14); background: rgba(18,25,51,0.85); display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F4F6FF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 L8 12 L15 19"></path></svg></a>
+    <h1 style="margin: 0; font-family: 'Russo One', Rubik, sans-serif; font-weight: 400; font-size: 22px">Endless Tower</h1>
+    <span style="height: 26px; padding: 0 10px; border-radius: 999px; background: #0E3A44; border: 1px solid rgba(94,234,212,0.5); color: #5EEAD4; font-size: 12px; font-weight: 700; display: flex; align-items: center">Best floor 12</span>
+    <span style="margin-left: auto; font-size: 12px; color: #A9B3D6">Every 5th floor is elite, every 10th a boss. It never ends.</span>
+  </header>
+
+  <ol class="ladder" aria-label="Tower floors" style="position: absolute; left: 24px; top: 64px; width: 330px; height: 284px; margin: 0; padding: 0 6px 0 0; list-style: none; overflow-y: auto; display: flex; flex-direction: column; gap: 6px">
+    <sc-for list="{{ floors }}" as="f" hint-placeholder-count="8">
+      <li>
+        <button type="button" onClick="{{ f.pick }}" aria-pressed="{{ f.pressed }}" aria-label="{{ f.aria }}" style="width: 100%; height: 40px; box-sizing: border-box; padding: 0 12px; border-radius: 12px; border: 2px solid {{ f.bd }}; background: {{ f.bg }}; color: #F4F6FF; display: flex; align-items: center; gap: 10px; opacity: {{ f.op }}">
+          <span style="width: 56px; text-align: left; font-family: 'Russo One', Rubik, sans-serif; font-size: 15px">F {{ f.n }}</span>
+          <sc-if value="{{ f.hasTag }}" hint-placeholder-val="{{ false }}"><span style="height: 20px; padding: 0 7px; border-radius: 6px; background: {{ f.tagBg }}; color: {{ f.tagFg }}; font-size: 11px; font-weight: 700; display: flex; align-items: center">{{ f.tag }}</span></sc-if>
+          <span style="margin-left: auto; font-size: 12px; font-weight: 700; color: {{ f.stateColor }}">{{ f.state }}</span>
+        </button>
+      </li>
+    </sc-for>
+  </ol>
+
+  <section aria-label="Floor details" style="position: absolute; left: 370px; top: 64px; width: 406px; height: 284px; box-sizing: border-box; padding: 12px 14px; border-radius: 18px; background: rgba(18,25,51,0.92); border: 1px solid rgba(94,234,212,0.3); display: flex; flex-direction: column; gap: 8px">
+    <div style="display: flex; align-items: center; gap: 10px">
+      <span style="font-family: 'Russo One', Rubik, sans-serif; font-size: 22px">Floor {{ sel.n }}</span>
+      <sc-if value="{{ sel.hasTag }}" hint-placeholder-val="{{ false }}"><span style="height: 22px; padding: 0 8px; border-radius: 6px; background: {{ sel.tagBg }}; color: {{ sel.tagFg }}; font-size: 11px; font-weight: 700; display: flex; align-items: center">{{ sel.tag }}</span></sc-if>
+      <span style="margin-left: auto; font-size: 12px; color: #A9B3D6">Enemy power <b style="color: {{ sel.powColor }}">{{ sel.power }}</b> · yours 6,820</span>
+    </div>
+    <div style="display: flex; align-items: flex-end; gap: 4px; height: 76px">
+      <sc-for list="{{ sel.enemies }}" as="e" hint-placeholder-count="2">
+        <dc-import name="ShapeFighter" seed="{{ e.seed }}" px="{{ 64 }}" flip="{{ true }}" force-rarity="{{ e.fr }}" hint-size="64px,70px"></dc-import>
+      </sc-for>
+      <span style="margin-left: auto; display: flex; flex-direction: column; align-items: flex-end; gap: 4px">
+        <sc-for list="{{ sel.mods }}" as="m" hint-placeholder-count="2">
+          <span style="height: 24px; padding: 0 8px; border-radius: 999px; background: #2A1F05; border: 1px solid rgba(255,200,61,0.5); color: #FFE7A3; font-size: 12px; font-weight: 700; display: flex; align-items: center">{{ m }}</span>
+        </sc-for>
+      </span>
+    </div>
+    <div style="display: flex; align-items: center; gap: 8px; font-size: 12px; color: #C9D2F2">Rewards
+      <span style="display: flex; align-items: center; gap: 4px; font-weight: 700; color: #FFE7A3"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12 A10 10 0 1 0 22 12 A10 10 0 1 0 2 12 Z" fill="#FFC83D"></path></svg>{{ sel.coins }}</span>
+      <span style="display: flex; align-items: center; gap: 4px; font-weight: 700; color: #F5D0FE"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L19 12 L12 22 L5 12 Z" fill="#F0ABFC"></path></svg>{{ sel.ess }}</span>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 4px">
+      <span style="display: flex; justify-content: space-between; font-size: 12px"><span style="font-weight: 700">Floor 20 milestone chest</span><span style="color: #A9B3D6">12 / 20</span></span>
+      <span style="height: 8px; border-radius: 4px; background: #1A2347; overflow: hidden; display: block"><span style="display: block; width: 60%; height: 100%; background: #5EEAD4"></span></span>
+    </div>
+    <div style="margin-top: auto">
+      <sc-if value="{{ sel.canClimb }}" hint-placeholder-val="{{ true }}">
+        <a href="S24-Versus.dc.html" style="height: 46px; border-radius: 14px; background: linear-gradient(180deg, #14B8A6 0%, #0F766E 100%); color: #FFFFFF; text-decoration: none; font-family: 'Russo One', Rubik, sans-serif; font-size: 18px; letter-spacing: 2px; display: flex; align-items: center; justify-content: center">CLIMB TO FLOOR {{ sel.n }}</a>
+      </sc-if>
+      <sc-if value="{{ sel.cleared }}" hint-placeholder-val="{{ false }}">
+        <div style="height: 46px; border-radius: 14px; background: #0E1430; border: 1px solid rgba(74,222,128,0.4); color: #4ADE80; font-size: 14px; font-weight: 700; display: flex; align-items: center; justify-content: center">Cleared. Tower floors can't be replayed.</div>
+      </sc-if>
+      <sc-if value="{{ sel.locked }}" hint-placeholder-val="{{ false }}">
+        <div style="height: 46px; border-radius: 14px; background: #0E1430; border: 1px dashed rgba(255,255,255,0.24); color: #A9B3D6; font-size: 14px; font-weight: 600; display: flex; align-items: center; justify-content: center">Clear floor 13 first</div>
+      </sc-if>
+    </div>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":800,"height":360}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { sel: 13 }; }
+  renderVals() {
+    var self = this;
+    var CUR = 13;
+    var fmt = function (n) { return n.toLocaleString('en-US'); };
+    var info = function (n) {
+      var boss = n % 10 === 0, elite = !boss && n % 5 === 0;
+      var power = Math.round(2600 * Math.pow(1 + 0.06 * n, 1.6) * (boss ? 1.25 : elite ? 1.1 : 1) / 10) * 10;
+      var modPool = ['Iron Skin', 'Overcharge', 'Low Gravity', 'Glass Cannon', 'Burning Ground', 'Speed Rush'];
+      var mc = n < 5 ? 0 : n < 15 ? 1 : 2;
+      var mods = []; for (var k = 0; k < mc; k++) mods.push(modPool[(n + k * 3) % modPool.length]);
+      return {
+        n: n, boss: boss, elite: elite, hasTag: boss || elite, tag: boss ? 'BOSS' : 'ELITE',
+        tagBg: boss ? '#EF4444' : '#A855F7', tagFg: '#FFFFFF',
+        power: fmt(power), powColor: power > 6820 * 1.1 ? '#FCA5A5' : power > 6820 ? '#FFE7A3' : '#4ADE80',
+        mods: mods.length ? mods : ['No modifiers'],
+        enemies: (boss ? [{ seed: 9000 + n, fr: 'Legendary' }] : elite ? [{ seed: 9000 + n, fr: 'Epic' }, { seed: 9100 + n, fr: 'Epic' }] : [{ seed: 9000 + n, fr: 'Rare' }, { seed: 9100 + n, fr: 'Common' }]),
+        coins: fmt(500 + 60 * n * (boss ? 3 : elite ? 2 : 1)), ess: String(10 + n * (boss ? 3 : elite ? 2 : 1)),
+        canClimb: n === CUR, cleared: n < CUR, locked: n > CUR
+      };
+    };
+    var list = [];
+    for (var n = 20; n >= 9; n--) list.push(n);
+    return {
+      floors: list.map(function (n) {
+        var i = info(n), on = n === self.state.sel;
+        return {
+          n: n, hasTag: i.hasTag, tag: i.tag, tagBg: i.tagBg, tagFg: i.tagFg,
+          state: n < CUR ? 'Cleared' : n === CUR ? 'Next' : 'Locked',
+          stateColor: n < CUR ? '#4ADE80' : n === CUR ? '#5EEAD4' : '#8C96BE',
+          bd: on ? '#22D3EE' : n === CUR ? 'rgba(94,234,212,0.5)' : 'rgba(255,255,255,0.08)',
+          bg: n === CUR ? '#0E3A44' : '#121933', op: n > CUR ? '0.7' : '1', pressed: on ? 'true' : 'false',
+          aria: 'Floor ' + n + (i.hasTag ? ', ' + i.tag.toLowerCase() : '') + ', ' + (n < CUR ? 'cleared' : n === CUR ? 'next' : 'locked'),
+          pick: function () { self.setState({ sel: n }); }
+        };
+      }),
+      sel: info(this.state.sel)
+    };
+  }
+}
+</script>
+</body>
+</html>

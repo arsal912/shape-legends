@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>S95 Pop-up and feedback catalog</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Russo+One&amp;family=Rubik:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+button{font-family:Rubik, system-ui, sans-serif}
+@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.spin { animation: spin 1s linear infinite; transform-origin: 50% 50%; }
+@media (prefers-reduced-motion: reduce) { .spin { animation: none; } }
+</style>
+</helmet>
+<div style="width: 1600px; height: 760px; box-sizing: border-box; padding: 36px 40px; background: #0B1020; color: #F4F6FF; font-family: Rubik, system-ui, sans-serif; display: flex; flex-direction: column; gap: 22px">
+  <div style="display: flex; align-items: baseline; gap: 16px">
+    <h1 style="margin: 0; font-family: 'Russo One', Rubik, sans-serif; font-weight: 400; font-size: 30px">Pop-ups &amp; feedback</h1>
+    <span style="font-size: 14px; color: #A9B3D6">Every dialog dims the screen behind it. Android Back closes a dialog like its secondary button. Buttons are at least 44 dp tall.</span>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px">
+    <sc-for list="{{ dialogs }}" as="d" hint-placeholder-count="4">
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <span style="font-size: 12px; font-weight: 700; letter-spacing: 2px; color: #8C96BE">{{ d.kind }}</span>
+        <div style="height: 250px; border-radius: 18px; background: rgba(5,8,20,0.9); display: flex; align-items: center; justify-content: center">
+          <div role="dialog" aria-label="{{ d.title }}" style="width: 300px; box-sizing: border-box; padding: 16px 18px; border-radius: 18px; background: #121933; border: 1px solid {{ d.bd }}; display: flex; flex-direction: column; gap: 8px">
+            <span style="display: flex; align-items: center; gap: 8px">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="{{ d.color }}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ d.icon }}"></path></svg>
+              <span style="font-size: 16px; font-weight: 700">{{ d.title }}</span>
+            </span>
+            <span style="font-size: 13px; line-height: 19px; color: #C9D2F2">{{ d.text }}</span>
+            <span style="display: flex; gap: 8px; margin-top: 4px">
+              <sc-if value="{{ d.hasSecondary }}" hint-placeholder-val="{{ true }}"><button type="button" style="flex: 1; height: 44px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.16); background: #1A2347; color: #F4F6FF; font-size: 13px; font-weight: 600">{{ d.secondary }}</button></sc-if>
+              <button type="button" style="flex: 1; height: 44px; border: 0; border-radius: 12px; background: {{ d.primaryBg }}; color: #FFFFFF; font-size: 13px; font-weight: 700">{{ d.primary }}</button>
+            </span>
+          </div>
+        </div>
+      </div>
+    </sc-for>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px">
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <span style="font-size: 12px; font-weight: 700; letter-spacing: 2px; color: #8C96BE">TOASTS · 1.8 S, TOP CENTRE</span>
+      <sc-for list="{{ toasts }}" as="t" hint-placeholder-count="4">
+        <div role="status" style="height: 42px; box-sizing: border-box; padding: 0 14px; border-radius: 12px; background: #1A2347; border: 1px solid {{ t.bd }}; display: flex; align-items: center; gap: 8px; font-size: 13px">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="{{ t.color }}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ t.icon }}"></path></svg>{{ t.text }}</div>
+      </sc-for>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <span style="font-size: 12px; font-weight: 700; letter-spacing: 2px; color: #8C96BE">TOOLTIP · TAP TO OPEN, TAP OUTSIDE TO CLOSE</span>
+      <div style="position: relative; height: 198px; border-radius: 18px; background: #0E1430; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 30px; box-sizing: border-box">
+        <div role="tooltip" style="position: absolute; left: 40px; top: 24px; width: 260px; box-sizing: border-box; padding: 10px 12px; border-radius: 12px; background: #F4F6FF; color: #101426; font-size: 12px; line-height: 17px"><b>Coins</b> come from battles, quests, chests and the daily reward. Spend them on levels and skills.<span style="position: absolute; left: 124px; bottom: -6px; width: 12px; height: 12px; background: #F4F6FF; transform: rotate(45deg); display: block"></span></div>
+        <span style="display: flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border-radius: 999px; background: #121933; border: 2px solid #22D3EE; font-size: 13px; font-weight: 600"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12 A10 10 0 1 0 22 12 A10 10 0 1 0 2 12 Z" fill="#FFC83D"></path></svg>12,480</span>
+      </div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <span style="font-size: 12px; font-weight: 700; letter-spacing: 2px; color: #8C96BE">FULL-SCREEN LOADING</span>
+      <div style="height: 198px; border-radius: 18px; background: rgba(5,8,20,0.92); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px">
+        <svg class="spin" width="48" height="48" viewBox="0 0 48 48" role="img" aria-label="Loading"><circle cx="24" cy="24" r="19" fill="none" stroke="#1A2347" stroke-width="5"></circle><path d="M24 5 A19 19 0 0 1 43 24" fill="none" stroke="#8B5CF6" stroke-width="5" stroke-linecap="round"></path></svg>
+        <span style="font-size: 13px; color: #C9D2F2">Building the arena…</span>
+        <span style="font-size: 11px; color: #8C96BE">Only for waits over 300 ms</span>
+      </div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <span style="font-size: 12px; font-weight: 700; letter-spacing: 2px; color: #8C96BE">STORAGE FULL</span>
+      <div style="height: 198px; border-radius: 18px; background: rgba(5,8,20,0.9); display: flex; align-items: center; justify-content: center">
+        <div role="alertdialog" aria-label="Phone storage is full" style="width: 300px; box-sizing: border-box; padding: 14px 16px; border-radius: 16px; background: #121933; border: 1px solid rgba(245,158,11,0.6); display: flex; flex-direction: column; gap: 6px">
+          <span style="font-size: 15px; font-weight: 700; color: #FCD34D">Phone storage is full</span>
+          <span style="font-size: 12px; line-height: 17px; color: #C9D2F2">We couldn't save your last battle. Free up a little space, then tap Try again. Nothing else was lost.</span>
+          <button type="button" style="height: 44px; border: 0; border-radius: 12px; background: linear-gradient(180deg, #7C3AED 0%, #4F46E5 100%); color: #FFFFFF; font-size: 13px; font-weight: 700">Try again</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1600,"height":760}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var PRI = 'linear-gradient(180deg, #7C3AED 0%, #4F46E5 100%)';
+    return {
+      dialogs: [
+        { kind: 'CONFIRM', title: 'Leave this battle?', text: 'You will lose this attempt. Rewards you already earned stay.', icon: 'M12 8 V13 M12 16.5 V17 M3 12 A9 9 0 1 0 21 12 A9 9 0 1 0 3 12', color: '#A78BFA', bd: 'rgba(255,255,255,0.12)', secondary: 'Keep fighting', primary: 'Leave', primaryBg: PRI, hasSecondary: true },
+        { kind: 'DESTRUCTIVE CONFIRM', title: 'Recycle 4 Shapes?', text: 'They are gone for good. You get +85 Essence.', icon: 'M4 7 H20 M9 7 V4 H15 V7 M6 7 L7 20 H17 L18 7', color: '#FCA5A5', bd: 'rgba(239,68,68,0.6)', secondary: 'Cancel', primary: 'Recycle', primaryBg: 'linear-gradient(180deg, #EF4444 0%, #B91C1C 100%)', hasSecondary: true },
+        { kind: 'INFO', title: 'Arena resets soon', text: 'The season ends in 1 day. Ratings ease back to 1,200 when it does.', icon: 'M12 11 V17 M12 7.5 V8 M3 12 A9 9 0 1 0 21 12 A9 9 0 1 0 3 12', color: '#7DD3FC', bd: 'rgba(255,255,255,0.12)', secondary: '', primary: 'Got it', primaryBg: PRI, hasSecondary: false },
+        { kind: 'ERROR', title: 'That save file is broken', text: 'It isn’t a Shape Legends save or it is damaged. Nothing was changed.', icon: 'M12 3 L22 20 H2 Z M12 10 V14 M12 17 V17.5', color: '#FCA5A5', bd: 'rgba(239,68,68,0.5)', secondary: 'Cancel', primary: 'Try another file', primaryBg: PRI, hasSecondary: true }
+      ],
+      toasts: [
+        { text: 'Settings saved', icon: 'M12 11 V17 M12 7.5 V8', color: '#7DD3FC', bd: 'rgba(125,211,252,0.5)' },
+        { text: 'Bought 3 Forge Cores', icon: 'M5 12 L10 17 L19 7', color: '#4ADE80', bd: 'rgba(74,222,128,0.5)' },
+        { text: 'Not enough Gems', icon: 'M6 6 L18 18 M18 6 L6 18', color: '#FCA5A5', bd: 'rgba(239,68,68,0.5)' },
+        { text: '+1,240 Coins flying to your wallet', icon: 'M12 19 V5 M6 11 L12 5 L18 11', color: '#FFC83D', bd: 'rgba(255,200,61,0.5)' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Shape Generator Lab</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Russo+One&amp;family=Rubik:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#7DD3FC}a:hover{color:#BAE6FD}
+</style>
+</helmet>
+<div style="width: 1440px; height: 1680px; box-sizing: border-box; padding: 56px; background: #0B1020; color: #F4F6FF; font-family: Rubik, system-ui, sans-serif; display: flex; flex-direction: column; gap: 28px; overflow: hidden">
+
+  <header style="display: flex; justify-content: space-between; align-items: flex-end; gap: 32px">
+    <div style="display: flex; flex-direction: column; gap: 8px; max-width: 760px">
+      <h1 style="margin: 0; font-family: 'Russo One', Rubik, sans-serif; font-weight: 400; font-size: 32px; line-height: 38px">Shape Generator Lab</h1>
+      <p style="margin: 0; font-size: 15px; line-height: 22px; color: #A9B3D6">Every fighter in the game is built from one number. The same seed gives the same Shape here and in the Android build, so this page is the reference the code must match.</p>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; max-width: 520px">
+      <span style="padding: 6px 12px; border-radius: 999px; background: #121933; border: 1px solid rgba(255,255,255,0.12); font-size: 12px; font-weight: 600">Mulberry32 PRNG</span>
+      <span style="padding: 6px 12px; border-radius: 999px; background: #121933; border: 1px solid rgba(255,255,255,0.12); font-size: 12px; font-weight: 600">Genome v1</span>
+      <span style="padding: 6px 12px; border-radius: 999px; background: #121933; border: 1px solid rgba(255,255,255,0.12); font-size: 12px; color: #A9B3D6">16 bodies · 12 eyes · 8 mouths · 6 limbs · 12 heads · 5 backs · 6 weapons · 8 patterns · 24 palettes</span>
+    </div>
+  </header>
+
+  <div style="display: grid; grid-template-columns: 380px minmax(0, 1fr) 400px; gap: 24px; height: 640px">
+
+    <section aria-label="Generator controls" style="display: flex; flex-direction: column; gap: 18px; padding: 24px; border-radius: 20px; background: #121933; border: 1px solid rgba(255,255,255,0.08); box-sizing: border-box">
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <label for="lab-seed" style="font-size: 12px; font-weight: 600; letter-spacing: 2px; color: #8C96BE">SEED</label>
+        <input id="lab-seed" type="number" min="0" max="4294967295" value="{{ seedStr }}" onChange="{{ onSeed }}" style="height: 48px; box-sizing: border-box; padding: 0 14px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.18); background: #0B1020; color: #F4F6FF; font-family: 'Russo One', Rubik, sans-serif; font-size: 20px; font-variant-numeric: tabular-nums">
+      </div>
+      <div style="display: flex; gap: 8px">
+        <button type="button" onClick="{{ prev }}" style="flex: 1; height: 44px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.16); background: #1A2347; color: #F4F6FF; font-family: Rubik, sans-serif; font-size: 14px; font-weight: 600">Prev</button>
+        <button type="button" onClick="{{ next }}" style="flex: 1; height: 44px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.16); background: #1A2347; color: #F4F6FF; font-family: Rubik, sans-serif; font-size: 14px; font-weight: 600">Next</button>
+        <button type="button" onClick="{{ randomize }}" style="flex: 1.4; height: 44px; border-radius: 12px; border: 0; background: linear-gradient(180deg, #7C3AED 0%, #4F46E5 100%); color: #FFFFFF; font-family: Rubik, sans-serif; font-size: 14px; font-weight: 700">Randomize</button>
+      </div>
+      <sc-for list="{{ groups }}" as="grp" hint-placeholder-count="4">
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <div style="font-size: 12px; font-weight: 600; letter-spacing: 2px; color: #8C96BE">{{ grp.title }}</div>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px">
+            <sc-for list="{{ grp.chips }}" as="chip" hint-placeholder-count="5">
+              <button type="button" onClick="{{ chip.pick }}" aria-pressed="{{ chip.pressed }}" style="height: 34px; padding: 0 10px; border-radius: 999px; border: 1px solid {{ chip.bd }}; background: {{ chip.bg }}; color: {{ chip.fg }}; font-family: Rubik, sans-serif; font-size: 13px; font-weight: 600">{{ chip.label }}</button>
+            </sc-for>
+          </div>
+        </div>
+      </sc-for>
+    </section>
+
+    <section aria-label="Generated Shape" style="position: relative; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 24px; border-radius: 20px; background: radial-gradient(ellipse at 50% 38%, #26306A 0%, #141B3B 55%, #0E1430 100%); border: 1px solid rgba(255,255,255,0.08); box-sizing: border-box; overflow: hidden">
+      <dc-import name="ShapeFighter" seed="{{ seed }}" px="{{ 300 }}" mode="card" pose="{{ pose }}" animate="{{ true }}" force-element="{{ fe }}" force-class="{{ fc }}" force-rarity="{{ fr }}" hint-size="300px,390px"></dc-import>
+      <div style="display: flex; align-items: flex-end; gap: 28px">
+        <sc-for list="{{ sizes }}" as="sz" hint-placeholder-count="3">
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 4px">
+            <dc-import name="ShapeFighter" seed="{{ seed }}" px="{{ sz.px }}" force-element="{{ fe }}" force-class="{{ fc }}" force-rarity="{{ fr }}" hint-size="{{ sz.hint }}"></dc-import>
+            <span style="font-size: 11px; color: #A9B3D6">{{ sz.label }}</span>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+
+    <section aria-label="Genome readout" style="display: flex; flex-direction: column; gap: 12px; padding: 24px; border-radius: 20px; background: #121933; border: 1px solid rgba(255,255,255,0.08); box-sizing: border-box">
+      <div style="font-size: 12px; font-weight: 600; letter-spacing: 2px; color: #8C96BE">GENOME · JSON</div>
+      <dc-import name="ShapeFighter" seed="{{ seed }}" px="{{ 352 }}" mode="genome" force-element="{{ fe }}" force-class="{{ fc }}" force-rarity="{{ fr }}" hint-size="352px,360px"></dc-import>
+      <p style="margin: 0; font-size: 13px; line-height: 19px; color: #A9B3D6">The Android port must produce this exact JSON for this seed and these locks. Pose only changes the drawing, never the genome.</p>
+    </section>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px">
+    <sc-for list="{{ rules }}" as="rule" hint-placeholder-count="4">
+      <div style="display: flex; flex-direction: column; gap: 8px; padding: 20px; border-radius: 16px; background: #121933; border: 1px solid rgba(255,255,255,0.08)">
+        <div style="font-size: 15px; font-weight: 600">{{ rule.title }}</div>
+        <div style="font-size: 13px; line-height: 19px; color: #A9B3D6">{{ rule.text }}</div>
+      </div>
+    </sc-for>
+  </div>
+
+  <section aria-label="Example gallery" style="display: flex; flex-direction: column; gap: 14px">
+    <div style="display: flex; align-items: baseline; gap: 16px">
+      <h2 style="margin: 0; font-size: 20px; font-weight: 700">24 examples</h2>
+      <span style="font-size: 13px; color: #A9B3D6">Seeds 2000–2023, locked to cycle every element, class and rarity. Tap one to load it above.</span>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 12px">
+      <sc-for list="{{ gallery }}" as="item" hint-placeholder-count="24">
+        <button type="button" onClick="{{ item.pick }}" aria-label="{{ item.aria }}" style="height: 146px; box-sizing: border-box; padding: 3px; border-radius: 14px; border: 0; background: {{ item.frame }}; cursor: pointer">
+          <span style="width: 100%; height: 100%; border-radius: 11px; background: linear-gradient(180deg, #1A2347 0%, #121933 100%); display: flex; flex-direction: column; align-items: center; padding-top: 6px; box-sizing: border-box; gap: 2px; overflow: hidden">
+            <dc-import name="ShapeFighter" seed="{{ item.seed }}" px="{{ 84 }}" force-element="{{ item.fe }}" force-class="{{ item.fc }}" force-rarity="{{ item.fr }}" hint-size="84px,92px"></dc-import>
+            <span style="font-size: 11px; font-weight: 600; color: #F4F6FF; font-family: Rubik, sans-serif">{{ item.fr }}</span>
+            <span style="font-size: 10px; color: #A9B3D6; font-family: Rubik, sans-serif">{{ item.sub }}</span>
+          </span>
+        </button>
+      </sc-for>
+    </div>
+  </section>
+
+  <section aria-label="Silhouette test" style="display: flex; align-items: center; gap: 32px">
+    <div style="display: flex; flex-direction: column; gap: 8px; width: 320px">
+      <h2 style="margin: 0; font-size: 20px; font-weight: 700">Silhouette test</h2>
+      <p style="margin: 0; font-size: 13px; line-height: 19px; color: #A9B3D6">With every colour removed, the four classes still read apart: Guardians are heavy and square, Blitz sharp and leaning, Mystics round and floating, Strikers compact.</p>
+    </div>
+    <div style="display: flex; gap: 16px; padding: 16px 24px; border-radius: 20px; background: #E9ECF8">
+      <sc-for list="{{ silhouettes }}" as="sil" hint-placeholder-count="4">
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 4px; width: 150px">
+          <dc-import name="ShapeFighter" seed="{{ sil.seed }}" px="{{ 120 }}" silhouette="{{ true }}" force-class="{{ sil.cls }}" hint-size="120px,132px"></dc-import>
+          <span style="font-size: 13px; font-weight: 600; color: #101426">{{ sil.cls }}</span>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1680}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { seed: 1207, fe: '', fc: '', fr: '', pose: 'idle' };
+  }
+  renderVals() {
+    var self = this;
+    var st = this.state;
+    var MAX = 4294967295;
+    var setSeed = function (n) { n = Math.floor(Number(n)); if (!isFinite(n) || n < 0) n = 0; if (n > MAX) n = MAX; self.setState({ seed: n }); };
+    var chip = function (key, label, val) {
+      var on = st[key] === val;
+      return {
+        label: label, pressed: on ? 'true' : 'false',
+        bg: on ? '#2E2A7A' : '#0B1020', bd: on ? '#8B5CF6' : 'rgba(255,255,255,0.16)', fg: on ? '#FFFFFF' : '#C9D2F2',
+        pick: function () { var o = {}; o[key] = val; self.setState(o); }
+      };
+    };
+    var any = function (key, list) { return [chip(key, 'Any', '')].concat(list.map(function (x) { return chip(key, x, x); })); };
+    var ELEMENTS = ['Fire', 'Water', 'Earth', 'Air', 'Light', 'Shadow'];
+    var CLASSES = ['Guardian', 'Blitz', 'Mystic', 'Striker'];
+    var RARITIES = ['Common', 'Rare', 'Epic', 'Legendary', 'Mythic'];
+    var FRAME = {
+      Common: '#8A94A6', Rare: '#3B82F6', Epic: '#A855F7',
+      Legendary: 'linear-gradient(135deg, #FFE38A 0%, #FFC83D 45%, #B7791F 100%)',
+      Mythic: 'linear-gradient(135deg, #FF5A36 0%, #FFD84D 25%, #5EEAD4 50%, #2F8BFF 75%, #B04BFF 100%)'
+    };
+    var gallery = [];
+    for (var i = 0; i < 24; i++) {
+      (function (i) {
+        var fe = ELEMENTS[i % 6], fc = CLASSES[i % 4], fr = RARITIES[i % 5], sd = 2000 + i;
+        gallery.push({
+          seed: sd, fe: fe, fc: fc, fr: fr, frame: FRAME[fr], sub: fe + ' · ' + fc,
+          aria: 'Load seed ' + sd + ', ' + fr + ' ' + fe + ' ' + fc,
+          pick: function () { self.setState({ seed: sd, fe: fe, fc: fc, fr: fr }); }
+        });
+      })(i);
+    }
+    return {
+      seed: st.seed, seedStr: String(st.seed), fe: st.fe, fc: st.fc, fr: st.fr, pose: st.pose,
+      onSeed: function (e) { setSeed(e && e.target ? e.target.value : 0); },
+      prev: function () { setSeed(st.seed === 0 ? MAX : st.seed - 1); },
+      next: function () { setSeed(st.seed === MAX ? 0 : st.seed + 1); },
+      randomize: function () { setSeed(Math.floor(Math.random() * 4294967296)); },
+      groups: [
+        { title: 'ELEMENT', chips: any('fe', ELEMENTS) },
+        { title: 'CLASS', chips: any('fc', CLASSES) },
+        { title: 'RARITY', chips: any('fr', RARITIES) },
+        { title: 'POSE', chips: ['idle', 'attack', 'hurt', 'ko', 'victory'].map(function (x) { return chip('pose', x === 'ko' ? 'KO' : x.charAt(0).toUpperCase() + x.slice(1), x); }) }
+      ],
+      sizes: [
+        { px: 40, hint: '40px,44px', label: '40 dp · avatar' },
+        { px: 72, hint: '72px,79px', label: '72 dp · card' },
+        { px: 120, hint: '120px,132px', label: '120 dp · detail' }
+      ],
+      rules: [
+        { title: 'Draw order', text: 'Element, class, rarity, body, pattern (2 draws), eyes, mouth, limbs, head, back (2), weapon (2), palette, size, epithet (2), then name (3 draws per try, up to 6 tries past the word filter).' },
+        { title: 'Locks', text: 'A lock replaces a value after it is drawn. Every seed always uses the same draws, so changing a lock never reshuffles the rest of the Shape.' },
+        { title: 'Rarity rules', text: 'Rarer Shapes may use rarer head parts (crown is Legendary+). Epic and up can wear a back piece and Mythic always does. Legendary adds gold sparkles, Mythic prismatic ones.' },
+        { title: 'Class rules', text: 'Each class owns 4 bodies. Guardians hold shields or gauntlets, Blitz blades or daggers, Mystics staffs or orbs, Strikers gauntlets or blades. Guardians and Mystics never get blade limbs.' }
+      ],
+      gallery: gallery,
+      silhouettes: [
+        { cls: 'Guardian', seed: 3001 },
+        { cls: 'Blitz', seed: 3002 },
+        { cls: 'Mystic', seed: 3003 },
+        { cls: 'Striker', seed: 3004 }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

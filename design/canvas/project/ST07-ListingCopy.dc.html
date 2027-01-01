@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Store listing copy</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Russo+One&amp;family=Rubik:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 900px; height: 600px; box-sizing: border-box; padding: 30px 36px; background: #0B1020; color: #F4F6FF; font-family: Rubik, system-ui, sans-serif; display: grid; grid-template-columns: 1.35fr 1fr; gap: 28px">
+  <div style="display: flex; flex-direction: column; gap: 12px; min-width: 0">
+    <h1 style="margin: 0; font-family: 'Russo One', Rubik, sans-serif; font-weight: 400; font-size: 24px">Google Play listing</h1>
+    <div style="display: flex; flex-direction: column; gap: 4px">
+      <span style="font-size: 11px; font-weight: 700; letter-spacing: 2px; color: #8C96BE">APP NAME · 30 / 30</span>
+      <span style="font-size: 17px; font-weight: 700">Shape Legends: Elemental Clash</span>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 4px">
+      <span style="font-size: 11px; font-weight: 700; letter-spacing: 2px; color: #8C96BE">SHORT DESCRIPTION · 70 / 80</span>
+      <span style="font-size: 14px">Collect endless Shape fighters and battle offline. No account, no ads.</span>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 4px">
+      <span style="font-size: 11px; font-weight: 700; letter-spacing: 2px; color: #8C96BE">FULL DESCRIPTION</span>
+      <p style="margin: 0; font-size: 12px; line-height: 18px; color: #C9D2F2; white-space: pre-line">Build a team of fighters made of shapes and battle in fast, flashy 1v1 fights.
+
+Every Shape is generated just for you: triangles that strike like lightning, hexagons that shrug off hits, crescents that rain down magic. There are endless fighters to find, and no two are the same.
+
+• Fast battles: combos, Perfect Guards, skills, Ultimates and tag-team swaps
+• Six elements: Fire, Water, Earth, Air, Light and Shadow. Pick the right matchup.
+• Endless campaign, Endless Tower, Arena ranks and daily challenges
+• Forge brand-new Shapes or fuse two into one
+• A new season every 28 days with a free pass and missions
+• Plays fully offline. No account, no ads, no data collected.
+
+Made by Zunogen.</p>
+    </div>
+  </div>
+  <div style="display: flex; flex-direction: column; gap: 10px">
+    <sc-for list="{{ facts }}" as="f" hint-placeholder-count="8">
+      <div style="padding: 9px 12px; border-radius: 12px; background: #121933; border: 1px solid rgba(255,255,255,0.08); display: flex; flex-direction: column; gap: 2px">
+        <span style="font-size: 11px; font-weight: 700; letter-spacing: 2px; color: #8C96BE">{{ f.k }}</span>
+        <span style="font-size: 13px; color: {{ f.color }}">{{ f.v }}</span>
+      </div>
+    </sc-for>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":900,"height":600}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      facts: [
+        { k: 'CATEGORY', v: 'Game › Action · tags: Fighting, RPG, Offline', color: '#F4F6FF' },
+        { k: 'CONTENT RATING', v: 'Fantasy violence. Expected: Teen / PEGI 7 to 12', color: '#F4F6FF' },
+        { k: 'TARGET AUDIENCE', v: '13 and older. Not in the Families programme.', color: '#F4F6FF' },
+        { k: 'DATA SAFETY', v: 'No data collected · No data shared', color: '#4ADE80' },
+        { k: 'ADS / PURCHASES', v: 'Contains no ads · No in-app purchases', color: '#4ADE80' },
+        { k: 'CONTACT EMAIL', v: 'zunogenofficial@gmail.com', color: '#F4F6FF' },
+        { k: 'PRIVACY POLICY URL', v: '[YOUR PRIVACY POLICY URL]', color: '#FFE7A3' },
+        { k: 'GRAPHICS', v: 'Icon 512 × 512 · Feature graphic 1024 × 500 · 4+ screenshots 1920 × 1080', color: '#F4F6FF' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

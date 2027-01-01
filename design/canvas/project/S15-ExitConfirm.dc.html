@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>S15 Exit game</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Russo+One&amp;family=Rubik:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#FFFFFF}a:hover{color:#FFFFFF}
+button{font-family:Rubik, system-ui, sans-serif}
+</style>
+</helmet>
+<div style="position: relative; width: 800px; height: 360px; overflow: hidden; background: radial-gradient(ellipse 300px 220px at 260px 190px, #2A2166 0%, rgba(11,16,32,0) 100%), #0B1020; color: #F4F6FF; font-family: Rubik, system-ui, sans-serif">
+  <div aria-hidden="true" style="position: absolute; left: 180px; top: 64px; width: 160px; opacity: 0.5"><dc-import name="ShapeFighter" seed="2012" px="{{ 160 }}" force-element="Fire" force-class="Blitz" force-rarity="Epic" hint-size="160px,176px"></dc-import></div>
+  <div aria-hidden="true" style="position: absolute; left: 448px; top: 64px; width: 328px; height: 284px; border-radius: 20px; background: rgba(79,70,229,0.25)"></div>
+
+  <sc-if value="{{ open }}" hint-placeholder-val="{{ true }}">
+    <div style="position: absolute; inset: 0; background: rgba(5,8,20,0.78); display: flex; align-items: center; justify-content: center">
+      <div role="alertdialog" aria-label="Leave Shape Legends?" style="width: 380px; box-sizing: border-box; padding: 20px; border-radius: 20px; background: #121933; border: 1px solid rgba(255,255,255,0.12); display: flex; flex-direction: column; gap: 10px">
+        <h1 style="margin: 0; font-size: 20px; font-weight: 700">Leave Shape Legends?</h1>
+        <p style="margin: 0; font-size: 13px; line-height: 19px; color: #C9D2F2">Your progress is saved on this device. Your daily reward resets at midnight.</p>
+        <div style="display: flex; gap: 10px; margin-top: 6px">
+          <a href="S10-Home.dc.html" style="flex: 1; height: 44px; border-radius: 14px; background: linear-gradient(180deg, #7C3AED 0%, #4F46E5 100%); color: #FFFFFF; text-decoration: none; font-size: 14px; font-weight: 700; display: flex; align-items: center; justify-content: center">Keep playing</a>
+          <button type="button" onClick="{{ exit }}" style="flex: 1; height: 44px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.16); background: #1A2347; color: #F4F6FF; font-size: 14px; font-weight: 600">Exit</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+  <sc-if value="{{ closed }}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; inset: 0; background: #000000; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px">
+      <span style="font-size: 14px; color: #C9D2F2">The app closes here. Progress was saved.</span>
+      <a href="S01-Splash.dc.html" style="width: 180px; height: 44px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.2); color: #F4F6FF; text-decoration: none; font-size: 14px; font-weight: 600; display: flex; align-items: center; justify-content: center">Reopen the game</a>
+    </div>
+  </sc-if>
+  <div style="position: absolute; left: 24px; bottom: 12px; font-size: 11px; color: #8C96BE">Shown when Android Back is pressed on Home</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":800,"height":360}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { closed: false }; }
+  renderVals() {
+    var self = this;
+    return { open: !this.state.closed, closed: this.state.closed, exit: function () { self.setState({ closed: true }); } };
+  }
+}
+</script>
+</body>
+</html>

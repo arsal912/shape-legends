@@ -1,0 +1,23 @@
+# Gradle / build
+.gradle/
+build/
+**/build/
+!gradle/wrapper/gradle-wrapper.jar
+local.properties
+captures/
+.externalNativeBuild/
+.cxx/
+
+# IDE
+.idea/
+*.iml
+.DS_Store
+
+# Signing secrets — never commit
+keystore.properties
+*.jks
+*.keystore
+
+# Kotlin / misc
+.kotlin/
+*.log

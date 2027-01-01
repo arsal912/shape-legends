@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>S23 Team select</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Russo+One&amp;family=Rubik:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#FFFFFF}a:hover{color:#FFFFFF}
+button{font-family:Rubik, system-ui, sans-serif}
+.rail::-webkit-scrollbar{height:6px}.rail::-webkit-scrollbar-thumb{background:#2A3358;border-radius:3px}
+</style>
+</helmet>
+<div style="position: relative; width: 800px; height: 360px; overflow: hidden; background: radial-gradient(ellipse 420px 200px at 270px 130px, #1E1A52 0%, #0B1020 100%); color: #F4F6FF; font-family: Rubik, system-ui, sans-serif">
+  <header style="position: absolute; left: 24px; top: 10px; height: 44px; display: flex; align-items: center; gap: 12px">
+    <a href="S22-StageDetail.dc.html" aria-label="Back to stage" style="width: 44px; height: 44px; flex-shrink: 0; border-radius: 14px; border: 1px solid rgba(255,255,255,0.14); background: rgba(18,25,51,0.85); display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F4F6FF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 L8 12 L15 19"></path></svg></a>
+    <div style="display: flex; flex-direction: column">
+      <span style="font-size: 11px; font-weight: 700; letter-spacing: 2px; color: #A9B3D6">STAGE 3-7</span>
+      <h1 style="margin: 0; font-family: 'Russo One', Rubik, sans-serif; font-weight: 400; font-size: 22px; line-height: 26px">Choose team</h1>
+    </div>
+  </header>
+
+  <div style="position: absolute; left: 24px; top: 62px; width: 500px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+    <sc-for list="{{ slots }}" as="sl" hint-placeholder-count="3">
+      <button type="button" onClick="{{ sl.tap }}" aria-label="{{ sl.aria }}" style="position: relative; height: 140px; padding: 0; box-sizing: border-box; border-radius: 16px; border: {{ sl.border }}; background: {{ sl.bg }}; color: #F4F6FF; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px">
+        <span style="position: absolute; left: 8px; top: 6px; font-size: 11px; font-weight: 700; color: #A9B3D6">{{ sl.no }}</span>
+        <sc-if value="{{ sl.filled }}" hint-placeholder-val="{{ true }}">
+          <dc-import name="ShapeFighter" seed="{{ sl.seed }}" px="{{ 84 }}" force-element="{{ sl.fe }}" force-class="{{ sl.fc }}" force-rarity="{{ sl.fr }}" hint-size="84px,92px"></dc-import>
+          <span style="font-size: 12px; font-weight: 600">{{ sl.line }}</span>
+          <span style="position: absolute; right: 6px; top: 6px; width: 22px; height: 22px; border-radius: 999px; background: rgba(11,16,32,0.8); display: flex; align-items: center; justify-content: center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#F4F6FF" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6 L18 18 M18 6 L6 18"></path></svg></span>
+        </sc-if>
+        <sc-if value="{{ sl.empty }}" hint-placeholder-val="{{ false }}">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#8C96BE" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5 V19 M5 12 H19"></path></svg>
+          <span style="font-size: 12px; color: #A9B3D6">Tap a Shape below</span>
+        </sc-if>
+      </button>
+    </sc-for>
+  </div>
+
+  <div style="position: absolute; left: 24px; top: 210px; width: 500px; display: flex; gap: 6px">
+    <sc-for list="{{ filters }}" as="f" hint-placeholder-count="7">
+      <button type="button" onClick="{{ f.pick }}" aria-pressed="{{ f.pressed }}" style="height: 28px; padding: 0 9px; border-radius: 999px; border: 1px solid {{ f.bd }}; background: {{ f.bg }}; color: {{ f.fg }}; font-size: 12px; font-weight: 600">{{ f.label }}</button>
+    </sc-for>
+  </div>
+  <div class="rail" aria-label="Your Shapes" style="position: absolute; left: 24px; top: 244px; width: 500px; height: 110px; display: flex; gap: 8px; overflow-x: auto; overflow-y: hidden">
+    <sc-for list="{{ roster }}" as="r" hint-placeholder-count="5">
+      <button type="button" onClick="{{ r.tap }}" aria-label="{{ r.aria }}" style="position: relative; flex: 0 0 84px; height: 102px; padding: 0; box-sizing: border-box; border-radius: 14px; border: 2px solid {{ r.border }}; background: #121933; color: #F4F6FF; display: flex; flex-direction: column; align-items: center; opacity: {{ r.opacity }}">
+        <dc-import name="ShapeFighter" seed="{{ r.seed }}" px="{{ 60 }}" force-element="{{ r.fe }}" force-class="{{ r.fc }}" force-rarity="{{ r.fr }}" hint-size="60px,66px"></dc-import>
+        <span style="font-size: 12px; font-weight: 700">Lv {{ r.lv }}</span>
+        <span style="font-size: 11px; color: #A9B3D6; font-variant-numeric: tabular-nums">{{ r.powerText }}</span>
+        <sc-if value="{{ r.inTeam }}" hint-placeholder-val="{{ false }}"><span style="position: absolute; top: 4px; right: 4px; width: 18px; height: 18px; border-radius: 999px; background: #06B6D4; display: flex; align-items: center; justify-content: center"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#0B1020" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12 L10 17 L19 7"></path></svg></span></sc-if>
+      </button>
+    </sc-for>
+    <sc-if value="{{ noneMatch }}" hint-placeholder-val="{{ false }}">
+      <div style="flex: 1; height: 102px; border-radius: 14px; border: 1px dashed rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: center; font-size: 13px; color: #A9B3D6">No Shapes of this element yet. Forge one in the Shape Lab.</div>
+    </sc-if>
+  </div>
+
+  <section aria-label="Team summary" style="position: absolute; left: 540px; top: 62px; width: 236px; height: 182px; box-sizing: border-box; padding: 12px 14px; border-radius: 16px; background: rgba(18,25,51,0.9); border: 1px solid rgba(255,255,255,0.08); display: flex; flex-direction: column; gap: 3px">
+    <span style="font-size: 12px; font-weight: 600; letter-spacing: 2px; color: #8C96BE">TEAM POWER</span>
+    <span style="font-family: 'Russo One', Rubik, sans-serif; font-size: 30px; line-height: 34px; font-variant-numeric: tabular-nums">{{ powerText }}</span>
+    <span style="font-size: 12px; font-weight: 600; color: {{ recColor }}">{{ recText }}</span>
+    <span style="font-size: 12px; font-weight: 600; letter-spacing: 2px; color: #8C96BE; margin-top: 6px">VS ENEMY</span>
+    <sc-for list="{{ coverage }}" as="cv" hint-placeholder-count="3">
+      <span style="display: flex; align-items: center; gap: 6px; height: 18px; font-size: 12px">
+        <span style="width: 10px; height: 10px; border-radius: 999px; background: {{ cv.color }}; display: block"></span>
+        <span style="color: #F4F6FF">{{ cv.text }}</span>
+        <span style="margin-left: auto; font-weight: 700; color: {{ cv.tagColor }}">{{ cv.tag }}</span>
+      </span>
+    </sc-for>
+  </section>
+  <div style="position: absolute; left: 540px; top: 252px; width: 236px; display: flex; gap: 6px">
+    <sc-for list="{{ presets }}" as="pr" hint-placeholder-count="3">
+      <button type="button" onClick="{{ pr.load }}" aria-label="{{ pr.aria }}" style="width: 44px; height: 40px; border-radius: 10px; border: 1px solid {{ pr.bd }}; background: {{ pr.bg }}; color: #F4F6FF; font-size: 13px; font-weight: 700">{{ pr.label }}</button>
+    </sc-for>
+    <button type="button" onClick="{{ auto }}" style="flex: 1; height: 40px; border-radius: 10px; border: 1px solid rgba(94,234,212,0.5); background: #0E2A33; color: #5EEAD4; font-size: 13px; font-weight: 700">Auto-pick</button>
+  </div>
+  <sc-if value="{{ canStart }}" hint-placeholder-val="{{ true }}">
+    <a href="S24-Versus.dc.html" style="position: absolute; left: 540px; top: 300px; width: 236px; height: 48px; border-radius: 14px; background: linear-gradient(180deg, #7C3AED 0%, #4F46E5 100%); box-shadow: 0 0 0 1px rgba(255,255,255,0.18) inset, 0 6px 18px rgba(124,58,237,0.45); color: #FFFFFF; text-decoration: none; font-family: 'Russo One', Rubik, sans-serif; font-size: 20px; letter-spacing: 2px; display: flex; align-items: center; justify-content: center">START</a>
+  </sc-if>
+  <sc-if value="{{ cannotStart }}" hint-placeholder-val="{{ false }}">
+    <button type="button" disabled style="position: absolute; left: 540px; top: 300px; width: 236px; height: 48px; border: 0; border-radius: 14px; background: #2A3358; color: #6B76A0; font-family: 'Russo One', Rubik, sans-serif; font-size: 20px; letter-spacing: 2px">START</button>
+  </sc-if>
+
+  <sc-if value="{{ hasToast }}" hint-placeholder-val="{{ false }}">
+    <div role="status" style="position: absolute; left: 50%; top: 18px; transform: translateX(-50%); max-width: 420px; padding: 8px 14px; border-radius: 12px; background: #1A2347; border: 1px solid rgba(94,234,212,0.5); font-size: 13px; color: #F4F6FF; text-align: center">{{ toast }}</div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":800,"height":360}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { slots: [0, 1, 2], filter: '', preset: 0, toast: '' }; }
+  componentWillUnmount() { clearTimeout(this._t); }
+  renderVals() {
+    var self = this;
+    var say = function (msg) { clearTimeout(self._t); self.setState({ toast: msg }); self._t = setTimeout(function () { self.setState({ toast: '' }); }, 1800); };
+    var R = [
+      { seed: 2012, fe: 'Fire', fc: 'Blitz', fr: 'Epic', lv: 24, p: 2340 },
+      { seed: 2101, fe: 'Water', fc: 'Guardian', fr: 'Rare', lv: 22, p: 2180 },
+      { seed: 2203, fe: 'Light', fc: 'Mystic', fr: 'Legendary', lv: 20, p: 2300 },
+      { seed: 2401, fe: 'Water', fc: 'Guardian', fr: 'Epic', lv: 18, p: 1760 },
+      { seed: 2402, fe: 'Air', fc: 'Mystic', fr: 'Epic', lv: 18, p: 1690 },
+      { seed: 2501, fe: 'Earth', fc: 'Striker', fr: 'Rare', lv: 15, p: 1320 },
+      { seed: 2502, fe: 'Shadow', fc: 'Blitz', fr: 'Common', lv: 14, p: 980 },
+      { seed: 2503, fe: 'Fire', fc: 'Striker', fr: 'Rare', lv: 16, p: 1410 }
+    ];
+    var COLOR = { Fire: '#FF5A36', Water: '#2F8BFF', Earth: '#C98B3A', Air: '#5EEAD4', Light: '#FFD84D', Shadow: '#B04BFF' };
+    var FRAME = { Common: '#8A94A6', Rare: '#3B82F6', Epic: '#A855F7', Legendary: '#FFC83D', Mythic: '#FF9BE0' };
+    var PRESETS = [[0, 1, 2], [0, 7, 5], [-1, -1, -1]];
+    var fmt = function (n) { return n.toLocaleString('en-US'); };
+    var st = this.state;
+    var slots = st.slots;
+    var setSlots = function (s) { self.setState({ slots: s }); };
+    var power = slots.reduce(function (a, i) { return a + (i >= 0 ? R[i].p : 0); }, 0);
+    var beats = { Fire: 'Air', Air: 'Earth', Earth: 'Water', Water: 'Fire', Light: 'Shadow', Shadow: 'Light' };
+    var enemy = ['Air', 'Earth', 'Shadow'];
+    var coverage = slots.filter(function (i) { return i >= 0; }).map(function (i) {
+      var el = R[i].fe;
+      var target = enemy.filter(function (x) { return beats[el] === x; })[0];
+      var weak = enemy.filter(function (x) { return beats[x] === el; })[0];
+      return {
+        color: COLOR[el], text: target ? el + ' › ' + target : weak ? el + ' vs ' + weak : el,
+        tag: target ? '+30%' : weak ? '−20%' : 'even', tagColor: target ? '#4ADE80' : weak ? '#FCA5A5' : '#A9B3D6'
+      };
+    });
+    return {
+      hasToast: !!st.toast, toast: st.toast,
+      slots: slots.map(function (i, k) {
+        var r = i >= 0 ? R[i] : null;
+        return {
+          no: k === 0 ? 'LEAD' : 'SLOT ' + (k + 1), filled: !!r, empty: !r,
+          seed: r ? r.seed : 0, fe: r ? r.fe : '', fc: r ? r.fc : '', fr: r ? r.fr : '',
+          line: r ? 'Lv ' + r.lv + ' · ' + fmt(r.p) : '',
+          border: r ? '2px solid ' + FRAME[r.fr] : '2px dashed rgba(255,255,255,0.2)',
+          bg: r ? 'linear-gradient(180deg, #1A2347 0%, #121933 100%)' : 'rgba(18,25,51,0.5)',
+          aria: r ? 'Remove ' + r.fe + ' ' + r.fc + ' from slot ' + (k + 1) : 'Empty slot ' + (k + 1),
+          tap: function () { if (self.state.slots[k] >= 0) { var s = self.state.slots.slice(); s[k] = -1; setSlots(s); } else say('Tap a Shape below to fill this slot.'); }
+        };
+      }),
+      filters: [''].concat(Object.keys(COLOR)).map(function (el) {
+        var on = st.filter === el;
+        return { label: el || 'All', pressed: on ? 'true' : 'false', bd: on ? '#8B5CF6' : 'rgba(255,255,255,0.16)', bg: on ? '#2E2A7A' : '#0B1020', fg: on ? '#FFFFFF' : '#C9D2F2', pick: function () { self.setState({ filter: el }); } };
+      }),
+      roster: R.map(function (r, i) { return { r: r, i: i }; }).filter(function (x) { return !st.filter || x.r.fe === st.filter; }).map(function (x) {
+        var inTeam = slots.indexOf(x.i) >= 0;
+        return {
+          seed: x.r.seed, fe: x.r.fe, fc: x.r.fc, fr: x.r.fr, lv: x.r.lv, powerText: fmt(x.r.p), inTeam: inTeam,
+          border: inTeam ? '#06B6D4' : FRAME[x.r.fr], opacity: inTeam ? '0.7' : '1',
+          aria: x.r.fr + ' ' + x.r.fe + ' ' + x.r.fc + ', level ' + x.r.lv + (inTeam ? ', in team, tap to remove' : ', tap to add'),
+          tap: function () {
+            var s = self.state.slots.slice();
+            var at = s.indexOf(x.i);
+            if (at >= 0) { s[at] = -1; setSlots(s); return; }
+            var free = s.indexOf(-1);
+            if (free < 0) { say('Team is full. Tap a slot above to free it first.'); return; }
+            s[free] = x.i; setSlots(s);
+          }
+        };
+      }),
+      noneMatch: !!st.filter && !R.some(function (r) { return r.fe === st.filter; }),
+      powerText: fmt(power),
+      recText: power >= 6400 ? 'Above recommended 6,400' : 'Below recommended 6,400',
+      recColor: power >= 6400 ? '#4ADE80' : '#FCA5A5',
+      coverage: coverage,
+      presets: PRESETS.map(function (p, k) {
+        var on = st.preset === k;
+        return { label: String(k + 1), aria: 'Load team preset ' + (k + 1), bd: on ? '#8B5CF6' : 'rgba(255,255,255,0.16)', bg: on ? '#2E2A7A' : '#121933', load: function () { self.setState({ preset: k, slots: p.slice() }); if (k === 2) say('Preset 3 is empty. Build a team and it saves here.'); } };
+      }),
+      auto: function () { self.setState({ slots: [0, 2, 1] }); say('Picked your strongest team for this stage.'); },
+      canStart: slots.some(function (i) { return i >= 0; }),
+      cannotStart: !slots.some(function (i) { return i >= 0; })
+    };
+  }
+}
+</script>
+</body>
+</html>

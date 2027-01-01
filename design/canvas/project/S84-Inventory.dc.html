@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>S84 Inventory</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Russo+One&amp;family=Rubik:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#FFFFFF}a:hover{color:#FFFFFF}
+button{font-family:Rubik, system-ui, sans-serif}
+</style>
+</helmet>
+<div style="position: relative; width: 800px; height: 360px; overflow: hidden; background: radial-gradient(ellipse 420px 200px at 300px 160px, #161D42 0%, #0B1020 100%); color: #F4F6FF; font-family: Rubik, system-ui, sans-serif">
+  <header style="position: absolute; left: 24px; right: 24px; top: 10px; height: 44px; display: flex; align-items: center; gap: 12px">
+    <a href="S10-Home.dc.html" aria-label="Back to Home" style="width: 44px; height: 44px; flex-shrink: 0; border-radius: 14px; border: 1px solid rgba(255,255,255,0.14); background: rgba(18,25,51,0.85); display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F4F6FF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 L8 12 L15 19"></path></svg></a>
+    <h1 style="margin: 0; font-family: 'Russo One', Rubik, sans-serif; font-weight: 400; font-size: 22px">Inventory</h1>
+    <div role="tablist" aria-label="Item type" style="display: flex; gap: 4px; padding: 3px; border-radius: 12px; background: #0B1020">
+      <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="3">
+        <button type="button" role="tab" aria-selected="{{ t.sel }}" onClick="{{ t.pick }}" style="height: 34px; padding: 0 14px; border-radius: 10px; border: 0; background: {{ t.bg }}; color: {{ t.fg }}; font-size: 13px; font-weight: 700">{{ t.label }}</button>
+      </sc-for>
+    </div>
+  </header>
+
+  <div style="position: absolute; left: 24px; top: 64px; width: 440px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
+    <sc-for list="{{ items }}" as="it" hint-placeholder-count="4">
+      <button type="button" onClick="{{ it.pick }}" aria-pressed="{{ it.pressed }}" aria-label="{{ it.aria }}" style="position: relative; height: 104px; border-radius: 14px; border: 2px solid {{ it.bd }}; background: #121933; color: #F4F6FF; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px">
+        <svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ it.icon }}" fill="{{ it.fill }}" stroke="{{ it.stroke }}" stroke-width="1.3" stroke-linejoin="round"></path></svg>
+        <span style="font-size: 12px; font-weight: 600; text-align: center; padding: 0 4px">{{ it.name }}</span>
+        <span style="position: absolute; top: 6px; right: 8px; font-size: 12px; font-weight: 700; color: #FFE7A3; font-variant-numeric: tabular-nums">×{{ it.count }}</span>
+      </button>
+    </sc-for>
+  </div>
+
+  <section aria-label="Item details" style="position: absolute; left: 480px; top: 64px; width: 296px; height: 284px; box-sizing: border-box; padding: 14px; border-radius: 18px; background: rgba(18,25,51,0.92); border: 1px solid rgba(255,255,255,0.08); display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center">
+    <svg width="72" height="72" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ sel.icon }}" fill="{{ sel.fill }}" stroke="{{ sel.stroke }}" stroke-width="1.2" stroke-linejoin="round"></path></svg>
+    <span style="font-family: 'Russo One', Rubik, sans-serif; font-size: 20px">{{ sel.name }}</span>
+    <span style="font-size: 12px; font-weight: 700; color: #FFE7A3">You have {{ sel.count }}</span>
+    <span style="font-size: 13px; line-height: 19px; color: #C9D2F2">{{ sel.desc }}</span>
+    <a href="{{ sel.href }}" style="margin-top: auto; width: 100%; height: 44px; border-radius: 14px; background: linear-gradient(180deg, #7C3AED 0%, #4F46E5 100%); color: #FFFFFF; text-decoration: none; font-size: 14px; font-weight: 700; display: flex; align-items: center; justify-content: center">{{ sel.cta }}</a>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":800,"height":360}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { tab: 'items', sel: 0 }; }
+  renderVals() {
+    var self = this;
+    var st = this.state;
+    var CHEST = 'M2 10 H22 V21 H2 Z M4 4 H20 L22 10 H2 Z';
+    var DATA = {
+      items: [
+        { name: 'Forge Core', count: 6, icon: 'M12 2 L21 7 L21 17 L12 22 L3 17 L3 7 Z', fill: '#8B5CF6', stroke: '#4C1D95', desc: 'Forge a brand-new Shape in the Shape Lab.', cta: 'Go to Forge', href: 'S51-Forge.dc.html' },
+        { name: 'Essence', count: 240, icon: 'M12 2 L19 12 L12 22 L5 12 Z', fill: '#F0ABFC', stroke: '#86198F', desc: 'Used to Ascend Shapes and upgrade skills. Recycle spare Shapes for more.', cta: 'Ascend a Shape', href: 'S43-Ascend.dc.html' },
+        { name: 'Arena Ticket', count: 7, icon: 'M3 7 H21 V10 A2 2 0 0 0 21 14 V17 H3 V14 A2 2 0 0 0 3 10 Z', fill: '#EF4444', stroke: '#7F1D1D', desc: 'One Arena fight. Refills to 10 every day.', cta: 'Go to Arena', href: 'S62-Arena.dc.html' },
+        { name: 'Sweep Ticket', count: 3, icon: 'M13 2 L5 14 H11 L10 22 L18 10 H12 Z', fill: '#FFC83D', stroke: '#7A4E00', desc: 'Instantly clear a 3-star stage and get its rewards.', cta: 'Pick a stage', href: 'S21-ChapterMap.dc.html' }
+      ],
+      chests: [
+        { name: 'Epic chest', count: 1, icon: CHEST, fill: '#A855F7', stroke: '#3B0764', desc: 'Holds Coins, Gems and an Epic or better Shape.', cta: 'Open chest', href: 'S83-ChestOpen.dc.html' },
+        { name: 'Free chest', count: 1, icon: CHEST, fill: '#FFC83D', stroke: '#7A4E00', desc: 'A small chest of Coins, Gems and maybe a Shape.', cta: 'Open chest', href: 'S83-ChestOpen.dc.html' }
+      ],
+      boosts: [
+        { name: 'Boost +10%', count: 2, icon: 'M12 19 V5 M6 11 L12 5 L18 11', fill: '#22C55E', stroke: '#22C55E', desc: 'All your Shapes get +10% stats for one battle. Used from the stage screen.', cta: 'Pick a stage', href: 'S22-StageDetail.dc.html' },
+        { name: 'Double Coins', count: 1, icon: 'M2 12 A10 10 0 1 0 22 12 A10 10 0 1 0 2 12 Z', fill: '#FFC83D', stroke: '#B7791F', desc: 'Earn twice the Coins from battles for 30 minutes.', cta: 'Start battling', href: 'S22-StageDetail.dc.html' }
+      ]
+    };
+    var list = DATA[st.tab];
+    var sel = list[Math.min(st.sel, list.length - 1)];
+    return {
+      tabs: [['items', 'Items'], ['chests', 'Chests'], ['boosts', 'Boosts']].map(function (x) { var on = st.tab === x[0]; return { label: x[1], sel: on ? 'true' : 'false', bg: on ? '#4F46E5' : 'transparent', fg: on ? '#FFFFFF' : '#C9D2F2', pick: function () { self.setState({ tab: x[0], sel: 0 }); } }; }),
+      items: list.map(function (it, i) { var on = it === sel; return { name: it.name, count: it.count, icon: it.icon, fill: it.fill, stroke: it.stroke, pressed: on ? 'true' : 'false', bd: on ? '#22D3EE' : 'rgba(255,255,255,0.08)', aria: it.name + ', ' + it.count, pick: function () { self.setState({ sel: i }); } }; }),
+      sel: sel
+    };
+  }
+}
+</script>
+</body>
+</html>

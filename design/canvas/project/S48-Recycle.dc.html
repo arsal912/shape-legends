@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>S48 Recycle Shapes</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Russo+One&amp;family=Rubik:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#FFFFFF}a:hover{color:#FFFFFF}
+button{font-family:Rubik, system-ui, sans-serif}
+.grid::-webkit-scrollbar{width:6px}.grid::-webkit-scrollbar-thumb{background:#2A3358;border-radius:3px}
+</style>
+</helmet>
+<div style="position: relative; width: 800px; height: 360px; overflow: hidden; background: radial-gradient(ellipse 420px 200px at 400px 120px, #2A0F33 0%, #0B1020 100%); color: #F4F6FF; font-family: Rubik, system-ui, sans-serif">
+  <header style="position: absolute; left: 24px; right: 24px; top: 10px; height: 44px; display: flex; align-items: center; gap: 12px">
+    <a href="S40-Collection.dc.html" aria-label="Back to collection" style="width: 44px; height: 44px; flex-shrink: 0; border-radius: 14px; border: 1px solid rgba(255,255,255,0.14); background: rgba(18,25,51,0.85); display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F4F6FF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 L8 12 L15 19"></path></svg></a>
+    <h1 style="margin: 0; font-family: 'Russo One', Rubik, sans-serif; font-weight: 400; font-size: 22px">Recycle</h1>
+    <span style="font-size: 13px; color: #A9B3D6">Turn spare Shapes into Essence for Ascend and skills.</span>
+    <span style="margin-left: auto; display: flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border-radius: 999px; background: rgba(18,25,51,0.85); border: 1px solid rgba(240,171,252,0.45); font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L19 12 L12 22 L5 12 Z" fill="#F0ABFC" stroke="#86198F" stroke-width="1.5"></path></svg>{{ essence }}</span>
+  </header>
+
+  <div style="position: absolute; left: 24px; right: 24px; top: 62px; height: 32px; display: flex; align-items: center; gap: 8px">
+    <button type="button" onClick="{{ allCommons }}" style="height: 32px; padding: 0 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.16); background: #1A2347; color: #F4F6FF; font-size: 12px; font-weight: 600">Select all Commons</button>
+    <button type="button" onClick="{{ clear }}" style="height: 32px; padding: 0 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.16); background: #0B1020; color: #C9D2F2; font-size: 12px; font-weight: 600">Clear</button>
+    <span style="margin-left: auto; font-size: 12px; color: #A9B3D6">Shapes in your team or locked can't be recycled.</span>
+  </div>
+
+  <div class="grid" style="position: absolute; left: 24px; right: 18px; top: 100px; height: 196px; overflow-y: auto; padding-right: 6px">
+    <div style="display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 8px; padding-top: 4px">
+      <sc-for list="{{ cards }}" as="c" hint-placeholder-count="16">
+        <button type="button" onClick="{{ c.tap }}" aria-pressed="{{ c.pressed }}" aria-label="{{ c.aria }}" style="position: relative; height: 92px; padding: 0; box-sizing: border-box; border-radius: 14px; border: 2px solid {{ c.bd }}; background: {{ c.bg }}; color: #F4F6FF; display: flex; flex-direction: column; align-items: center; opacity: {{ c.op }}">
+          <dc-import name="ShapeFighter" seed="{{ c.seed }}" px="{{ 56 }}" force-element="{{ c.fe }}" force-class="{{ c.fc }}" force-rarity="{{ c.fr }}" hint-size="56px,62px"></dc-import>
+          <span style="font-size: 11px; font-weight: 700; color: {{ c.subColor }}">{{ c.sub }}</span>
+          <sc-if value="{{ c.sel }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="position: absolute; top: 4px; right: 4px; width: 18px; height: 18px; border-radius: 999px; background: #E879F9; display: flex; align-items: center; justify-content: center"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#2A0F33" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12 L10 17 L19 7"></path></svg></span></sc-if>
+        </button>
+      </sc-for>
+    </div>
+  </div>
+
+  <div style="position: absolute; left: 24px; right: 24px; top: 304px; height: 44px; display: flex; align-items: center; gap: 12px">
+    <span style="font-size: 14px; font-weight: 600">{{ selText }}</span>
+    <span style="display: flex; align-items: center; gap: 4px; font-size: 16px; font-weight: 700; color: #F5D0FE"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L19 12 L12 22 L5 12 Z" fill="#F0ABFC" stroke="#86198F" stroke-width="1.5"></path></svg>+{{ gain }}</span>
+    <sc-if value="{{ any }}" hint-placeholder-val="{{ false }}">
+      <button type="button" onClick="{{ ask }}" style="margin-left: auto; width: 200px; height: 44px; border: 0; border-radius: 14px; background: linear-gradient(180deg, #C026D3 0%, #86198F 100%); color: #FFFFFF; font-size: 15px; font-weight: 700">Recycle {{ count }}</button>
+    </sc-if>
+    <sc-if value="{{ none }}" hint-placeholder-val="{{ true }}">
+      <button type="button" disabled style="margin-left: auto; width: 200px; height: 44px; border: 0; border-radius: 14px; background: #2A3358; color: #6B76A0; font-size: 15px; font-weight: 700">Select Shapes</button>
+    </sc-if>
+  </div>
+
+  <sc-if value="{{ confirming }}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; inset: 0; background: rgba(5,8,20,0.82); display: flex; align-items: center; justify-content: center">
+      <div role="dialog" aria-label="Recycle Shapes?" style="width: 380px; box-sizing: border-box; padding: 20px; border-radius: 20px; background: #121933; border: 1px solid rgba(232,121,249,0.5); display: flex; flex-direction: column; gap: 10px">
+        <h2 style="margin: 0; font-size: 18px; font-weight: 700">Recycle {{ count }} Shapes?</h2>
+        <p style="margin: 0; font-size: 13px; line-height: 19px; color: #C9D2F2">You get +{{ gain }} Essence. Recycled Shapes are gone for good, but they stay in your Shapedex.</p>
+        <div style="display: flex; gap: 10px; margin-top: 4px">
+          <button type="button" onClick="{{ cancel }}" style="flex: 1; height: 44px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.16); background: #1A2347; color: #F4F6FF; font-size: 14px; font-weight: 600">Cancel</button>
+          <button type="button" onClick="{{ confirm }}" style="flex: 1; height: 44px; border: 0; border-radius: 14px; background: linear-gradient(180deg, #C026D3 0%, #86198F 100%); color: #FFFFFF; font-size: 14px; font-weight: 700">Recycle</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ hasToast }}" hint-placeholder-val="{{ false }}">
+    <div role="status" style="position: absolute; left: 50%; top: 14px; transform: translateX(-50%); max-width: 360px; padding: 8px 14px; border-radius: 12px; background: #1A2347; border: 1px solid rgba(232,121,249,0.5); font-size: 13px; color: #F4F6FF; text-align: center">{{ toast }}</div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":800,"height":360}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { sel: [], gone: [], essence: 240, confirming: false, toast: '' }; }
+  componentWillUnmount() { clearTimeout(this._t); }
+  renderVals() {
+    var self = this;
+    var st = this.state;
+    var R = [
+      [2012, 'Fire', 'Blitz', 'Epic', 24], [2101, 'Water', 'Guardian', 'Rare', 22], [2203, 'Light', 'Mystic', 'Legendary', 20],
+      [2401, 'Water', 'Guardian', 'Epic', 18], [2402, 'Air', 'Mystic', 'Epic', 18], [2501, 'Earth', 'Striker', 'Rare', 15],
+      [2502, 'Shadow', 'Blitz', 'Common', 14], [2503, 'Fire', 'Striker', 'Rare', 16], [2504, 'Air', 'Guardian', 'Common', 12],
+      [2505, 'Earth', 'Mystic', 'Common', 11], [2506, 'Shadow', 'Striker', 'Epic', 10], [2507, 'Light', 'Blitz', 'Rare', 9],
+      [2508, 'Water', 'Striker', 'Common', 8], [2509, 'Fire', 'Guardian', 'Common', 7], [2510, 'Earth', 'Blitz', 'Rare', 6],
+      [2511, 'Shadow', 'Guardian', 'Mythic', 1]
+    ];
+    var VALUE = { Common: 10, Rare: 25, Epic: 60, Legendary: 150, Mythic: 400 };
+    var FRAME = { Common: '#8A94A6', Rare: '#3B82F6', Epic: '#A855F7', Legendary: '#FFC83D', Mythic: '#FF9BE0' };
+    var blocked = function (i) { return i <= 2 ? 'In team' : i === 15 ? 'Locked' : ''; };
+    var say = function (msg) { clearTimeout(self._t); self.setState({ toast: msg }); self._t = setTimeout(function () { self.setState({ toast: '' }); }, 1800); };
+    var gain = st.sel.reduce(function (a, i) { return a + VALUE[R[i][3]]; }, 0);
+    var visible = R.map(function (r, i) { return i; }).filter(function (i) { return st.gone.indexOf(i) < 0; });
+    return {
+      essence: st.essence,
+      cards: visible.map(function (i) {
+        var r = R[i], b = blocked(i), on = st.sel.indexOf(i) >= 0;
+        return {
+          seed: r[0], fe: r[1], fc: r[2], fr: r[3], sel: on, pressed: on ? 'true' : 'false',
+          sub: b || ('Lv ' + r[4] + ' · +' + VALUE[r[3]]), subColor: b ? '#FFE7A3' : '#C9D2F2',
+          bd: on ? '#E879F9' : FRAME[r[3]], bg: on ? '#3A1446' : '#121933', op: b ? '0.45' : '1',
+          aria: r[3] + ' ' + r[1] + ' ' + r[2] + (b ? ', ' + b.toLowerCase() + ', cannot recycle' : on ? ', selected' : ', worth ' + VALUE[r[3]] + ' Essence'),
+          tap: function () {
+            if (b) { say(b === 'In team' ? 'Remove it from your team first.' : 'Unlock it on its detail page first.'); return; }
+            var s = self.state.sel.slice(), k = s.indexOf(i);
+            if (k >= 0) s.splice(k, 1); else s.push(i);
+            self.setState({ sel: s });
+          }
+        };
+      }),
+      count: st.sel.length, any: st.sel.length > 0, none: st.sel.length === 0, gain: gain,
+      selText: st.sel.length ? st.sel.length + ' selected' : 'Nothing selected',
+      allCommons: function () { self.setState({ sel: visible.filter(function (i) { return !blocked(i) && R[i][3] === 'Common'; }) }); },
+      clear: function () { self.setState({ sel: [] }); },
+      ask: function () { self.setState({ confirming: true }); },
+      cancel: function () { self.setState({ confirming: false }); },
+      confirm: function () { var g = gain, n = st.sel.length; self.setState({ gone: st.gone.concat(st.sel), sel: [], essence: st.essence + g, confirming: false }); say('Recycled ' + n + ' Shapes for +' + g + ' Essence.'); },
+      confirming: st.confirming,
+      hasToast: !!st.toast, toast: st.toast
+    };
+  }
+}
+</script>
+</body>
+</html>

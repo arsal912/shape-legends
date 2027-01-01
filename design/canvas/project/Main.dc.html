@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Shape Legends design system</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Russo+One&amp;family=Rubik:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#7DD3FC}a:hover{color:#BAE6FD}
+</style>
+</helmet>
+<div style="width: 1600px; height: 1040px; box-sizing: border-box; padding: 44px 56px; background: #0B1020; color: #F4F6FF; font-family: Rubik, system-ui, sans-serif; display: flex; flex-direction: column; gap: 32px; overflow: hidden">
+
+  <header style="display: flex; justify-content: space-between; align-items: center; gap: 24px">
+    <div style="display: flex; align-items: center; gap: 18px">
+      <svg width="68" height="68" viewBox="0 0 68 68" aria-hidden="true">
+        <path d="M30 4 L54 18 L54 46 L30 60 L6 46 L6 18 Z" fill="#7C3AED" stroke="#3B1A8C" stroke-width="3" stroke-linejoin="round"></path>
+        <path d="M44 22 L64 58 L24 58 Z" fill="#06B6D4" stroke="#0B4D5C" stroke-width="3" stroke-linejoin="round" opacity="0.95"></path>
+        <circle cx="22" cy="30" r="8" fill="#FFC83D" stroke="#7A4E00" stroke-width="3"></circle>
+      </svg>
+      <div style="display: flex; flex-direction: column; gap: 4px">
+        <h1 style="margin: 0; font-family: 'Russo One', Rubik, sans-serif; font-weight: 400; font-size: 40px; line-height: 44px; letter-spacing: 1px">SHAPE LEGENDS</h1>
+        <div style="font-size: 13px; font-weight: 600; letter-spacing: 4px; color: #5EEAD4">ELEMENTAL CLASH · DESIGN SYSTEM</div>
+      </div>
+    </div>
+    <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 4px">
+      <div style="font-size: 18px; font-weight: 600">Neon arcade × elemental fantasy</div>
+      <div style="font-size: 13px; color: #A9B3D6">Art direction v1 · Zunogen · landscape Android, 800×360 dp base frame</div>
+    </div>
+  </header>
+
+  <div style="display: grid; grid-template-columns: 500px 480px minmax(0, 1fr); gap: 40px; flex: 1; min-height: 0">
+
+    <section style="display: flex; flex-direction: column; gap: 24px">
+      <div style="display: flex; flex-direction: column; gap: 12px">
+        <h2 style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 2px; color: #8C96BE">SURFACES &amp; TEXT</h2>
+        <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px">
+          <sc-for list="{{ surfaces }}" as="s" hint-placeholder-count="8">
+            <div style="display: flex; flex-direction: column; gap: 6px">
+              <div style="height: 52px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.14); background: {{ s.hex }}"></div>
+              <div style="font-size: 12px; font-weight: 600">{{ s.name }}</div>
+              <div style="font-size: 11px; color: #A9B3D6">{{ s.label }}</div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 12px">
+        <h2 style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 2px; color: #8C96BE">BRAND ACCENT &amp; FEEDBACK</h2>
+        <div style="display: flex; flex-direction: column; gap: 6px">
+          <div style="height: 40px; border-radius: 10px; background: linear-gradient(90deg, #7C3AED 0%, #4F46E5 55%, #06B6D4 100%)"></div>
+          <div style="font-size: 11px; color: #A9B3D6">Zunogen gradient · violet #7C3AED → indigo #4F46E5 → cyan #06B6D4. Buttons with white text use violet → indigo only; cyan is for glows, progress and selection.</div>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px">
+          <sc-for list="{{ feedback }}" as="s" hint-placeholder-count="5">
+            <div style="display: flex; flex-direction: column; gap: 6px">
+              <div style="height: 40px; border-radius: 10px; background: {{ s.hex }}"></div>
+              <div style="font-size: 12px; font-weight: 600">{{ s.name }}</div>
+              <div style="font-size: 11px; color: #A9B3D6">{{ s.hex }}</div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 10px">
+        <h2 style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 2px; color: #8C96BE">TYPE · RUSSO ONE + RUBIK</h2>
+        <div style="display: flex; align-items: baseline; gap: 16px"><span style="width: 96px; flex-shrink: 0; font-size: 11px; color: #A9B3D6">Display 40/44</span><span style="font-family: 'Russo One', Rubik, sans-serif; font-size: 40px; line-height: 44px">VICTORY</span></div>
+        <div style="display: flex; align-items: baseline; gap: 16px"><span style="width: 96px; flex-shrink: 0; font-size: 11px; color: #A9B3D6">H1 28/32</span><span style="font-family: 'Russo One', Rubik, sans-serif; font-size: 28px; line-height: 32px">Stage 12,480</span></div>
+        <div style="display: flex; align-items: baseline; gap: 16px"><span style="width: 96px; flex-shrink: 0; font-size: 11px; color: #A9B3D6">H2 22/28</span><span style="font-size: 22px; line-height: 28px; font-weight: 700">Shape Lab</span></div>
+        <div style="display: flex; align-items: baseline; gap: 16px"><span style="width: 96px; flex-shrink: 0; font-size: 11px; color: #A9B3D6">H3 18/24</span><span style="font-size: 18px; line-height: 24px; font-weight: 600">Season rewards</span></div>
+        <div style="display: flex; align-items: baseline; gap: 16px"><span style="width: 96px; flex-shrink: 0; font-size: 11px; color: #A9B3D6">Body 14/20</span><span style="font-size: 14px; line-height: 20px">Win 3 battles with a Fire Shape.</span></div>
+        <div style="display: flex; align-items: baseline; gap: 16px"><span style="width: 96px; flex-shrink: 0; font-size: 11px; color: #A9B3D6">Caption 12/16</span><span style="font-size: 12px; line-height: 16px; font-weight: 500; font-variant-numeric: tabular-nums">Resets in 05:12:09</span></div>
+        <div style="display: flex; align-items: baseline; gap: 16px"><span style="width: 96px; flex-shrink: 0; font-size: 11px; color: #A9B3D6">Micro 10/12</span><span style="font-size: 10px; line-height: 12px; font-weight: 700; letter-spacing: 1px; padding: 3px 6px; border-radius: 6px; background: #E11D48; color: #FFFFFF">NEW</span></div>
+        <div style="font-size: 11px; color: #A9B3D6">Numbers: tabular figures. Big numbers: 99,999 → 123.4K → 12.3M → 1.23B → 1.23T → 1.23aa.</div>
+      </div>
+    </section>
+
+    <section style="display: flex; flex-direction: column; gap: 24px">
+      <div style="display: flex; flex-direction: column; gap: 12px">
+        <h2 style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 2px; color: #8C96BE">ELEMENTS</h2>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+          <sc-for list="{{ elements }}" as="e" hint-placeholder-count="6">
+            <div style="display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 14px; background: #121933; border: 1px solid rgba(255,255,255,0.08)">
+              <div style="width: 44px; height: 44px; flex-shrink: 0; border-radius: 12px; display: flex; align-items: center; justify-content: center; background: {{ e.hex }}">
+                <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ e.glyph }}" fill="#0B1020" fill-rule="evenodd"></path></svg>
+              </div>
+              <div style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
+                <div style="font-size: 16px; font-weight: 600">{{ e.name }}</div>
+                <div style="font-size: 11px; color: #A9B3D6">{{ e.hex }} · tint {{ e.tint }}</div>
+                <div style="font-size: 12px; color: {{ e.hex }}">{{ e.beats }}</div>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+        <div style="font-size: 12px; line-height: 18px; color: #A9B3D6">Cycle: Fire › Air › Earth › Water › Fire. Light and Shadow beat each other. Advantage +30% damage, disadvantage −20%. Every element has its own glyph, so it reads without colour.</div>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 12px">
+        <h2 style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 2px; color: #8C96BE">RARITY FRAMES</h2>
+        <div style="display: flex; gap: 12px">
+          <sc-for list="{{ rarities }}" as="r" hint-placeholder-count="5">
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 6px">
+              <div style="width: 84px; height: 100px; box-sizing: border-box; padding: 3px; border-radius: 14px; background: {{ r.frame }}">
+                <div style="width: 100%; height: 100%; border-radius: 11px; background: linear-gradient(180deg, #1A2347 0%, #121933 100%); display: flex; align-items: center; justify-content: center; overflow: hidden">
+                  <dc-import name="ShapeFighter" seed="{{ r.seed }}" px="{{ 72 }}" force-rarity="{{ r.name }}" force-element="{{ r.el }}" hint-size="72px,79px"></dc-import>
+                </div>
+              </div>
+              <div style="font-size: 12px; font-weight: 600; color: {{ r.text }}">{{ r.name }}</div>
+            </div>
+          </sc-for>
+        </div>
+        <div style="font-size: 12px; line-height: 18px; color: #A9B3D6">Legendary adds a shine sweep, Mythic a moving prismatic frame and sparkles. Stars: up to five icons, then a count badge for unlimited ascension.</div>
+        <div style="display: flex; align-items: center; gap: 16px">
+          <div style="display: flex; gap: 2px" aria-label="5 stars">
+            <sc-for list="{{ five }}" as="st" hint-placeholder-count="5">
+              <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L14.9 8.6 L22 9.3 L16.6 14 L18.2 21 L12 17.3 L5.8 21 L7.4 14 L2 9.3 L9.1 8.6 Z" fill="#FFC83D" stroke="#7A4E00" stroke-width="1.2" stroke-linejoin="round"></path></svg>
+            </sc-for>
+          </div>
+          <div style="display: flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 999px; background: #2A1F05; border: 1px solid #FFC83D">
+            <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L14.9 8.6 L22 9.3 L16.6 14 L18.2 21 L12 17.3 L5.8 21 L7.4 14 L2 9.3 L9.1 8.6 Z" fill="#FFC83D"></path></svg>
+            <span style="font-size: 12px; font-weight: 700; color: #FFC83D; font-variant-numeric: tabular-nums">12</span>
+          </div>
+          <span style="font-size: 11px; color: #A9B3D6">beyond 5 stars</span>
+        </div>
+      </div>
+    </section>
+
+    <section style="display: flex; flex-direction: column; gap: 24px; min-width: 0">
+      <div style="display: flex; flex-direction: column; gap: 10px">
+        <h2 style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 2px; color: #8C96BE">BUTTONS · STATES</h2>
+        <div style="display: flex; gap: 10px">
+          <button type="button" style="width: 132px; height: 48px; border: 0; border-radius: 14px; background: linear-gradient(180deg, #7C3AED 0%, #4F46E5 100%); box-shadow: 0 0 0 1px rgba(255,255,255,0.16) inset, 0 6px 18px rgba(124,58,237,0.45); color: #FFFFFF; font-family: 'Russo One', Rubik, sans-serif; font-size: 16px; letter-spacing: 1px">BATTLE</button>
+          <button type="button" style="width: 132px; height: 48px; border: 0; border-radius: 14px; background: linear-gradient(180deg, #6427CF 0%, #3F37C2 100%); transform: scale(0.96); color: #E6E1FF; font-family: 'Russo One', Rubik, sans-serif; font-size: 16px; letter-spacing: 1px">PRESSED</button>
+          <button type="button" disabled style="width: 132px; height: 48px; border: 0; border-radius: 14px; background: #2A3358; color: #6B76A0; font-family: 'Russo One', Rubik, sans-serif; font-size: 16px; letter-spacing: 1px">DISABLED</button>
+        </div>
+        <div style="display: flex; gap: 10px">
+          <button type="button" style="width: 132px; height: 48px; border-radius: 14px; background: #1A2347; border: 1px solid rgba(255,255,255,0.16); color: #F4F6FF; font-family: Rubik, sans-serif; font-size: 14px; font-weight: 600">Edit team</button>
+          <button type="button" style="width: 132px; height: 48px; border: 0; border-radius: 14px; background: linear-gradient(180deg, #FFD966 0%, #FFB82E 100%); box-shadow: 0 6px 18px rgba(255,200,61,0.35); color: #3A2600; font-family: 'Russo One', Rubik, sans-serif; font-size: 16px; letter-spacing: 1px">CLAIM</button>
+          <button type="button" style="width: 132px; height: 48px; border-radius: 14px; background: #1A2347; border: 1px solid rgba(255,200,61,0.5); color: #FFE7A3; font-family: Rubik, sans-serif; font-size: 15px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 6px">
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#FFC83D" stroke="#B7791F" stroke-width="2"></circle><path d="M12 7 L14.5 12 L12 17 L9.5 12 Z" fill="#B7791F"></path></svg>1,200</button>
+        </div>
+        <div style="display: flex; gap: 10px">
+          <button type="button" style="width: 132px; height: 48px; border-radius: 14px; background: #1A2347; border: 1px solid rgba(239,68,68,0.6); color: #FF8A8A; font-family: Rubik, sans-serif; font-size: 15px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 6px">
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4 H18 L22 9 L12 21 L2 9 Z" fill="#5EEAD4" stroke="#0F766E" stroke-width="1.5" stroke-linejoin="round"></path></svg>300</button>
+          <button type="button" style="width: 132px; height: 48px; border-radius: 14px; background: #161D3A; border: 1px dashed rgba(255,255,255,0.22); color: #A9B3D6; font-family: Rubik, sans-serif; font-size: 13px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 6px">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A9B3D6" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11 V8 A4 4 0 0 1 16 8 V11"></path></svg>Stage 1-10</button>
+          <button type="button" aria-label="Settings" style="width: 48px; height: 48px; border-radius: 14px; background: #1A2347; border: 1px solid rgba(255,255,255,0.16); display: flex; align-items: center; justify-content: center">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F4F6FF" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 2 H13.7 L14.3 4.6 A7.5 7.5 0 0 1 16.2 5.7 L18.7 4.8 L20.4 7.7 L18.4 9.5 A7.5 7.5 0 0 1 18.4 11.7 L20.4 13.5 L18.7 16.4 L16.2 15.5 A7.5 7.5 0 0 1 14.3 16.6 L13.7 19.2 H10.3 L9.7 16.6 A7.5 7.5 0 0 1 7.8 15.5 L5.3 16.4 L3.6 13.5 L5.6 11.7 A7.5 7.5 0 0 1 5.6 9.5 L3.6 7.7 L5.3 4.8 L7.8 5.7 A7.5 7.5 0 0 1 9.7 4.6 Z"></path><circle cx="12" cy="10.6" r="3"></circle></svg>
+          </button>
+        </div>
+        <div style="font-size: 11px; color: #A9B3D6">Default · pressed (scale 0.96) · disabled · secondary · claim · price · not enough (shakes) · locked · icon. All at least 48 dp tall.</div>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 12px">
+        <h2 style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 2px; color: #8C96BE">METERS &amp; COUNTERS</h2>
+        <div style="display: flex; flex-direction: column; gap: 6px">
+          <div style="display: flex; justify-content: space-between; font-size: 12px"><span style="font-weight: 600">HP</span><span style="color: #A9B3D6; font-variant-numeric: tabular-nums">6,204 / 10,000</span></div>
+          <div style="position: relative; width: 100%; height: 14px; border-radius: 7px; background: #1A2347; overflow: hidden; border: 1px solid rgba(255,255,255,0.10)">
+            <div style="position: absolute; left: 0; top: 0; bottom: 0; width: 74%; background: #FCA5A5"></div>
+            <div style="position: absolute; left: 0; top: 0; bottom: 0; width: 62%; background: linear-gradient(180deg, #4ADE80 0%, #16A34A 100%)"></div>
+          </div>
+          <div style="font-size: 11px; color: #A9B3D6">The pale red ghost bar trails damage for 400 ms. Below 25% the bar turns red and pulses.</div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 12px">
+          <span style="font-size: 12px; font-weight: 600; width: 52px">Energy</span>
+          <div style="display: flex; gap: 4px">
+            <div style="width: 44px; height: 8px; border-radius: 4px; background: #22D3EE; box-shadow: 0 0 8px rgba(34,211,238,0.7)"></div>
+            <div style="width: 44px; height: 8px; border-radius: 4px; background: #22D3EE; box-shadow: 0 0 8px rgba(34,211,238,0.7)"></div>
+            <div style="width: 44px; height: 8px; border-radius: 4px; background: #22D3EE; box-shadow: 0 0 8px rgba(34,211,238,0.7)"></div>
+            <div style="width: 44px; height: 8px; border-radius: 4px; background: linear-gradient(90deg, #22D3EE 45%, #1A2347 45%)"></div>
+            <div style="width: 44px; height: 8px; border-radius: 4px; background: #1A2347"></div>
+          </div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 12px">
+          <span style="font-size: 12px; font-weight: 600; width: 52px">XP</span>
+          <div style="flex: 1; height: 6px; border-radius: 3px; background: #1A2347; overflow: hidden"><div style="width: 58%; height: 100%; background: linear-gradient(90deg, #7C3AED, #06B6D4)"></div></div>
+          <span style="font-size: 11px; color: #A9B3D6; font-variant-numeric: tabular-nums">Lv 12</span>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
+          <div style="display: flex; align-items: center; gap: 6px; height: 32px; padding: 0 4px 0 8px; border-radius: 999px; background: #121933; border: 1px solid rgba(255,255,255,0.12)">
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#FFC83D" stroke="#B7791F" stroke-width="2"></circle><path d="M12 7 L14.5 12 L12 17 L9.5 12 Z" fill="#B7791F"></path></svg>
+            <span style="font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums">12,480</span>
+            <span style="width: 24px; height: 24px; border-radius: 999px; background: #22C55E; color: #052E16; font-weight: 700; font-size: 16px; display: flex; align-items: center; justify-content: center">+</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 6px; height: 32px; padding: 0 10px; border-radius: 999px; background: #121933; border: 1px solid rgba(255,255,255,0.12); font-size: 12px; font-weight: 500; color: #F4F6FF; font-variant-numeric: tabular-nums">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#5EEAD4" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7 V12 L15 14"></path></svg>Resets in 05:12:09</div>
+          <div style="display: flex; align-items: center; gap: 8px; font-size: 12px; color: #A9B3D6">
+            <span style="min-width: 20px; height: 20px; padding: 0 6px; box-sizing: border-box; border-radius: 999px; background: #E11D48; color: #FFFFFF; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center">3</span>
+            alert dot
+          </div>
+        </div>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 10px">
+        <h2 style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 2px; color: #8C96BE">SHAPE CARD · STATES</h2>
+        <div style="display: flex; gap: 10px">
+          <sc-for list="{{ cards }}" as="c" hint-placeholder-count="4">
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 6px">
+              <div style="position: relative; width: 92px; height: 128px; box-sizing: border-box; padding: 3px; border-radius: 14px; background: {{ c.frame }}; box-shadow: {{ c.ring }}">
+                <div style="width: 100%; height: 100%; border-radius: 11px; background: linear-gradient(180deg, #1A2347 0%, #121933 100%); display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding-top: 6px; box-sizing: border-box; gap: 2px; overflow: hidden">
+                  <dc-import name="ShapeFighter" seed="{{ c.seed }}" px="{{ 72 }}" force-rarity="{{ c.rarity }}" silhouette="{{ c.locked }}" hint-size="72px,79px"></dc-import>
+                  <div style="font-size: 11px; font-weight: 600; color: {{ c.nameColor }}">{{ c.label }}</div>
+                  <div style="font-size: 10px; color: #A9B3D6">{{ c.sub }}</div>
+                </div>
+                <sc-if value="{{ c.isNew }}" hint-placeholder-val="{{ false }}">
+                  <span style="position: absolute; top: -6px; right: -6px; padding: 2px 6px; border-radius: 6px; background: #E11D48; color: #FFFFFF; font-size: 10px; font-weight: 700; letter-spacing: 1px">NEW</span>
+                </sc-if>
+                <sc-if value="{{ c.isSelected }}" hint-placeholder-val="{{ false }}">
+                  <span style="position: absolute; top: -6px; right: -6px; width: 22px; height: 22px; border-radius: 999px; background: #06B6D4; display: flex; align-items: center; justify-content: center">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0B1020" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12 L10 17 L19 7"></path></svg>
+                  </span>
+                </sc-if>
+                <sc-if value="{{ c.locked }}" hint-placeholder-val="{{ false }}">
+                  <span style="position: absolute; left: 50%; top: 40px; transform: translateX(-50%); width: 30px; height: 30px; border-radius: 999px; background: rgba(11,16,32,0.85); display: flex; align-items: center; justify-content: center">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F4F6FF" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11 V8 A4 4 0 0 1 16 8 V11"></path></svg>
+                  </span>
+                </sc-if>
+              </div>
+              <div style="font-size: 11px; color: #A9B3D6">{{ c.state }}</div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1600,"height":1040}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var rarityFrame = {
+      Common: '#8A94A6', Rare: '#3B82F6', Epic: '#A855F7',
+      Legendary: 'linear-gradient(135deg, #FFE38A 0%, #FFC83D 45%, #B7791F 100%)',
+      Mythic: 'linear-gradient(135deg, #FF5A36 0%, #FFD84D 25%, #5EEAD4 50%, #2F8BFF 75%, #B04BFF 100%)'
+    };
+    var rarityText = { Common: '#C3CAD8', Rare: '#7DB2FF', Epic: '#D4A5FF', Legendary: '#FFC83D', Mythic: '#FF9BE0' };
+    return {
+      surfaces: [
+        { name: 'Base', hex: '#0B1020', label: '#0B1020' },
+        { name: 'Raised', hex: '#121933', label: '#121933' },
+        { name: 'Raised 2', hex: '#1A2347', label: '#1A2347' },
+        { name: 'Line', hex: 'rgba(255,255,255,0.12)', label: 'white 12%' },
+        { name: 'Text', hex: '#F4F6FF', label: '#F4F6FF' },
+        { name: 'Text 2', hex: '#A9B3D6', label: '#A9B3D6' },
+        { name: 'Disabled', hex: '#5C6688', label: '#5C6688' },
+        { name: 'Scrim', hex: 'rgba(11,16,32,0.72)', label: 'base 72%' }
+      ],
+      feedback: [
+        { name: 'Reward', hex: '#FFC83D' },
+        { name: 'Success', hex: '#22C55E' },
+        { name: 'Danger', hex: '#EF4444' },
+        { name: 'Warning', hex: '#F59E0B' },
+        { name: 'Alert', hex: '#E11D48' }
+      ],
+      elements: [
+        { name: 'Fire', hex: '#FF5A36', tint: '#FFB4A1', beats: 'Beats Air', glyph: 'M12 2 C13 6 18 8.5 18 14 A6 6 0 0 1 6 14 C6 10.5 8.5 9 9 6 C10 8 11 8.6 12 9 C12.3 6.5 11.2 4.4 12 2 Z' },
+        { name: 'Water', hex: '#2F8BFF', tint: '#A8CCFF', beats: 'Beats Fire', glyph: 'M12 2 C15 7 19 10 19 15 A7 7 0 0 1 5 15 C5 10 9 7 12 2 Z' },
+        { name: 'Earth', hex: '#C98B3A', tint: '#E8C9A0', beats: 'Beats Water', glyph: 'M2 20 L9 7 L13 13.5 L15.5 10 L22 20 Z' },
+        { name: 'Air', hex: '#5EEAD4', tint: '#C2F7EE', beats: 'Beats Earth', glyph: 'M3 5 Q7.5 2 12 5 Q16.5 8 21 5 L21 7.5 Q16.5 10.5 12 7.5 Q7.5 4.5 3 7.5 Z M3 10.5 Q7.5 7.5 12 10.5 Q16.5 13.5 21 10.5 L21 13 Q16.5 16 12 13 Q7.5 10 3 13 Z M3 16 Q7.5 13 12 16 Q16.5 19 21 16 L21 18.5 Q16.5 21.5 12 18.5 Q7.5 15.5 3 18.5 Z' },
+        { name: 'Light', hex: '#FFD84D', tint: '#FFF0B3', beats: 'Beats Shadow', glyph: 'M7.5 12 A4.5 4.5 0 1 0 16.5 12 A4.5 4.5 0 1 0 7.5 12 Z M11 1.5 H13 V5 H11 Z M11 19 H13 V22.5 H11 Z M1.5 11 H5 V13 H1.5 Z M19 11 H22.5 V13 H19 Z M4.2 5.6 L5.6 4.2 L8 6.6 L6.6 8 Z M16 17.4 L17.4 16 L19.8 18.4 L18.4 19.8 Z M4.2 18.4 L6.6 16 L8 17.4 L5.6 19.8 Z M16 6.6 L18.4 4.2 L19.8 5.6 L17.4 8 Z' },
+        { name: 'Shadow', hex: '#B04BFF', tint: '#E2BFFF', beats: 'Beats Light', glyph: 'M14.5 2.5 A9.5 9.5 0 1 0 21.5 15 A7.5 7.5 0 1 1 14.5 2.5 Z' }
+      ],
+      rarities: ['Common', 'Rare', 'Epic', 'Legendary', 'Mythic'].map(function (n, i) {
+        return { name: n, frame: rarityFrame[n], text: rarityText[n], seed: 311 + i * 17, el: ['Water', 'Earth', 'Shadow', 'Light', 'Fire'][i] };
+      }),
+      five: [1, 2, 3, 4, 5],
+      cards: [
+        { state: 'Default', seed: 4021, rarity: 'Rare', frame: rarityFrame.Rare, ring: 'none', label: 'Lv 24', sub: 'Power 2.3K', nameColor: '#F4F6FF', isNew: false, isSelected: false, locked: false },
+        { state: 'Selected', seed: 4088, rarity: 'Epic', frame: rarityFrame.Epic, ring: '0 0 0 3px #06B6D4, 0 0 18px rgba(6,182,212,0.6)', label: 'Lv 31', sub: 'In team', nameColor: '#F4F6FF', isNew: false, isSelected: true, locked: false },
+        { state: 'New', seed: 4150, rarity: 'Legendary', frame: rarityFrame.Legendary, ring: 'none', label: 'Lv 1', sub: 'Power 980', nameColor: '#F4F6FF', isNew: true, isSelected: false, locked: false },
+        { state: 'Undiscovered', seed: 4203, rarity: 'Common', frame: '#2A3358', ring: 'none', label: '???', sub: 'Not found yet', nameColor: '#A9B3D6', isNew: false, isSelected: false, locked: true }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

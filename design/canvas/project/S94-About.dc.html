@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>S94 About</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Russo+One&amp;family=Rubik:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#FFFFFF}a:hover{color:#FFFFFF}
+button{font-family:Rubik, system-ui, sans-serif}
+</style>
+</helmet>
+<div style="position: relative; width: 800px; height: 360px; overflow: hidden; background: radial-gradient(ellipse 260px 220px at 160px 180px, #2A2166 0%, #0B1020 100%); color: #F4F6FF; font-family: Rubik, system-ui, sans-serif">
+  <header style="position: absolute; left: 24px; right: 24px; top: 10px; height: 44px; display: flex; align-items: center; gap: 12px">
+    <a href="S90-Settings.dc.html" aria-label="Back to settings" style="width: 44px; height: 44px; flex-shrink: 0; border-radius: 14px; border: 1px solid rgba(255,255,255,0.14); background: rgba(18,25,51,0.85); display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F4F6FF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 L8 12 L15 19"></path></svg></a>
+    <h1 style="margin: 0; font-family: 'Russo One', Rubik, sans-serif; font-weight: 400; font-size: 22px">About</h1>
+  </header>
+
+  <section aria-label="Game info" style="position: absolute; left: 24px; top: 64px; width: 270px; height: 284px; box-sizing: border-box; padding: 16px; border-radius: 18px; background: rgba(18,25,51,0.9); border: 1px solid rgba(255,255,255,0.08); display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center">
+    <svg width="72" height="72" viewBox="0 0 68 68" aria-hidden="true"><path d="M30 4 L54 18 L54 46 L30 60 L6 46 L6 18 Z" fill="#7C3AED" stroke="#3B1A8C" stroke-width="3" stroke-linejoin="round"></path><path d="M44 22 L64 58 L24 58 Z" fill="#06B6D4" stroke="#0B4D5C" stroke-width="3" stroke-linejoin="round"></path><circle cx="22" cy="30" r="8" fill="#FFC83D" stroke="#7A4E00" stroke-width="3"></circle></svg>
+    <span style="font-family: 'Russo One', Rubik, sans-serif; font-size: 22px">SHAPE LEGENDS</span>
+    <span style="font-size: 12px; font-weight: 600; letter-spacing: 3px; color: #5EEAD4">ELEMENTAL CLASH</span>
+    <span style="font-size: 13px; color: #C9D2F2; margin-top: 6px">Version 1.0.0 (build 1)</span>
+    <span style="font-size: 13px; color: #C9D2F2">Made by Zunogen</span>
+    <span style="margin-top: auto; font-size: 12px; line-height: 17px; color: #A9B3D6">Works fully offline. No account. No data collected.</span>
+  </section>
+
+  <ul style="position: absolute; left: 310px; top: 64px; width: 466px; margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px">
+    <sc-for list="{{ docs }}" as="d" hint-placeholder-count="4">
+      <li><button type="button" onClick="{{ d.open }}" style="width: 100%; height: 42px; box-sizing: border-box; padding: 0 14px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.10); background: #121933; color: #F4F6FF; font-size: 14px; font-weight: 600; display: flex; align-items: center; justify-content: space-between">{{ d.label }}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A9B3D6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5 L16 12 L9 19"></path></svg></button></li>
+    </sc-for>
+    <li><a href="mailto:zunogenofficial@gmail.com?subject=Shape%20Legends%20support%20(v1.0.0)" style="height: 42px; box-sizing: border-box; padding: 0 14px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.10); background: #121933; color: #F4F6FF; text-decoration: none; font-size: 14px; font-weight: 600; display: flex; align-items: center; justify-content: space-between">Contact support<span style="font-size: 12px; font-weight: 500; color: #7DD3FC">zunogenofficial@gmail.com</span></a></li>
+    <li><a href="S96-RatePrompt.dc.html" style="height: 42px; box-sizing: border-box; padding: 0 14px; border-radius: 12px; border: 1px solid rgba(255,200,61,0.45); background: #121933; color: #FFE7A3; text-decoration: none; font-size: 14px; font-weight: 600; display: flex; align-items: center; justify-content: space-between">Rate Shape Legends<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L14.9 8.6 L22 9.3 L16.6 14 L18.2 21 L12 17.3 L5.8 21 L7.4 14 L2 9.3 L9.1 8.6 Z" fill="#FFC83D"></path></svg></a></li>
+  </ul>
+
+  <sc-if value="{{ hasDoc }}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; inset: 0; background: rgba(5,8,20,0.82); display: flex; align-items: center; justify-content: center">
+      <div role="dialog" aria-label="{{ docTitle }}" style="width: 520px; max-height: 310px; box-sizing: border-box; padding: 16px 20px; border-radius: 20px; background: #121933; border: 1px solid rgba(255,255,255,0.12); display: flex; flex-direction: column; gap: 10px">
+        <div style="display: flex; align-items: center; justify-content: space-between">
+          <h2 style="margin: 0; font-size: 18px; font-weight: 700">{{ docTitle }}</h2>
+          <button type="button" onClick="{{ close }}" aria-label="Close" style="width: 44px; height: 44px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.14); background: #1A2347; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F4F6FF" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6 L18 18 M18 6 L6 18"></path></svg></button>
+        </div>
+        <p style="margin: 0; font-size: 13px; line-height: 20px; color: #C9D2F2; white-space: pre-line; overflow-y: auto">{{ docText }}</p>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":800,"height":360}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { doc: '' }; }
+  renderVals() {
+    var self = this;
+    var DOCS = {
+      privacy: ['Privacy Policy', 'Shape Legends works fully offline.\nWe do not collect, store or share any personal data, and the game has no ads or analytics.\nYour progress is saved only on this phone (and in your Android backup if you turned that on).\nYou can export, import or delete your save any time in Settings › Data.\nQuestions: zunogenofficial@gmail.com'],
+      terms: ['Terms', 'Shape Legends is free to play and needs no account.\nAll items and currencies are earned in the game and have no cash value.\nPlease don’t modify or resell the game.'],
+      licenses: ['Open-source licences', 'Russo One and Rubik fonts: SIL Open Font License 1.1\nKotlin, AndroidX, Jetpack Compose, Room, Media3: Apache License 2.0\nSound effects: CC0 (public domain)\nFull licence texts ship inside the app.'],
+      credits: ['Credits', 'Game design and development: Zunogen\nFighter art: generated from the Shape system\nFonts: Russo One by Jovanny Lemonad, Rubik by Hubert & Fischer\nSounds: CC0 sound packs\nThank you for playing!']
+    };
+    var d = DOCS[this.state.doc];
+    return {
+      docs: [['privacy', 'Privacy Policy'], ['terms', 'Terms'], ['licenses', 'Open-source licences'], ['credits', 'Credits']].map(function (x) { return { label: x[1], open: function () { self.setState({ doc: x[0] }); } }; }),
+      hasDoc: !!d, docTitle: d ? d[0] : '', docText: d ? d[1] : '',
+      close: function () { self.setState({ doc: '' }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

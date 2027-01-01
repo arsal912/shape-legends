@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Play Store icon 512</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="position: relative; width: 512px; height: 512px; overflow: hidden; background: {{ bg }}">
+  <sc-if value="{{ showBg }}" hint-placeholder-val="{{ true }}">
+    <svg width="512" height="512" viewBox="0 0 512 512" aria-hidden="true" style="position: absolute; inset: 0">
+      <defs>
+        <radialGradient id="icbg" cx="0.5" cy="0.42" r="0.75"><stop offset="0" stop-color="#8B5CF6"></stop><stop offset="0.55" stop-color="#4F46E5"></stop><stop offset="1" stop-color="#1E1A52"></stop></radialGradient>
+      </defs>
+      <rect width="512" height="512" fill="url(#icbg)"></rect>
+      <g fill="#FFFFFF" opacity="0.07"><path d="M256 216 L120 0 L180 0 Z M256 216 L330 0 L392 0 Z M256 216 L512 120 L512 180 Z M256 216 L0 120 L0 180 Z M256 216 L512 400 L512 470 Z M256 216 L0 400 L0 470 Z"></path></g>
+      <path d="M256 96 L390 174 L390 330 L256 408 L122 330 L122 174 Z" fill="none" stroke="#5EEAD4" stroke-opacity="0.35" stroke-width="6"></path>
+      <ellipse cx="256" cy="378" rx="150" ry="24" fill="#0B1020" opacity="0.3"></ellipse>
+    </svg>
+  </sc-if>
+  <sc-if value="{{ showFg }}" hint-placeholder-val="{{ true }}">
+    <div style="position: absolute; left: 86px; top: 64px; width: 340px"><dc-import name="ShapeFighter" seed="2012" px="{{ 340 }}" pose="victory" silhouette="{{ mono }}" force-element="Fire" force-class="Blitz" force-rarity="Epic" hint-size="340px,374px"></dc-import></div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"layer":{"editor":"enum","options":["full","foreground","background","monochrome"],"default":"full"},"$preview":{"width":512,"height":512}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var l = this.props.layer || 'full';
+    return {
+      showBg: l === 'full' || l === 'background',
+      showFg: l !== 'background',
+      mono: l === 'monochrome',
+      bg: l === 'foreground' || l === 'monochrome' ? 'repeating-conic-gradient(#E5E7EB 0% 25%, #FFFFFF 0% 50%) 0 0 / 32px 32px' : '#1E1A52'
+    };
+  }
+}
+</script>
+</body>
+</html>

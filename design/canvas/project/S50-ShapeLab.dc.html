@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>S50 Shape Lab</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Russo+One&amp;family=Rubik:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#FFFFFF}a:hover{color:#FFFFFF}
+@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.spin { transform-origin: 90px 60px; animation: spin 14s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .spin { animation: none; } }
+</style>
+</helmet>
+<div style="position: relative; width: 800px; height: 360px; overflow: hidden; background: radial-gradient(ellipse 420px 220px at 400px 200px, #22104A 0%, #0B1020 100%); color: #F4F6FF; font-family: Rubik, system-ui, sans-serif">
+  <header style="position: absolute; left: 24px; right: 24px; top: 10px; height: 44px; display: flex; align-items: center; gap: 12px">
+    <a href="S10-Home.dc.html" aria-label="Back to Home" style="width: 44px; height: 44px; flex-shrink: 0; border-radius: 14px; border: 1px solid rgba(255,255,255,0.14); background: rgba(18,25,51,0.85); display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F4F6FF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 L8 12 L15 19"></path></svg></a>
+    <h1 style="margin: 0; font-family: 'Russo One', Rubik, sans-serif; font-weight: 400; font-size: 22px">Shape Lab</h1>
+    <span style="margin-left: auto; display: flex; gap: 8px">
+      <span style="display: flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border-radius: 999px; background: rgba(18,25,51,0.85); border: 1px solid rgba(139,92,246,0.5); font-size: 13px; font-weight: 600"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L21 7 L21 17 L12 22 L3 17 L3 7 Z" fill="#8B5CF6" stroke="#4C1D95" stroke-width="1.5"></path></svg>6 Forge Cores</span>
+      <span style="display: flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border-radius: 999px; background: rgba(18,25,51,0.85); border: 1px solid rgba(255,255,255,0.12); font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12 A10 10 0 1 0 22 12 A10 10 0 1 0 2 12 Z" fill="#FFC83D" stroke="#B7791F" stroke-width="1.6"></path></svg>12,480</span>
+    </span>
+  </header>
+
+  <div style="position: absolute; left: 24px; right: 24px; top: 66px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
+    <a href="S51-Forge.dc.html" aria-label="Forge: make brand-new Shapes from Forge Cores" style="position: relative; height: 276px; box-sizing: border-box; padding: 16px 18px; border-radius: 22px; background: linear-gradient(160deg, #2E1A5A 0%, #121933 70%); border: 2px solid rgba(139,92,246,0.6); color: #F4F6FF; text-decoration: none; display: flex; flex-direction: column; gap: 8px; overflow: hidden">
+      <svg width="180" height="120" viewBox="0 0 180 120" aria-hidden="true" style="align-self: center">
+        <circle cx="90" cy="60" r="56" fill="#8B5CF6" opacity="0.18"></circle>
+        <g class="spin"><path d="M90 6 L96 24 L114 18 L108 36 L126 42 L108 48 L114 66 L96 60 L90 78" fill="none" stroke="#C4B5FD" stroke-opacity="0.35" stroke-width="2"></path></g>
+        <path d="M90 22 L123 41 L123 79 L90 98 L57 79 L57 41 Z" fill="#8B5CF6" stroke="#4C1D95" stroke-width="3" stroke-linejoin="round"></path>
+        <path d="M78 60 A12 12 0 1 0 102 60 A12 12 0 1 0 78 60 Z" fill="#F5D0FE"></path>
+      </svg>
+      <span style="font-family: 'Russo One', Rubik, sans-serif; font-size: 26px">Forge</span>
+      <span style="font-size: 13px; line-height: 19px; color: #C9D2F2">Spend Forge Cores to create brand-new Shapes. Every one is unique.</span>
+      <span style="margin-top: auto; display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700">
+        <span style="height: 24px; padding: 0 8px; border-radius: 999px; background: #22C55E; color: #052E16; display: flex; align-items: center">FREE FORGE READY</span>
+        <span style="color: #A9B3D6; font-weight: 600">Legendary+ in 37</span>
+      </span>
+    </a>
+    <a href="S53-Fusion.dc.html" aria-label="Fusion: combine two Shapes into a new one" style="position: relative; height: 276px; box-sizing: border-box; padding: 16px 18px; border-radius: 22px; background: linear-gradient(160deg, #0E3A44 0%, #121933 70%); border: 2px solid rgba(94,234,212,0.55); color: #F4F6FF; text-decoration: none; display: flex; flex-direction: column; gap: 8px; overflow: hidden">
+      <svg width="180" height="120" viewBox="0 0 180 120" aria-hidden="true" style="align-self: center">
+        <circle cx="90" cy="60" r="56" fill="#5EEAD4" opacity="0.14"></circle>
+        <path d="M30 88 L58 36 L86 88 Z" fill="#B04BFF" stroke="#22074F" stroke-width="3" stroke-linejoin="round"></path>
+        <path d="M96 62 A26 26 0 1 0 148 62 A26 26 0 1 0 96 62 Z" fill="#5EEAD4" stroke="#0D4A3F" stroke-width="3"></path>
+        <path d="M78 24 L82 34 L92 38 L82 42 L78 52 L74 42 L64 38 L74 34 Z" fill="#FFFFFF"></path>
+      </svg>
+      <span style="font-family: 'Russo One', Rubik, sans-serif; font-size: 26px">Fusion</span>
+      <span style="font-size: 13px; line-height: 19px; color: #C9D2F2">Combine two Shapes. The new one inherits traits from both parents.</span>
+      <span style="margin-top: auto; display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700">
+        <span style="height: 24px; padding: 0 8px; border-radius: 999px; background: #0B1020; border: 1px solid rgba(94,234,212,0.5); color: #5EEAD4; display: flex; align-items: center">5,000 COINS PER FUSION</span>
+      </span>
+    </a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":800,"height":360}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

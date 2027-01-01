@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>S91 Controls layout editor</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Russo+One&amp;family=Rubik:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#FFFFFF}a:hover{color:#FFFFFF}
+button,input{font-family:Rubik, system-ui, sans-serif}
+input[type=range]{accent-color:#8B5CF6}
+</style>
+</helmet>
+<div onPointerMove="{{ move }}" onPointerUp="{{ up }}" onPointerLeave="{{ up }}" style="position: relative; width: 800px; height: 360px; overflow: hidden; background: linear-gradient(180deg, #1E0B2A 0%, #4A1628 60%, #2A1220 100%); color: #F4F6FF; font-family: Rubik, system-ui, sans-serif; touch-action: none">
+  <svg width="800" height="360" viewBox="0 0 800 360" aria-hidden="true" style="position: absolute; inset: 0; opacity: 0.5">
+    <rect y="292" width="800" height="68" fill="#12070F"></rect>
+    <g stroke="rgba(255,255,255,0.06)" stroke-width="1"><path d="M0 40 H800 M0 80 H800 M0 120 H800 M0 160 H800 M0 200 H800 M0 240 H800 M0 280 H800 M0 320 H800 M40 0 V360 M80 0 V360 M120 0 V360 M160 0 V360 M200 0 V360 M240 0 V360 M280 0 V360 M320 0 V360 M360 0 V360 M400 0 V360 M440 0 V360 M480 0 V360 M520 0 V360 M560 0 V360 M600 0 V360 M640 0 V360 M680 0 V360 M720 0 V360 M760 0 V360"></path></g>
+    <rect x="24" y="12" width="752" height="336" fill="none" stroke="#5EEAD4" stroke-opacity="0.5" stroke-dasharray="6 6"></rect>
+  </svg>
+
+  <sc-for list="{{ ctrls }}" as="c" hint-placeholder-count="7">
+    <button type="button" onPointerDown="{{ c.down }}" onKeyDown="{{ c.key }}" onClick="{{ c.select }}" aria-label="{{ c.aria }}" aria-pressed="{{ c.pressed }}" style="position: absolute; left: {{ c.left }}; top: {{ c.top }}; width: {{ c.size }}; height: {{ c.size }}; padding: 0; border-radius: 999px; border: {{ c.border }}; background: {{ c.bg }}; opacity: {{ c.alpha }}; color: #FFFFFF; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; cursor: grab; touch-action: none">{{ c.label }}</button>
+  </sc-for>
+
+  <div style="position: absolute; left: 150px; top: 14px; width: 500px; box-sizing: border-box; padding: 6px 10px; border-radius: 16px; background: rgba(11,16,32,0.92); border: 1px solid rgba(255,255,255,0.12); display: flex; align-items: center; gap: 10px">
+    <span style="display: flex; flex-direction: column; min-width: 86px">
+      <span style="font-size: 11px; color: #A9B3D6">Editing</span>
+      <span style="font-size: 13px; font-weight: 700">{{ selName }}</span>
+    </span>
+    <label for="ce-size" style="font-size: 11px; color: #A9B3D6">Size</label>
+    <input id="ce-size" type="range" min="70" max="140" value="{{ selScale }}" onChange="{{ onSize }}" style="width: 90px; height: 28px">
+    <label for="ce-alpha" style="font-size: 11px; color: #A9B3D6">Opacity</label>
+    <input id="ce-alpha" type="range" min="30" max="100" value="{{ selAlpha }}" onChange="{{ onAlpha }}" style="width: 80px; height: 28px">
+    <button type="button" onClick="{{ reset }}" style="height: 34px; padding: 0 10px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.16); background: #1A2347; color: #F4F6FF; font-size: 12px; font-weight: 600">Reset</button>
+  </div>
+  <div style="position: absolute; left: 24px; top: 14px; display: flex; gap: 6px">
+    <a href="S90-Settings.dc.html" style="height: 40px; padding: 0 12px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.16); background: rgba(11,16,32,0.9); color: #F4F6FF; text-decoration: none; font-size: 13px; font-weight: 600; display: flex; align-items: center">Cancel</a>
+  </div>
+  <div style="position: absolute; right: 24px; top: 14px">
+    <a href="S90-Settings.dc.html" style="height: 40px; padding: 0 16px; border-radius: 12px; background: linear-gradient(180deg, #7C3AED 0%, #4F46E5 100%); color: #FFFFFF; text-decoration: none; font-size: 13px; font-weight: 700; display: flex; align-items: center">Save</a>
+  </div>
+  <div style="position: absolute; left: 0; right: 0; top: 150px; text-align: center; font-size: 13px; color: #C9D2F2; pointer-events: none">{{ hint }}</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":800,"height":360}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = this.fresh(); }
+  defaults() {
+    return {
+      stick: { name: 'Joystick', label: 'MOVE', x: 80, y: 284, r: 56, bg: 'rgba(11,16,32,0.55)' },
+      attack: { name: 'Attack', label: 'ATK', x: 720, y: 296, r: 44, bg: 'radial-gradient(circle at 35% 30%, #8B5CF6 0%, #4F46E5 70%)' },
+      guard: { name: 'Guard', label: 'GRD', x: 632, y: 318, r: 30, bg: 'rgba(11,16,32,0.8)' },
+      s1: { name: 'Skill 1', label: 'S1', x: 612, y: 244, r: 30, bg: 'rgba(58,18,16,0.9)' },
+      s2: { name: 'Skill 2', label: 'S2', x: 664, y: 192, r: 30, bg: 'rgba(58,18,16,0.9)' },
+      ult: { name: 'Ultimate', label: 'ULT', x: 738, y: 210, r: 36, bg: 'radial-gradient(circle at 35% 30%, #67E8F9 0%, #0891B2 75%)' },
+      pause: { name: 'Pause', label: 'II', x: 346, y: 100, r: 22, bg: 'rgba(11,16,32,0.8)' }
+    };
+  }
+  fresh() {
+    var d = this.defaults(), pos = {}, scale = {}, alpha = {};
+    Object.keys(d).forEach(function (k) { pos[k] = [d[k].x, d[k].y]; scale[k] = 100; alpha[k] = 100; });
+    return { pos: pos, scale: scale, alpha: alpha, sel: 'attack', drag: null };
+  }
+  renderVals() {
+    var self = this;
+    var st = this.state;
+    var D = this.defaults();
+    var keys = Object.keys(D);
+    var radius = function (k) { return D[k].r * st.scale[k] / 100; };
+    var overlaps = function (k) {
+      return keys.some(function (o) {
+        if (o === k) return false;
+        var dx = st.pos[k][0] - st.pos[o][0], dy = st.pos[k][1] - st.pos[o][1];
+        return Math.sqrt(dx * dx + dy * dy) < radius(k) + radius(o) - 2;
+      });
+    };
+    var place = function (k, x, y) {
+      var r = radius(k);
+      x = Math.round(x / 8) * 8; y = Math.round(y / 8) * 8;
+      x = Math.max(24 + r, Math.min(776 - r, x)); y = Math.max(60 + r, Math.min(348 - r, y));
+      var p = Object.assign({}, self.state.pos); p[k] = [x, y]; self.setState({ pos: p });
+    };
+    var point = function (e) { var el = e.currentTarget; var host = el.offsetParent || el.parentElement || el; var rect = host.getBoundingClientRect(); var sc = rect.width / 800 || 1; return [(e.clientX - rect.left) / sc, (e.clientY - rect.top) / sc]; };
+    var anyOverlap = keys.some(overlaps);
+    return {
+      ctrls: keys.map(function (k) {
+        var r = radius(k), on = st.sel === k, bad = overlaps(k);
+        return {
+          label: D[k].label, left: (st.pos[k][0] - r) + 'px', top: (st.pos[k][1] - r) + 'px', size: (2 * r) + 'px', bg: D[k].bg, alpha: String(st.alpha[k] / 100),
+          border: bad ? '3px solid #EF4444' : on ? '3px solid #22D3EE' : '2px dashed rgba(255,255,255,0.5)', pressed: on ? 'true' : 'false',
+          aria: D[k].name + ' button. Drag or use arrow keys to move' + (bad ? '. Overlapping another button' : ''),
+          select: function () { self.setState({ sel: k }); },
+          down: function (e) { var pt = point(e); self.setState({ sel: k, drag: { k: k, ox: pt[0] - self.state.pos[k][0], oy: pt[1] - self.state.pos[k][1] } }); },
+          key: function (e) { var step = 8, p = self.state.pos[k]; if (e.key === 'ArrowLeft') place(k, p[0] - step, p[1]); else if (e.key === 'ArrowRight') place(k, p[0] + step, p[1]); else if (e.key === 'ArrowUp') place(k, p[0], p[1] - step); else if (e.key === 'ArrowDown') place(k, p[0], p[1] + step); else return; e.preventDefault(); }
+        };
+      }),
+      move: function (e) { var d = self.state.drag; if (!d) return; var pt = [0, 0]; var rect = e.currentTarget.getBoundingClientRect(); var sc = rect.width / 800 || 1; pt = [(e.clientX - rect.left) / sc, (e.clientY - rect.top) / sc]; place(d.k, pt[0] - d.ox, pt[1] - d.oy); },
+      up: function () { if (self.state.drag) self.setState({ drag: null }); },
+      selName: D[st.sel].name, selScale: st.scale[st.sel], selAlpha: st.alpha[st.sel],
+      onSize: function (e) { var s = Object.assign({}, self.state.scale); s[self.state.sel] = Number(e.target.value); self.setState({ scale: s }); },
+      onAlpha: function (e) { var a = Object.assign({}, self.state.alpha); a[self.state.sel] = Number(e.target.value); self.setState({ alpha: a }); },
+      reset: function () { self.setState(self.fresh()); },
+      hint: anyOverlap ? 'Two buttons overlap. Move the red one before saving.' : 'Drag a button to move it. It snaps to the grid and stays inside the safe area.'
+    };
+  }
+}
+</script>
+</body>
+</html>

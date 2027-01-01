@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Shape fighter</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Russo+One&amp;family=Rubik:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+@keyframes sfbob { from { transform: translateY(0px); } to { transform: translateY(-5px); } }
+.sf-bob { animation: sfbob 1.4s ease-in-out infinite alternate; }
+@media (prefers-reduced-motion: reduce) { .sf-bob { animation: none; } }
+</style>
+</helmet>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 4px; width: {{ v.pxW }}; font-family: Rubik, system-ui, sans-serif">
+  <sc-if value="{{ v.showFigure }}" hint-placeholder-val="{{ true }}">
+    <svg viewBox="0 0 200 220" width="{{ v.px }}" height="{{ v.pxH }}" role="img" aria-label="{{ v.label }}" style="display: block; overflow: visible">
+      <defs>
+        <radialGradient id="{{ v.idAura }}" cx="0.5" cy="0.5" r="0.5">
+          <stop offset="0" stop-color="{{ v.glow }}" stop-opacity="{{ v.auraOp }}"></stop>
+          <stop offset="1" stop-color="{{ v.glow }}" stop-opacity="0"></stop>
+        </radialGradient>
+        <linearGradient id="{{ v.idBody }}" x1="0" y1="0" x2="0.35" y2="1">
+          <stop offset="0" stop-color="{{ v.c1 }}"></stop>
+          <stop offset="1" stop-color="{{ v.c2 }}"></stop>
+        </linearGradient>
+        <clipPath id="{{ v.idClip }}"><path d="{{ v.bodyD }}"></path></clipPath>
+      </defs>
+      <ellipse cx="100" cy="200" rx="{{ v.shadowRx }}" ry="7" fill="#000000" opacity="0.35"></ellipse>
+      <circle cx="100" cy="108" r="98" fill="{{ v.auraFill }}"></circle>
+      <g class="{{ v.bobClass }}">
+        <g transform="{{ v.rootTf }}">
+          <path d="{{ v.backD }}" transform="{{ v.backTf }}" fill="{{ v.backFill }}" fill-rule="evenodd" opacity="{{ v.backOp }}" stroke="{{ v.ink }}" stroke-width="2" stroke-linejoin="round"></path>
+          <path d="{{ v.weaponBackD }}" transform="{{ v.weaponTf }}" fill="{{ v.weaponFill }}" fill-rule="evenodd" stroke="{{ v.ink }}" stroke-width="2.5" stroke-linejoin="round"></path>
+          <path d="{{ v.bodyD }}" fill="{{ v.bodyFill }}" stroke="{{ v.ink }}" stroke-width="3.5" stroke-linejoin="round"></path>
+          <g clip-path="{{ v.clipRef }}">
+            <path d="{{ v.patternD }}" fill="{{ v.patternFill }}" fill-rule="evenodd" opacity="{{ v.patternOp }}"></path>
+            <ellipse cx="-16" cy="-26" rx="26" ry="12" transform="rotate(-24 -16 -26)" fill="#FFFFFF" opacity="{{ v.shineOp }}"></ellipse>
+            <ellipse cx="10" cy="46" rx="56" ry="20" fill="{{ v.ink }}" opacity="{{ v.shadeOp }}"></ellipse>
+          </g>
+          <g transform="{{ v.faceTf }}">
+            <path d="{{ v.eyeB }}" fill="{{ v.eyeBFill }}" stroke="{{ v.eyeBStroke }}" stroke-width="1.5"></path>
+            <path d="{{ v.eyeP }}" fill="{{ v.eyePFill }}"></path>
+            <path d="{{ v.mouthD }}" fill="{{ v.faceInk }}"></path>
+          </g>
+          <path d="{{ v.headD }}" transform="{{ v.headTf }}" fill="{{ v.headFill }}" fill-rule="evenodd" stroke="{{ v.ink }}" stroke-width="2.5" stroke-linejoin="round"></path>
+          <sc-for list="{{ v.limbs }}" as="l" hint-placeholder-count="4">
+            <path d="{{ l.d }}" transform="{{ l.tf }}" fill="{{ v.limbFill }}" fill-rule="evenodd" stroke="{{ v.ink }}" stroke-width="2.5" stroke-linejoin="round"></path>
+          </sc-for>
+          <path d="{{ v.weaponFrontD }}" transform="{{ v.weaponTf }}" fill="{{ v.weaponFill }}" fill-rule="evenodd" stroke="{{ v.ink }}" stroke-width="2.5" stroke-linejoin="round"></path>
+        </g>
+      </g>
+      <sc-for list="{{ v.sparkles }}" as="s" hint-placeholder-count="0">
+        <path d="{{ s.d }}" fill="{{ s.c }}" opacity="0.95"></path>
+      </sc-for>
+    </svg>
+  </sc-if>
+  <sc-if value="{{ v.showName }}" hint-placeholder-val="{{ false }}">
+    <div style="display: flex; flex-direction: column; align-items: center; gap: 2px; max-width: {{ v.pxW }}">
+      <div style="font-family: 'Russo One', Rubik, sans-serif; font-size: {{ v.nameSize }}; line-height: 1.15; color: #F4F6FF; text-align: center">{{ v.g.name }}</div>
+      <div style="font-size: {{ v.subSize }}; line-height: 1.3; color: {{ v.rarityText }}; text-align: center">{{ v.subline }}</div>
+    </div>
+  </sc-if>
+  <sc-if value="{{ v.showNameOnly }}" hint-placeholder-val="{{ false }}">
+    <span style="font-size: {{ v.nameOnlySize }}; font-weight: 600; line-height: 1.2; color: #F4F6FF; white-space: nowrap">{{ v.g.name }}</span>
+  </sc-if>
+  <sc-if value="{{ v.showGenome }}" hint-placeholder-val="{{ false }}">
+    <pre style="margin: 0; width: 100%; box-sizing: border-box; padding: 14px 16px; border-radius: 12px; background: #0E1430; border: 1px solid rgba(255,255,255,0.10); color: #C9D2F2; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; line-height: 18px; white-space: pre-wrap">{{ v.json }}</pre>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"seed":{"editor":"int","default":1207,"min":0},"px":{"editor":"int","default":200,"min":32,"max":600},"mode":{"editor":"enum","options":["figure","card","genome","name"],"default":"figure"},"pose":{"editor":"enum","options":["idle","attack","hurt","ko","victory"],"default":"idle"},"flip":{"editor":"boolean","default":false},"animate":{"editor":"boolean","default":false},"silhouette":{"editor":"boolean","default":false},"forceElement":{"editor":"enum","options":["","Fire","Water","Earth","Air","Light","Shadow"],"default":""},"forceClass":{"editor":"enum","options":["","Guardian","Blitz","Mystic","Striker"],"default":""},"forceRarity":{"editor":"enum","options":["","Common","Rare","Epic","Legendary","Mythic"],"default":""},"forcePalette":{"editor":"int","default":-1,"min":-1,"max":3},"$preview":{"width":200,"height":220}}'>
+class Component extends DCLogic {
+  // ---- Shape genome v1 -------------------------------------------------------
+  // PRNG: Mulberry32 (32-bit seed). Draw order is fixed; locks (force*) override a
+  // value AFTER its draw, so every seed always consumes the same draws.
+  static get D() {
+    if (this._D) return this._D;
+    function C(cx, cy, r) { return 'M' + (cx - r) + ' ' + cy + ' A' + r + ' ' + r + ' 0 1 0 ' + (cx + r) + ' ' + cy + ' A' + r + ' ' + r + ' 0 1 0 ' + (cx - r) + ' ' + cy + ' Z '; }
+    function R(x, y, w, h) { return 'M' + x + ' ' + y + ' L' + (x + w) + ' ' + y + ' L' + (x + w) + ' ' + (y + h) + ' L' + x + ' ' + (y + h) + ' Z '; }
+    function SP(cx, cy, r) { return 'M' + cx + ' ' + (cy - r) + ' Q' + cx + ' ' + cy + ' ' + (cx + r) + ' ' + cy + ' Q' + cx + ' ' + cy + ' ' + cx + ' ' + (cy + r) + ' Q' + cx + ' ' + cy + ' ' + (cx - r) + ' ' + cy + ' Q' + cx + ' ' + cy + ' ' + cx + ' ' + (cy - r) + ' Z '; }
+    function X(cx, cy) { return 'M' + (cx - 6) + ' ' + (cy - 5) + ' L' + (cx - 4) + ' ' + (cy - 7) + ' L' + (cx + 6) + ' ' + (cy + 3) + ' L' + (cx + 4) + ' ' + (cy + 5) + ' Z M' + (cx + 4) + ' ' + (cy - 7) + ' L' + (cx + 6) + ' ' + (cy - 5) + ' L' + (cx - 4) + ' ' + (cy + 5) + ' L' + (cx - 6) + ' ' + (cy + 3) + ' Z '; }
+    var D = {};
+    D.C = C; D.SP = SP;
+    D.ELEMENTS = ['Fire', 'Water', 'Earth', 'Air', 'Light', 'Shadow'];
+    D.CLASSES = ['Guardian', 'Blitz', 'Mystic', 'Striker'];
+    D.RARITIES = ['Common', 'Rare', 'Epic', 'Legendary', 'Mythic'];
+    D.RARITY_W = [50, 30, 14, 5, 1];
+    D.RARITY_TEXT = { Common: '#C3CAD8', Rare: '#7DB2FF', Epic: '#D4A5FF', Legendary: '#FFC83D', Mythic: '#FF9BE0' };
+    D.BODIES = { Guardian: ['square', 'hexagon', 'octagon', 'shield'], Blitz: ['triangle', 'diamond', 'dart', 'bolt'], Mystic: ['circle', 'star', 'crescent', 'droplet'], Striker: ['pentagon', 'capsule', 'cross', 'heart'] };
+    // d = outline in a 100x100 box centred on 0,0; top = head anchor; face = [x, y, scale]
+    D.BODY = {
+      square: { d: 'M-36 -44 L36 -44 Q44 -44 44 -36 L44 36 Q44 44 36 44 L-36 44 Q-44 44 -44 36 L-44 -36 Q-44 -44 -36 -44 Z', top: [0, -44], face: [0, -2, 1] },
+      hexagon: { d: 'M0 -48 L41.6 -24 L41.6 24 L0 48 L-41.6 24 L-41.6 -24 Z', top: [0, -46], face: [0, 0, 1] },
+      octagon: { d: 'M-18.4 -44.3 L18.4 -44.3 L44.3 -18.4 L44.3 18.4 L18.4 44.3 L-18.4 44.3 L-44.3 18.4 L-44.3 -18.4 Z', top: [0, -44], face: [0, 0, 1] },
+      shield: { d: 'M-42 -44 L42 -44 L42 4 Q42 34 0 50 Q-42 34 -42 4 Z', top: [0, -44], face: [0, -4, 1] },
+      triangle: { d: 'M0 -50 L46 42 L-46 42 Z', top: [0, -36], face: [0, 14, 0.8] },
+      diamond: { d: 'M0 -52 L40 0 L0 52 L-40 0 Z', top: [0, -40], face: [0, 0, 0.8] },
+      dart: { d: 'M0 -52 L46 40 L0 22 L-46 40 Z', top: [0, -38], face: [0, 4, 0.75] },
+      bolt: { d: 'M14 -52 L-36 8 L-4 8 L-16 52 L38 -10 L6 -10 Z', top: [8, -42], face: [0, -1, 0.75] },
+      circle: { d: 'M-46 0 A46 46 0 1 0 46 0 A46 46 0 1 0 -46 0 Z', top: [0, -46], face: [0, 0, 1] },
+      star: { d: 'M0 -50 L16.5 -22.7 L47.6 -15.5 L26.6 8.7 L29.4 40.5 L0 28 L-29.4 40.5 L-26.6 8.7 L-47.6 -15.5 L-16.5 -22.7 Z', top: [0, -40], face: [0, 4, 0.85] },
+      crescent: { d: 'M8.3 -47.3 A48 48 0 1 0 46.3 12.5 A36 36 0 1 1 8.3 -47.3 Z', top: [-14, -44], face: [-24, 12, 0.75] },
+      droplet: { d: 'M0 -52 Q30 -14 38 10 A38 38 0 1 1 -38 10 Q-30 -14 0 -52 Z', top: [0, -44], face: [0, 12, 0.95] },
+      pentagon: { d: 'M0 -50 L47.6 -15.5 L29.4 40.5 L-29.4 40.5 L-47.6 -15.5 Z', top: [0, -46], face: [0, 4, 0.95] },
+      capsule: { d: 'M-36 -14 A36 36 0 0 1 36 -14 L36 14 A36 36 0 0 1 -36 14 Z', top: [0, -50], face: [0, -4, 1] },
+      cross: { d: 'M-20 -48 L20 -48 L20 -20 L48 -20 L48 20 L20 20 L20 48 L-20 48 L-20 20 L-48 20 L-48 -20 L-20 -20 Z', top: [0, -48], face: [0, 0, 0.85] },
+      heart: { d: 'M0 46 C-20 30 -50 12 -48 -14 C-46 -38 -16 -46 0 -26 C16 -46 46 -38 48 -14 C50 12 20 30 0 46 Z', top: [0, -28], face: [0, -2, 0.9] }
+    };
+    D.PATTERNS = ['stripes', 'dots', 'circuit', 'cracks', 'runes', 'scales', 'waves', 'stars'];
+    var pat = [];
+    var s0 = ''; for (var k = -5; k <= 5; k++) { var x = k * 18; s0 += 'M' + (x - 60) + ' 60 L' + (x - 52) + ' 60 L' + (x + 68) + ' -60 L' + (x + 60) + ' -60 Z '; } pat.push(s0);
+    var s1 = ''; for (var r1 = -4; r1 <= 4; r1++) { for (var c1 = -4; c1 <= 4; c1++) { s1 += C(c1 * 14 + (Math.abs(r1) % 2 ? 7 : 0), r1 * 13, 2.6); } } pat.push(s1);
+    pat.push(R(-40, -20, 30, 3) + R(-13, -20, 3, 22) + C(-11.5, 3, 3.5) + R(10, -34, 3, 26) + R(10, -11, 28, 3) + C(40, -9.5, 3.5) + R(-30, 18, 40, 3) + C(12, 19.5, 3.5) + R(-30, 18, 3, 18));
+    pat.push('M-30 -40 L-22 -24 L-30 -12 L-18 4 L-21 4 L-33 -12 L-25 -24 L-33 -40 Z M20 -10 L28 6 L18 22 L26 40 L23 40 L15 22 L25 6 L17 -10 Z M-6 20 L2 30 L-4 44 L-7 44 L-1 30 L-9 20 Z');
+    var s4 = ''; for (var i4 = 0; i4 < 6; i4++) { var a4 = (i4 / 6) * Math.PI * 2 - Math.PI / 2; var px = Math.round(Math.cos(a4) * 30 * 10) / 10, py = Math.round(Math.sin(a4) * 30 * 10) / 10; if (i4 % 3 === 0) s4 += 'M' + px + ' ' + (py - 5) + ' L' + (px + 5) + ' ' + (py + 4) + ' L' + (px - 5) + ' ' + (py + 4) + ' Z '; else if (i4 % 3 === 1) s4 += C(px, py, 4) + C(px, py, 2); else s4 += 'M' + px + ' ' + (py - 5) + ' L' + (px + 4) + ' ' + py + ' L' + px + ' ' + (py + 5) + ' L' + (px - 4) + ' ' + py + ' Z '; } pat.push(s4);
+    var s5 = ''; for (var r5 = 0; r5 < 9; r5++) { var y5 = -48 + r5 * 12; for (var c5 = 0; c5 < 8; c5++) { var x5 = -56 + c5 * 16 + (r5 % 2 ? 8 : 0); s5 += 'M' + (x5 - 7) + ' ' + y5 + ' A7 7 0 0 0 ' + (x5 + 7) + ' ' + y5 + ' L' + (x5 + 5) + ' ' + y5 + ' A5 5 0 0 1 ' + (x5 - 5) + ' ' + y5 + ' Z '; } } pat.push(s5);
+    var s6 = ''; [-34, -14, 6, 26, 46].forEach(function (yy) { var top = [], bot = []; for (var xx = -60; xx <= 60; xx += 6) { top.push(xx + ' ' + Math.round((yy + 4 * Math.sin(xx / 9)) * 10) / 10); bot.unshift(xx + ' ' + Math.round((yy + 5 + 4 * Math.sin(xx / 9)) * 10) / 10); } s6 += 'M' + top.join(' L') + ' L' + bot.join(' L') + ' Z '; }); pat.push(s6);
+    pat.push(SP(-28, -26, 6) + SP(18, -32, 4) + SP(30, 4, 6) + SP(-12, 10, 4) + SP(-30, 30, 5) + SP(12, 34, 6) + SP(0, -8, 3));
+    D.PATTERN_D = pat;
+    D.PATTERN_INK = [false, true, false, true, false, true, false, false];
+    // eyes: b = base (whites), p = pupils / marks; bf/pf = fill keys
+    D.EYES = [
+      { b: C(-13, -4, 7) + C(13, -4, 7), p: C(-12, -3, 3.5) + C(14, -3, 3.5) },
+      { b: 'M-24 -11 L24 -11 Q28 -11 28 -7 L28 0 Q28 4 24 4 L-24 4 Q-28 4 -28 0 L-28 -7 Q-28 -11 -24 -11 Z', p: R(-18, -6, 10, 4) + R(8, -6, 10, 4), bf: 'ink', pf: 'accent' },
+      { b: C(-13, -3, 7) + C(13, -3, 7), p: C(-12, -2, 3.2) + C(12, -2, 3.2) + 'M-23 -15 L-5 -9 L-6 -6 L-24 -12 Z M23 -15 L5 -9 L6 -6 L24 -12 Z' },
+      { b: 'M-20 -4 A7 7 0 0 0 -6 -4 Z M6 -4 A7 7 0 0 0 20 -4 Z', p: C(-13, -1, 2.6) + C(13, -1, 2.6) },
+      { b: C(0, -4, 11), p: C(1, -3, 5) },
+      { b: C(-13, -4, 7) + C(13, -4, 7), p: SP(-13, -4, 5.5) + SP(13, -4, 5.5) },
+      { b: '', p: C(-12, -3, 4) + C(12, -3, 4) },
+      { b: C(-13, -4, 9) + C(13, -4, 9), p: C(-13, -4, 3) + C(13, -4, 3) },
+      { b: 'M-20 -6 L-6 -6 L-6 -2 A7 7 0 0 1 -20 -2 Z M6 -6 L20 -6 L20 -2 A7 7 0 0 1 6 -2 Z', p: C(-12, -1, 3) + C(14, -1, 3) },
+      { b: R(-20, -10, 13, 11) + R(7, -10, 13, 11), p: R(-15, -6, 4, 4) + R(12, -6, 4, 4) },
+      { b: '', p: 'M-20 -2 Q-13 -13 -6 -2 Q-13 -8 -20 -2 Z M6 -2 Q13 -13 20 -2 Q13 -8 6 -2 Z' },
+      { b: '', p: R(-20, -6, 13, 4) + R(7, -6, 13, 4), pf: 'white' }
+    ];
+    D.EYE_NAMES = ['round', 'visor', 'angry', 'sleepy', 'cyclops', 'star', 'dots', 'wide', 'determined', 'robot', 'happy', 'slits'];
+    D.EXPR = {
+      hurt: { b: '', p: 'M-20 -9 L-7 -4 L-20 1 L-17 -4 Z M20 -9 L7 -4 L20 1 L17 -4 Z', mouth: 3 },
+      ko: { b: '', p: X(-13, -4) + X(13, -4), mouth: 2 },
+      victory: { eyes: 10, mouth: 1 },
+      attack: { brows: 'M-23 -15 L-5 -9 L-6 -6 L-24 -12 Z M23 -15 L5 -9 L6 -6 L24 -12 Z', mouth: 6 }
+    };
+    D.MOUTHS = [
+      'M-8 8 Q0 15 8 8 Q0 12 -8 8 Z', 'M-9 7 L9 7 Q9 16 0 16 Q-9 16 -9 7 Z', 'M-7 9 L7 9 L7 11 L-7 11 Z', C(0, 11, 3.5),
+      'M-9 8 Q-4.5 14 0 9 Q4.5 14 9 8 L9 10 Q4.5 16 0 11 Q-4.5 16 -9 10 Z', 'M-6 10 Q2 12 9 6 L9 8 Q2 14 -6 12 Z',
+      'M-9 9 L-4.5 7 L0 9 L4.5 7 L9 9 L9 11 L4.5 9 L0 11 L-4.5 9 L-9 11 Z', 'M-4 9 Q0 12 4 9 Q0 11 -4 9 Z'
+    ];
+    D.MOUTH_NAMES = ['smile', 'grin', 'flat', 'o', 'cat', 'smirk', 'zigzag', 'tiny'];
+    D.LIMBS = ['orbs', 'mitts', 'claws', 'blades', 'crystals', 'gloves'];
+    D.LIMB_D = [
+      C(0, 0, 11),
+      'M-10 -11 L10 -11 Q12 -11 12 -9 L12 9 Q12 11 10 11 L-10 11 Q-12 11 -12 9 L-12 -9 Q-12 -11 -10 -11 Z',
+      'M-12 8 L-8 -12 L-3 2 L0 -14 L3 2 L8 -12 L12 8 Q0 14 -12 8 Z',
+      'M0 -16 L8 0 L0 16 L-8 0 Z',
+      'M0 -13 L11 -6 L11 6 L0 13 L-11 6 L-11 -6 Z',
+      C(0, -2, 10) + 'M-8 7 L8 7 L8 13 L-8 13 Z'
+    ];
+    D.HEADS = ['antenna', 'horns', 'sprout', 'ears', 'mohawk', 'unihorn', 'halo', 'flame', 'bunny', 'fin', 'tiara', 'crown'];
+    D.HEAD_ALLOWED = [6, 9, 11, 12, 12]; // how many head parts each rarity may use (later parts are rarer)
+    D.HEAD_D = [
+      'M-1.5 0 L-1.5 -18 L1.5 -18 L1.5 0 Z ' + C(0, -24, 6),
+      'M-24 4 Q-34 -12 -28 -26 Q-22 -12 -12 -2 Z M24 4 Q34 -12 28 -26 Q22 -12 12 -2 Z',
+      'M-1.5 2 L1.5 2 L1.5 -12 L-1.5 -12 Z M0 -12 Q-16 -12 -20 -28 Q-4 -28 0 -12 Z M0 -12 Q14 -14 18 -26 Q4 -24 0 -12 Z',
+      'M-30 6 L-26 -22 L-8 -4 Z M30 6 L26 -22 L8 -4 Z',
+      'M-18 4 L-14 -14 L-8 2 L-2 -22 L4 2 L10 -16 L16 4 Z',
+      'M-6 2 L0 -32 L6 2 Z',
+      'M-22 -22 A22 7 0 1 0 22 -22 A22 7 0 1 0 -22 -22 Z M-16 -22 A16 4 0 1 1 16 -22 A16 4 0 1 1 -16 -22 Z',
+      'M-14 4 Q-20 -14 -8 -26 Q-8 -14 0 -12 Q-2 -24 6 -34 Q8 -18 16 -14 Q20 -4 14 4 Z',
+      'M-16 4 Q-26 -30 -14 -38 Q-4 -30 -6 2 Z M16 4 Q26 -30 14 -38 Q4 -30 6 2 Z',
+      'M-4 6 Q-6 -20 14 -34 Q8 -16 6 6 Z',
+      'M-22 4 L-14 -8 L-6 0 L0 -16 L6 0 L14 -8 L22 4 Z M-4 -21 L0 -27 L4 -21 L0 -15 Z',
+      'M-22 4 L-24 -20 L-12 -8 L0 -26 L12 -8 L24 -20 L22 4 Z'
+    ];
+    D.BACKS = ['wings', 'cape', 'orbit', 'spikes', 'disk'];
+    var sp = ''; for (var i3 = 0; i3 < 24; i3++) { var a3 = (i3 / 24) * Math.PI * 2; var rr3 = i3 % 2 ? 52 : 74; sp += (i3 ? ' L' : 'M') + Math.round(Math.cos(a3) * rr3 * 10) / 10 + ' ' + Math.round(Math.sin(a3) * rr3 * 10) / 10; } sp += ' Z';
+    D.BACK = [
+      { d: 'M-30 -10 Q-80 -50 -92 -10 Q-70 -12 -78 8 Q-56 0 -60 22 Q-44 6 -30 10 Z M30 -10 Q80 -50 92 -10 Q70 -12 78 8 Q56 0 60 22 Q44 6 30 10 Z', tf: '', fill: 'accent', op: 0.95 },
+      { d: 'M-34 -30 L34 -30 L52 58 Q26 48 0 60 Q-26 48 -52 58 Z', tf: '', fill: 'c2', op: 1 },
+      { d: 'M-82 0 A82 22 0 1 0 82 0 A82 22 0 1 0 -82 0 Z M-72 0 A72 15 0 1 1 72 0 A72 15 0 1 1 -72 0 Z', tf: 'rotate(-14)', fill: 'accent', op: 0.9 },
+      { d: sp, tf: '', fill: 'c1', op: 0.55 },
+      { d: C(0, 0, 72) + C(0, 0, 62), tf: '', fill: 'glow', op: 0.6 }
+    ];
+    // weapons are drawn at the right hand; grip at 0,0
+    D.WEAPONS = {
+      shield: { d: 'M-8 -24 L20 -24 L20 0 Q20 18 6 28 Q-8 18 -8 0 Z', front: true, rot: 0, dx: 4, dy: 0 },
+      gauntlet: { d: C(0, 0, 15) + 'M-6 -13 L0 -24 L6 -13 Z M9 -10 L19 -16 L15 -4 Z M-9 -10 L-19 -16 L-15 -4 Z', front: true, rot: 0, dx: 0, dy: 0 },
+      blade: { d: 'M-3 -6 L3 -6 L4 -54 L0 -64 L-4 -54 Z M-11 -6 L11 -6 L11 -1 L-11 -1 Z M-2.5 -1 L2.5 -1 L2.5 8 L-2.5 8 Z', front: false, rot: 28, dx: 0, dy: 0 },
+      dagger: { d: 'M-3 -5 L3 -5 L3.5 -32 L0 -40 L-3.5 -32 Z M-8 -5 L8 -5 L8 -1 L-8 -1 Z', front: false, rot: 35, dx: 0, dy: 0 },
+      staff: { d: 'M-2.5 40 L2.5 40 L2.5 -44 L-2.5 -44 Z ' + C(0, -52, 9), front: false, rot: 8, dx: 0, dy: 0 },
+      orb: { d: C(0, -28, 9) + C(0, -28, 13) + C(0, -28, 11), front: true, rot: 0, dx: 0, dy: 0 }
+    };
+    D.CLASS_WEAPONS = { Guardian: ['shield', 'gauntlet'], Blitz: ['blade', 'dagger'], Mystic: ['staff', 'orb'], Striker: ['gauntlet', 'blade'] };
+    // [primary, secondary, accent, glow] x 4 variants; ink = outline + shading
+    D.PAL = {
+      Fire: { ink: '#5C1608', v: [['#FF8A4C', '#E2401F', '#FFD166', '#FF5A36'], ['#FFA94D', '#E8590C', '#FFE8A3', '#FF7A1A'], ['#FF6B8B', '#D3304F', '#FFC078', '#FF4D6D'], ['#FFC14D', '#F06428', '#FFF3B0', '#FFB020']] },
+      Water: { ink: '#0A2A66', v: [['#5AA9FF', '#1F66E0', '#B8F0FF', '#2F8BFF'], ['#45C4F5', '#0B6FA8', '#E0F7FF', '#38BDF8'], ['#7C94FF', '#3A4FD6', '#C9D6FF', '#6C8CFF'], ['#3EDBC8', '#0E7A8A', '#CFFAF4', '#2DD4BF']] },
+      Earth: { ink: '#3F240C', v: [['#DDA460', '#A0622A', '#9BE38F', '#C98B3A'], ['#D4AE3A', '#8C6A12', '#FCE7A0', '#C9A227'], ['#C08A63', '#7A4A2E', '#FAD6B0', '#B7835A'], ['#A6AE6E', '#5F6B2E', '#ECF7B0', '#9CA36B']] },
+      Air: { ink: '#0D4A3F', v: [['#8AF3DE', '#2BB596', '#FFFFFF', '#5EEAD4'], ['#B2F5D6', '#33C48A', '#F0FFF8', '#7CF0B8'], ['#A0E6FF', '#3AA0CF', '#F2FDFF', '#7DD3FC'], ['#CFF5C4', '#5DB865', '#FFFFFF', '#A3E9A0']] },
+      Light: { ink: '#5E3F00', v: [['#FFE47E', '#F2B126', '#FFFFFF', '#FFD84D'], ['#FFF2B3', '#E6C043', '#FFFDF2', '#FFE680'], ['#FFD3A8', '#F29A55', '#FFF6E0', '#FFBE7A'], ['#F4EEFF', '#C9B8FF', '#FFE27A', '#E9DDFF']] },
+      Shadow: { ink: '#22074F', v: [['#BE7BFF', '#6A2BD0', '#F5B8FF', '#B04BFF'], ['#9A6BFF', '#4A1E96', '#D6C8FF', '#8B5CF6'], ['#E15AF0', '#86198F', '#FBD3FF', '#D946EF'], ['#7275F5', '#2F2C80', '#B4BEFF', '#6366F1']] }
+    };
+    D.NAME_A = ['Va', 'Ze', 'Ko', 'Ri', 'Mo', 'Ty', 'Lu', 'Ka', 'Xi', 'Ro', 'Na', 'Qu', 'Bo', 'Sa', 'Fen', 'Dra', 'Pi', 'Gor', 'Ny', 'Ju'];
+    D.NAME_B = ['', '', 'x', 'r', 'n', 'l', 'v', 'z', 'th', 'sh'];
+    D.NAME_C = ['a', 'o', 'ix', 'on', 'us', 'el', 'ar', 'yn', 'ek', 'ia', 'um', 'os'];
+    D.EPI_E = { Fire: ['Ember', 'Blaze', 'Cinder', 'Flare'], Water: ['Tide', 'Ripple', 'Torrent', 'Frost'], Earth: ['Stone', 'Quake', 'Moss', 'Granite'], Air: ['Gale', 'Zephyr', 'Storm', 'Breeze'], Light: ['Dawn', 'Radiant', 'Gleam', 'Solar'], Shadow: ['Dusk', 'Void', 'Umbra', 'Eclipse'] };
+    D.EPI_C = { Guardian: ['Guardian', 'Bulwark', 'Warden', 'Sentinel'], Blitz: ['Blitz', 'Dash', 'Bolt', 'Rush'], Mystic: ['Mystic', 'Sage', 'Seer', 'Oracle'], Striker: ['Striker', 'Brawler', 'Fist', 'Champion'] };
+    D.BANNED = ['ass', 'sex', 'fuk', 'tit', 'cum', 'kkk', 'dik', 'nazi'];
+    D.POSES = {
+      idle: { rot: 0, dy: 0, sx: 1, sy: 1, hands: [[-64, 6], [64, 6]], feet: [[-24, 62], [24, 62]] },
+      attack: { rot: 8, dy: 0, sx: 1, sy: 1, hands: [[-58, 18], [86, -6]], feet: [[-30, 60], [22, 62]] },
+      hurt: { rot: -10, dy: 2, sx: 1.05, sy: 0.95, hands: [[-58, -18], [58, -18]], feet: [[-28, 60], [26, 62]] },
+      ko: { rot: -84, dy: 30, sx: 1, sy: 1, hands: [[-50, 24], [50, 30]], feet: [[-20, 58], [24, 56]] },
+      victory: { rot: 0, dy: -6, sx: 1, sy: 1, hands: [[-54, -44], [54, -44]], feet: [[-24, 62], [24, 62]] }
+    };
+    this._D = D;
+    return D;
+  }
+
+  static rng(seed) {
+    var a = seed >>> 0;
+    return function () {
+      a = (a + 0x6D2B79F5) >>> 0;
+      var t = a;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  static genome(seed, forceElement, forceClass, forceRarity) {
+    var D = Component.D;
+    var r = Component.rng(seed);
+    var element = D.ELEMENTS[Math.floor(r() * 6)];                       // 1
+    var klass = D.CLASSES[Math.floor(r() * 4)];                          // 2
+    var roll = r() * 100, acc = 0, rarity = 'Mythic';                    // 3
+    for (var i = 0; i < 5; i++) { acc += D.RARITY_W[i]; if (roll < acc) { rarity = D.RARITIES[i]; break; } }
+    if (forceElement) element = forceElement;
+    if (forceClass) klass = forceClass;
+    if (forceRarity) rarity = forceRarity;
+    var rank = D.RARITIES.indexOf(rarity);
+    var body = D.BODIES[klass][Math.floor(r() * 4)];                     // 4
+    var pa = r(), pb = r();                                              // 5
+    var pattern = pa < 0.65 ? Math.floor(pb * 8) : -1;
+    var eyes = Math.floor(r() * 12);                                     // 6
+    var mouth = Math.floor(r() * 8);                                     // 7
+    var limb = Math.floor(r() * 6);                                      // 8
+    if (limb === 3 && (klass === 'Guardian' || klass === 'Mystic')) limb = 0;
+    var head = Math.floor(r() * 12);                                     // 9
+    var allowed = D.HEAD_ALLOWED[rank]; if (head >= allowed) head = head % allowed;
+    var ba = r(), bb = r();                                              // 10
+    var back = (rank >= 2 && (rank === 4 || ba < 0.7)) ? Math.floor(bb * 5) : -1;
+    var wa = r(), wb = r();                                              // 11
+    var weapon = wa < 0.5 ? D.CLASS_WEAPONS[klass][Math.floor(wb * 2)] : null;
+    var palette = Math.floor(r() * 4);                                   // 12
+    var size = Math.round((0.9 + r() * 0.2) * 100) / 100;                // 13
+    var ea = Math.floor(r() * 4), ca = Math.floor(r() * 4);              // 14
+    var nm = '';                                                         // 15 (up to 6 tries)
+    for (var t = 0; t < 6; t++) {
+      var cand = D.NAME_A[Math.floor(r() * 20)] + D.NAME_B[Math.floor(r() * 10)] + D.NAME_C[Math.floor(r() * 12)];
+      var low = cand.toLowerCase(), bad = false;
+      for (var b = 0; b < D.BANNED.length; b++) { if (low.indexOf(D.BANNED[b]) >= 0) bad = true; }
+      nm = cand; if (!bad) break;
+    }
+    return {
+      v: 1, seed: seed >>> 0, element: element, class: klass, rarity: rarity, body: body,
+      pattern: pattern >= 0 ? D.PATTERNS[pattern] : null, eyes: D.EYE_NAMES[eyes], mouth: D.MOUTH_NAMES[mouth],
+      limbs: D.LIMBS[limb], head: D.HEADS[head], back: back >= 0 ? D.BACKS[back] : null, weapon: weapon,
+      palette: palette, size: size, name: nm, epithet: 'the ' + D.EPI_E[element][ea] + ' ' + D.EPI_C[klass][ca],
+      _i: { pattern: pattern, eyes: eyes, mouth: mouth, limb: limb, head: head, back: back }
+    };
+  }
+
+  renderVals() {
+    var D = Component.D;
+    var p = this.props;
+    if (!this._uid) this._uid = 'sf' + Math.floor(Math.random() * 1e9).toString(36);
+    var uid = this._uid;
+    var seed = (p.seed == null ? 1207 : p.seed) >>> 0;
+    var px = p.px || 200;
+    var mode = p.mode || 'figure';
+    var pose = D.POSES[p.pose] ? p.pose : 'idle';
+    var P = D.POSES[pose];
+    var sil = !!p.silhouette;
+    var g = Component.genome(seed, p.forceElement || '', p.forceClass || '', p.forceRarity || '');
+    var pal = D.PAL[g.element];
+    var pi = (p.forcePalette != null && p.forcePalette >= 0 && p.forcePalette <= 3) ? p.forcePalette : g.palette;
+    var col = pal.v[pi];
+    var c1 = col[0], c2 = col[1], accent = col[2], glow = col[3];
+    var ink = pal.ink;
+    var SIL = '#101426';
+    var rank = D.RARITIES.indexOf(g.rarity);
+    var B = D.BODY[g.body];
+    var key = function (k) { return k === 'ink' ? ink : k === 'accent' ? accent : k === 'white' ? '#FFFFFF' : k === 'c1' ? c1 : k === 'c2' ? c2 : k === 'glow' ? glow : '#0B1020'; };
+
+    var eye = D.EYES[g._i.eyes];
+    var eyeB = eye.b, eyeP = eye.p, bf = eye.bf || 'white', pf = eye.pf || 'dark';
+    var mouthD = D.MOUTHS[g._i.mouth];
+    var ex = D.EXPR[pose];
+    if (ex) {
+      if (ex.eyes != null) { var e2 = D.EYES[ex.eyes]; eyeB = e2.b; eyeP = e2.p; bf = 'white'; pf = 'dark'; }
+      else if (ex.p != null) { eyeB = ex.b; eyeP = ex.p; bf = 'white'; pf = 'dark'; }
+      if (ex.brows) eyeP = eyeP + ' ' + ex.brows;
+      if (ex.mouth != null) mouthD = D.MOUTHS[ex.mouth];
+    }
+
+    var flip = p.flip ? -1 : 1;
+    var s = g.size;
+    var rootTf = 'translate(100 ' + (108 + P.dy) + ') scale(' + (flip * s) + ' ' + s + ') rotate(' + P.rot + ') scale(' + P.sx + ' ' + P.sy + ')';
+    var limbD = D.LIMB_D[g._i.limb];
+    var limbs = [
+      { d: limbD, tf: 'translate(' + P.feet[0][0] + ' ' + P.feet[0][1] + ') scale(1 0.72)' },
+      { d: limbD, tf: 'translate(' + P.feet[1][0] + ' ' + P.feet[1][1] + ') scale(1 0.72)' },
+      { d: limbD, tf: 'translate(' + P.hands[0][0] + ' ' + P.hands[0][1] + ')' },
+      { d: limbD, tf: 'translate(' + P.hands[1][0] + ' ' + P.hands[1][1] + ')' }
+    ];
+    var W = g.weapon ? D.WEAPONS[g.weapon] : null;
+    var rh = P.hands[1];
+    var weaponTf = W ? 'translate(' + (rh[0] + W.dx) + ' ' + (rh[1] + W.dy) + ') rotate(' + W.rot + ')' : '';
+    var back = g._i.back >= 0 ? D.BACK[g._i.back] : null;
+
+    var sparkles = [];
+    if (!sil && rank >= 3) {
+      var spots = [[30, 40, 7], [172, 58, 6], [38, 152, 5], [166, 160, 7]];
+      if (rank === 4) spots = spots.concat([[100, 14, 6], [16, 100, 5], [186, 112, 5]]);
+      var mythicCols = ['#FF5A36', '#FFD84D', '#5EEAD4', '#2F8BFF', '#B04BFF', '#FF9BE0', '#FFFFFF'];
+      sparkles = spots.map(function (q, i) { return { d: D.SP(q[0], q[1], q[2]), c: rank === 4 ? mythicCols[i % 7] : '#FFE7A3' }; });
+    }
+
+    var json = JSON.stringify({
+      v: g.v, seed: g.seed, element: g.element, class: g.class, rarity: g.rarity, body: g.body, pattern: g.pattern,
+      eyes: g.eyes, mouth: g.mouth, limbs: g.limbs, head: g.head, back: g.back, weapon: g.weapon,
+      palette: g.palette, size: g.size, name: g.name, epithet: g.epithet
+    }, null, 2);
+
+    var v = {
+      g: g, px: px, pxW: mode === 'name' ? 'auto' : px + 'px', pxH: Math.round(px * 1.1),
+      showFigure: mode !== 'genome' && mode !== 'name', showName: mode === 'card', showGenome: mode === 'genome',
+      showNameOnly: mode === 'name', nameOnlySize: (px >= 20 && px <= 40 ? px : 13) + 'px',
+      label: sil ? 'Undiscovered Shape' : (g.name + ', ' + g.epithet + ' (' + g.rarity + ' ' + g.element + ' ' + g.class + ')'),
+      idAura: uid + 'a', idBody: uid + 'b', idClip: uid + 'c', clipRef: 'url(#' + uid + 'c)',
+      glow: glow, c1: c1, c2: c2, auraOp: [0.28, 0.36, 0.46, 0.56, 0.66][rank],
+      auraFill: sil ? 'none' : 'url(#' + uid + 'a)',
+      shadowRx: Math.round(46 * s),
+      bobClass: p.animate ? 'sf-bob' : '',
+      rootTf: rootTf, ink: sil ? SIL : ink,
+      backD: back ? back.d : '', backTf: back ? back.tf : '', backFill: sil ? SIL : (back ? key(back.fill) : 'none'), backOp: back ? back.op : 1,
+      weaponBackD: W && !W.front ? W.d : '', weaponFrontD: W && W.front ? W.d : '', weaponTf: weaponTf, weaponFill: sil ? SIL : accent,
+      bodyD: B.d, bodyFill: sil ? SIL : 'url(#' + uid + 'b)',
+      patternD: (!sil && g._i.pattern >= 0) ? D.PATTERN_D[g._i.pattern] : '',
+      patternFill: (g._i.pattern >= 0 && D.PATTERN_INK[g._i.pattern]) ? ink : accent,
+      patternOp: (g._i.pattern >= 0 && D.PATTERN_INK[g._i.pattern]) ? 0.18 : 0.3,
+      shineOp: sil ? 0 : 0.22, shadeOp: sil ? 0 : 0.16,
+      faceTf: 'translate(' + B.face[0] + ' ' + B.face[1] + ') scale(' + B.face[2] + ')',
+      eyeB: sil ? '' : eyeB, eyeP: sil ? '' : eyeP, mouthD: sil ? '' : mouthD,
+      eyeBFill: key(bf), eyeBStroke: bf === 'white' ? ink : 'none', eyePFill: key(pf), faceInk: '#0B1020',
+      headD: D.HEAD_D[g._i.head], headTf: 'translate(' + B.top[0] + ' ' + B.top[1] + ')', headFill: sil ? SIL : accent,
+      limbs: limbs, limbFill: sil ? SIL : c1,
+      sparkles: sparkles,
+      nameSize: (px >= 160 ? 22 : px >= 100 ? 14 : 11) + 'px', subSize: (px >= 160 ? 13 : 11) + 'px',
+      rarityText: D.RARITY_TEXT[g.rarity],
+      subline: g.epithet + ' · ' + g.rarity,
+      json: json
+    };
+    return { v: v };
+  }
+}
+</script>
+</body>
+</html>

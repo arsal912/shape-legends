@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>S66 Training</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Russo+One&amp;family=Rubik:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#FFFFFF}a:hover{color:#FFFFFF}
+button{font-family:Rubik, system-ui, sans-serif}
+</style>
+</helmet>
+<div style="position: relative; width: 800px; height: 360px; overflow: hidden; background: #0B1020; color: #F4F6FF; font-family: Rubik, system-ui, sans-serif">
+  <div style="position: absolute; left: 0; top: 0; width: 480px; height: 360px; overflow: hidden; background: linear-gradient(180deg, #121A40 0%, #1E2A5A 70%, #2A3366 100%)">
+    <svg width="480" height="360" viewBox="0 0 480 360" aria-hidden="true" style="position: absolute; inset: 0">
+      <rect y="292" width="480" height="68" fill="#0F1533"></rect>
+      <rect y="292" width="480" height="2" fill="#5EEAD4" opacity="0.6"></rect>
+      <path d="M0 330 H480 M60 292 L20 360 M180 292 L170 360 M300 292 L310 360 M420 292 L460 360" stroke="#5EEAD4" stroke-opacity="0.1" stroke-width="2"></path>
+    </svg>
+    <a href="S60-Modes.dc.html" aria-label="Exit training" style="position: absolute; left: 24px; top: 12px; width: 44px; height: 44px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.14); background: rgba(18,25,51,0.85); display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F4F6FF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 L8 12 L15 19"></path></svg></a>
+    <span style="position: absolute; left: 80px; top: 22px; font-family: 'Russo One', Rubik, sans-serif; font-size: 18px">Training</span>
+    <div style="position: absolute; right: 16px; top: 14px; display: flex; flex-direction: column; align-items: flex-end; gap: 2px; padding: 6px 10px; border-radius: 12px; background: rgba(11,16,32,0.72); font-variant-numeric: tabular-nums">
+      <span style="font-size: 12px; color: #A9B3D6">Combo <b style="color: #FFD166">{{ combo }}</b> · Total <b style="color: #F4F6FF">{{ totalText }}</b></span>
+      <span style="font-size: 12px; color: #A9B3D6">Energy <b style="color: #22D3EE">{{ energyText }}</b></span>
+    </div>
+
+    <div style="position: absolute; left: 90px; top: 146px; width: 150px"><dc-import name="ShapeFighter" seed="2012" px="{{ 150 }}" pose="{{ pPose }}" animate="{{ true }}" force-element="Fire" force-class="Blitz" force-rarity="Epic" hint-size="150px,165px"></dc-import></div>
+    <div style="position: absolute; left: 270px; top: 146px; width: 150px"><dc-import name="ShapeFighter" seed="777" px="{{ 150 }}" pose="{{ dPose }}" flip="{{ true }}" force-element="Earth" force-class="Guardian" force-rarity="Common" hint-size="150px,165px"></dc-import></div>
+    <sc-if value="{{ hitboxes }}" hint-placeholder-val="{{ false }}">
+      <div aria-hidden="true" style="position: absolute; left: 130px; top: 190px; width: 72px; height: 96px; border: 2px dashed #22D3EE; background: rgba(34,211,238,0.08)"></div>
+      <div aria-hidden="true" style="position: absolute; left: 306px; top: 190px; width: 78px; height: 96px; border: 2px dashed #22D3EE; background: rgba(34,211,238,0.08)"></div>
+      <div aria-hidden="true" style="position: absolute; left: 204px; top: 214px; width: 60px; height: 34px; border: 2px solid #EF4444; background: rgba(239,68,68,0.16)"></div>
+      <span style="position: absolute; left: 130px; top: 170px; font-size: 11px; font-weight: 700; color: #22D3EE">hurtbox</span>
+      <span style="position: absolute; left: 206px; top: 196px; font-size: 11px; font-weight: 700; color: #FCA5A5">hitbox</span>
+    </sc-if>
+    <sc-if value="{{ inputs }}" hint-placeholder-val="{{ false }}">
+      <div aria-label="Recent inputs" style="position: absolute; left: 24px; bottom: 14px; display: flex; gap: 4px">
+        <sc-for list="{{ inputLog }}" as="in" hint-placeholder-count="5">
+          <span style="width: 28px; height: 28px; border-radius: 8px; background: rgba(11,16,32,0.8); border: 1px solid rgba(255,255,255,0.2); font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center">{{ in }}</span>
+        </sc-for>
+      </div>
+    </sc-if>
+    <div style="position: absolute; right: 16px; bottom: 14px; display: flex; gap: 8px">
+      <button type="button" onClick="{{ hit }}" style="width: 64px; height: 64px; border-radius: 999px; border: 2px solid rgba(255,255,255,0.35); background: radial-gradient(circle at 35% 30%, #8B5CF6 0%, #4F46E5 70%); color: #FFFFFF; font-size: 12px; font-weight: 700">Attack</button>
+      <button type="button" onClick="{{ skill }}" style="width: 56px; height: 56px; align-self: flex-end; border-radius: 999px; border: 2px solid #FF5A36; background: rgba(11,16,32,0.72); color: #FFB48F; font-size: 12px; font-weight: 700">Skill</button>
+    </div>
+  </div>
+
+  <section aria-label="Training settings" style="position: absolute; left: 496px; top: 12px; width: 280px; height: 336px; box-sizing: border-box; padding: 12px 14px; border-radius: 18px; background: #121933; border: 1px solid rgba(255,255,255,0.08); display: flex; flex-direction: column; gap: 6px">
+    <span style="font-size: 12px; font-weight: 600; letter-spacing: 2px; color: #8C96BE">DUMMY</span>
+    <div role="radiogroup" aria-label="Dummy behaviour" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px">
+      <sc-for list="{{ modes }}" as="m" hint-placeholder-count="4">
+        <button type="button" role="radio" aria-checked="{{ m.checked }}" onClick="{{ m.pick }}" style="height: 36px; border-radius: 10px; border: 1px solid {{ m.bd }}; background: {{ m.bg }}; color: {{ m.fg }}; font-size: 13px; font-weight: 600">{{ m.label }}</button>
+      </sc-for>
+    </div>
+    <span style="font-size: 12px; font-weight: 600; letter-spacing: 2px; color: #8C96BE">OPTIONS</span>
+    <sc-for list="{{ toggles }}" as="t" hint-placeholder-count="4">
+      <button type="button" role="switch" aria-checked="{{ t.checked }}" onClick="{{ t.flip }}" style="height: 40px; padding: 0 4px 0 2px; border: 0; background: none; color: #F4F6FF; font-size: 13px; display: flex; align-items: center; justify-content: space-between">
+        <span>{{ t.label }}</span>
+        <span style="width: 40px; height: 22px; border-radius: 999px; background: {{ t.track }}; position: relative; display: block"><span style="position: absolute; top: 3px; left: {{ t.knob }}; width: 16px; height: 16px; border-radius: 999px; background: #FFFFFF; display: block"></span></span>
+      </button>
+    </sc-for>
+    <button type="button" onClick="{{ reset }}" style="margin-top: auto; height: 36px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.16); background: #1A2347; color: #F4F6FF; font-size: 13px; font-weight: 600">Reset position and counters</button>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":800,"height":360}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = this.fresh(); }
+  fresh() { return { mode: 'stand', energyInf: true, hitboxes: true, inputs: true, numbers: true, combo: 0, total: 0, energy: 40, pPose: 'idle', dPose: 'idle', log: [] }; }
+  componentWillUnmount() { clearTimeout(this._p); }
+  renderVals() {
+    var self = this;
+    var st = this.state;
+    var act = function (key, dmg, label) {
+      return function () {
+        var blocked = self.state.mode === 'block' || (self.state.mode === 'random' && Math.random() < 0.4);
+        var d = blocked ? Math.round(dmg * 0.2) : dmg;
+        var energy = self.state.energyInf ? 100 : Math.min(100, self.state.energy + 8);
+        self.setState({ combo: blocked ? 0 : self.state.combo + 1, total: self.state.total + d, energy: energy, pPose: 'attack', dPose: blocked ? 'idle' : 'hurt', log: self.state.log.concat([label]).slice(-6) });
+        clearTimeout(self._p); self._p = setTimeout(function () { self.setState({ pPose: 'idle', dPose: 'idle' }); }, 260);
+      };
+    };
+    var tg = function (key, label) { var on = st[key]; return { label: label, checked: on ? 'true' : 'false', track: on ? '#22C55E' : '#2A3358', knob: on ? '21px' : '3px', flip: function () { var o = {}; o[key] = !self.state[key]; self.setState(o); } }; };
+    return {
+      combo: st.combo, totalText: st.total.toLocaleString('en-US'), energyText: st.energyInf ? '∞' : st.energy + '%',
+      pPose: st.pPose, dPose: st.dPose, hitboxes: st.hitboxes, inputs: st.inputs, inputLog: st.log.length ? st.log : ['—'],
+      hit: act('hit', 840, 'A'), skill: act('skill', 2140, 'S1'),
+      modes: [['stand', 'Stand still'], ['block', 'Always block'], ['attack', 'Fight back'], ['random', 'Random']].map(function (x) { var on = st.mode === x[0]; return { label: x[1], checked: on ? 'true' : 'false', bd: on ? '#8B5CF6' : 'rgba(255,255,255,0.14)', bg: on ? '#2E2A7A' : '#0B1020', fg: on ? '#FFFFFF' : '#C9D2F2', pick: function () { self.setState({ mode: x[0] }); } }; }),
+      toggles: [tg('energyInf', 'Infinite Energy'), tg('hitboxes', 'Show hitboxes'), tg('inputs', 'Show inputs')],
+      reset: function () { self.setState(self.fresh()); }
+    };
+  }
+}
+</script>
+</body>
+</html>

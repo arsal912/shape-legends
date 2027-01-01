@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>S30 Battle HUD</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Russo+One&amp;family=Rubik:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#FFFFFF}a:hover{color:#FFFFFF}
+button{font-family:Rubik, system-ui, sans-serif}
+@keyframes popup { from { transform: translateY(8px) scale(0.85); } to { transform: translateY(-10px) scale(1); } }
+.pop { animation: popup 0.5s cubic-bezier(0.2, 0, 0, 1) both; }
+@keyframes stamp { from { transform: scale(1.6); } to { transform: scale(1); } }
+.stamp { animation: stamp 0.35s cubic-bezier(0.2, 0, 0, 1) both; }
+@keyframes pulse { from { box-shadow: 0 0 0 0 rgba(34,211,238,0.7); } to { box-shadow: 0 0 0 10px rgba(34,211,238,0); } }
+.ready { animation: pulse 1s ease-out infinite; }
+@media (prefers-reduced-motion: reduce) { .pop, .stamp, .ready { animation: none; } }
+</style>
+</helmet>
+<div style="position: relative; width: 800px; height: 360px; overflow: hidden; background: #1A0B1E; color: #F4F6FF; font-family: Rubik, system-ui, sans-serif">
+
+  <svg width="800" height="360" viewBox="0 0 800 360" aria-hidden="true" style="position: absolute; inset: 0">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#1E0B2A"></stop>
+        <stop offset="0.55" stop-color="#4A1628"></stop>
+        <stop offset="1" stop-color="#8A3418"></stop>
+      </linearGradient>
+      <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#2A1220"></stop>
+        <stop offset="1" stop-color="#12070F"></stop>
+      </linearGradient>
+    </defs>
+    <rect width="800" height="300" fill="url(#sky)"></rect>
+    <circle cx="600" cy="150" r="70" fill="#FF8A4C" opacity="0.18"></circle>
+    <path d="M0 250 L60 190 L110 236 L170 160 L230 230 L290 186 L350 240 L420 170 L480 228 L540 176 L610 236 L670 182 L740 230 L800 196 L800 300 L0 300 Z" fill="#3A1226"></path>
+    <path d="M40 300 L40 214 L66 200 L92 214 L92 300 Z M690 300 L690 206 L722 188 L754 206 L754 300 Z M330 300 L360 236 L390 300 Z" fill="#2A0D1C"></path>
+    <rect y="292" width="800" height="68" fill="url(#ground)"></rect>
+    <rect y="292" width="800" height="2" fill="#FF8A4C" opacity="0.75"></rect>
+    <path d="M120 360 L250 294 M330 360 L370 294 M470 360 L430 294 M680 360 L550 294" stroke="#FF8A4C" stroke-opacity="0.12" stroke-width="2"></path>
+    <circle cx="140" cy="120" r="2" fill="#FFD166" opacity="0.7"></circle>
+    <circle cx="420" cy="90" r="1.5" fill="#FFD166" opacity="0.6"></circle>
+    <circle cx="560" cy="210" r="2" fill="#FF8A4C" opacity="0.7"></circle>
+    <circle cx="300" cy="170" r="1.5" fill="#FFD166" opacity="0.5"></circle>
+  </svg>
+
+  <div style="position: absolute; left: 200px; top: 146px; width: 150px">
+    <dc-import name="ShapeFighter" seed="{{ me.seed }}" px="{{ 150 }}" pose="{{ pPose }}" animate="{{ true }}" force-element="{{ me.fe }}" force-class="{{ me.fc }}" force-rarity="{{ me.fr }}" hint-size="150px,165px"></dc-import>
+  </div>
+  <div style="position: absolute; left: 440px; top: 146px; width: 150px">
+    <dc-import name="ShapeFighter" seed="{{ foe.seed }}" px="{{ 150 }}" pose="{{ ePose }}" flip="{{ true }}" animate="{{ true }}" force-element="{{ foe.fe }}" force-class="{{ foe.fc }}" force-rarity="{{ foe.fr }}" hint-size="150px,165px"></dc-import>
+  </div>
+
+  <div style="position: absolute; left: 24px; top: 12px; width: 292px; height: 54px; box-sizing: border-box; padding: 5px 10px 5px 5px; border-radius: 16px; background: rgba(11,16,32,0.72); display: flex; gap: 8px; align-items: center">
+    <div style="position: relative; width: 44px; height: 44px; flex-shrink: 0; border-radius: 999px; border: 2px solid {{ me.color }}; background: #1A2347; box-sizing: border-box; overflow: hidden; display: flex; justify-content: center">
+      <dc-import name="ShapeFighter" seed="{{ me.seed }}" px="{{ 50 }}" force-element="{{ me.fe }}" force-class="{{ me.fc }}" force-rarity="{{ me.fr }}" hint-size="50px,55px"></dc-import>
+    </div>
+    <div style="flex: 1; display: flex; flex-direction: column; gap: 4px; min-width: 0">
+      <div style="display: flex; align-items: center; gap: 6px; height: 16px">
+        <dc-import name="ShapeFighter" seed="{{ me.seed }}" mode="name" px="{{ 13 }}" force-element="{{ me.fe }}" force-class="{{ me.fc }}" force-rarity="{{ me.fr }}" hint-size="60px,16px"></dc-import>
+        <span style="font-size: 12px; font-weight: 700; color: #5EEAD4">Lv {{ me.lv }}</span>
+        <span style="margin-left: auto; font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums">{{ phpText }}</span>
+      </div>
+      <div style="position: relative; height: 12px; border-radius: 6px; background: #1A2347; overflow: hidden; border: 1px solid rgba(255,255,255,0.12)">
+        <div style="position: absolute; left: 0; top: 0; bottom: 0; width: {{ pghostW }}; background: #FCA5A5"></div>
+        <div style="position: absolute; left: 0; top: 0; bottom: 0; width: {{ phpW }}; background: {{ phpFill }}"></div>
+      </div>
+      <div style="display: flex; gap: 3px" aria-label="{{ energyAria }}">
+        <sc-for list="{{ energySegs }}" as="seg" hint-placeholder-count="5">
+          <div style="flex: 1; height: 6px; border-radius: 3px; background: #1A2347; overflow: hidden"><div style="width: {{ seg.w }}; height: 100%; background: #22D3EE"></div></div>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+
+  <div style="position: absolute; left: 24px; top: 72px; display: flex; gap: 8px">
+    <sc-for list="{{ bench }}" as="b" hint-placeholder-count="2">
+      <button type="button" onClick="{{ b.go }}" aria-label="{{ b.aria }}" style="position: relative; width: 44px; height: 44px; padding: 0; border-radius: 999px; border: 2px solid {{ b.color }}; background: #1A2347; overflow: hidden; display: flex; justify-content: center">
+        <dc-import name="ShapeFighter" seed="{{ b.seed }}" px="{{ 50 }}" force-element="{{ b.fe }}" force-class="{{ b.fc }}" force-rarity="{{ b.fr }}" hint-size="50px,55px"></dc-import>
+        <sc-if value="{{ b.cooling }}" hint-placeholder-val="{{ false }}">
+          <span style="position: absolute; inset: 0; background: rgba(11,16,32,0.72); display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; color: #FFFFFF">{{ b.cd }}</span>
+        </sc-if>
+      </button>
+    </sc-for>
+    <span style="align-self: center; font-size: 12px; font-weight: 600; color: #F4F6FF; padding: 2px 8px; border-radius: 999px; background: rgba(11,16,32,0.72)">TAG</span>
+  </div>
+
+  <div style="position: absolute; right: 24px; top: 12px; width: 292px; height: 54px; box-sizing: border-box; padding: 5px 5px 5px 10px; border-radius: 16px; background: rgba(11,16,32,0.72); display: flex; flex-direction: row-reverse; gap: 8px; align-items: center">
+    <div style="position: relative; width: 44px; height: 44px; flex-shrink: 0; border-radius: 999px; border: 2px solid {{ foe.color }}; background: #1A2347; box-sizing: border-box; overflow: hidden; display: flex; justify-content: center">
+      <dc-import name="ShapeFighter" seed="{{ foe.seed }}" px="{{ 50 }}" flip="{{ true }}" force-element="{{ foe.fe }}" force-class="{{ foe.fc }}" force-rarity="{{ foe.fr }}" hint-size="50px,55px"></dc-import>
+    </div>
+    <div style="flex: 1; display: flex; flex-direction: column; gap: 4px; min-width: 0">
+      <div style="display: flex; flex-direction: row-reverse; align-items: center; gap: 6px; height: 16px">
+        <dc-import name="ShapeFighter" seed="{{ foe.seed }}" mode="name" px="{{ 13 }}" force-element="{{ foe.fe }}" force-class="{{ foe.fc }}" force-rarity="{{ foe.fr }}" hint-size="60px,16px"></dc-import>
+        <span style="font-size: 12px; font-weight: 700; color: #FCA5A5">Lv {{ foe.lv }}</span>
+        <span style="margin-right: auto; font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums">{{ ehpText }}</span>
+      </div>
+      <div style="position: relative; height: 12px; border-radius: 6px; background: #1A2347; overflow: hidden; border: 1px solid rgba(255,255,255,0.12); transform: scaleX(-1)">
+        <div style="position: absolute; left: 0; top: 0; bottom: 0; width: {{ eghostW }}; background: #FCA5A5"></div>
+        <div style="position: absolute; left: 0; top: 0; bottom: 0; width: {{ ehpW }}; background: {{ ehpFill }}"></div>
+      </div>
+      <div style="display: flex; gap: 3px; transform: scaleX(-1)">
+        <div style="flex: 1; height: 6px; border-radius: 3px; background: #22D3EE"></div>
+        <div style="flex: 1; height: 6px; border-radius: 3px; background: #22D3EE"></div>
+        <div style="flex: 1; height: 6px; border-radius: 3px; background: #1A2347"></div>
+        <div style="flex: 1; height: 6px; border-radius: 3px; background: #1A2347"></div>
+        <div style="flex: 1; height: 6px; border-radius: 3px; background: #1A2347"></div>
+      </div>
+    </div>
+  </div>
+  <div style="position: absolute; right: 24px; top: 72px; display: flex; align-items: center; gap: 8px">
+    <span style="height: 24px; padding: 0 8px; border-radius: 999px; background: {{ advBg }}; color: {{ advFg }}; font-size: 12px; font-weight: 700; display: flex; align-items: center">{{ advText }}</span>
+  </div>
+
+  <button type="button" onClick="{{ pause }}" aria-label="Pause" style="position: absolute; left: 324px; top: 12px; width: 44px; height: 44px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.16); background: rgba(11,16,32,0.72); display: flex; align-items: center; justify-content: center">
+    <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4 H10 V20 H6 Z M14 4 H18 V20 H14 Z" fill="#F4F6FF"></path></svg>
+  </button>
+  <div role="timer" aria-label="{{ timerAria }}" style="position: absolute; left: 372px; top: 12px; width: 56px; height: 44px; border-radius: 14px; background: rgba(11,16,32,0.8); border: 1px solid {{ timerBorder }}; display: flex; align-items: center; justify-content: center; font-family: 'Russo One', Rubik, sans-serif; font-size: 24px; color: {{ timerColor }}; font-variant-numeric: tabular-nums">{{ timer }}</div>
+  <div style="position: absolute; left: 352px; top: 60px; width: 96px; display: flex; justify-content: space-between; align-items: center">
+    <span style="display: flex; gap: 3px" aria-label="Your team: 3 fighters standing"><span style="width: 8px; height: 8px; border-radius: 999px; background: #22D3EE"></span><span style="width: 8px; height: 8px; border-radius: 999px; background: #22D3EE"></span><span style="width: 8px; height: 8px; border-radius: 999px; background: #22D3EE"></span></span>
+    <span style="display: flex; gap: 3px" aria-label="Enemy team: 3 fighters standing"><span style="width: 8px; height: 8px; border-radius: 999px; background: #FCA5A5"></span><span style="width: 8px; height: 8px; border-radius: 999px; background: #FCA5A5"></span><span style="width: 8px; height: 8px; border-radius: 999px; background: #FCA5A5"></span></span>
+  </div>
+  <button type="button" onClick="{{ modInfo }}" aria-label="Modifier: Burning Ground" style="position: absolute; left: 378px; top: 74px; width: 44px; height: 32px; border-radius: 10px; border: 1px solid rgba(255,138,76,0.6); background: rgba(11,16,32,0.72); display: flex; align-items: center; justify-content: center">
+    <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 C13 6 18 8.5 18 14 A6 6 0 0 1 6 14 C6 10.5 8.5 9 9 6 C10 8 11 8.6 12 9 C12.3 6.5 11.2 4.4 12 2 Z" fill="#FF8A4C"></path><path d="M3 21 H21" stroke="#FF8A4C" stroke-width="2"></path></svg>
+  </button>
+
+  <sc-if value="{{ showCombo }}" hint-placeholder-val="{{ false }}">
+    <div aria-live="polite" style="position: absolute; left: 24px; top: 126px; display: flex; align-items: baseline; gap: 6px; padding: 4px 10px; border-radius: 12px; background: rgba(11,16,32,0.6)">
+      <span style="font-family: 'Russo One', Rubik, sans-serif; font-size: 30px; line-height: 34px; color: #FFD166">{{ combo }}</span>
+      <span style="font-size: 13px; font-weight: 700; letter-spacing: 2px; color: #FFE7A3">HITS</span>
+    </div>
+  </sc-if>
+
+  <sc-for list="{{ pops }}" as="p" hint-placeholder-count="0">
+    <div class="pop" style="position: absolute; left: {{ p.left }}; top: {{ p.top }}; font-family: 'Russo One', Rubik, sans-serif; font-size: {{ p.size }}; color: {{ p.color }}; text-shadow: 0 2px 0 #12070F, 0 0 8px rgba(0,0,0,0.6); white-space: nowrap; pointer-events: none">{{ p.text }}</div>
+  </sc-for>
+
+  <button type="button" onClick="{{ stick }}" aria-label="Movement joystick" style="position: absolute; left: 24px; top: 228px; width: 112px; height: 112px; padding: 0; border-radius: 999px; border: 2px solid rgba(255,255,255,0.22); background: rgba(11,16,32,0.45); display: flex; align-items: center; justify-content: center">
+    <span style="position: absolute; inset: 22px; border-radius: 999px; border: 1px dashed rgba(255,255,255,0.18)"></span>
+    <span style="width: 46px; height: 46px; border-radius: 999px; background: rgba(244,246,255,0.85); box-shadow: 0 4px 12px rgba(0,0,0,0.4); transform: translateX(14px)"></span>
+  </button>
+
+  <button type="button" onClick="{{ ult }}" aria-label="{{ ultAria }}" class="{{ ultClass }}" style="position: absolute; left: 702px; top: 174px; width: 72px; height: 72px; padding: 4px; box-sizing: border-box; border-radius: 999px; border: 0; background: {{ ultRing }}">
+    <span style="width: 100%; height: 100%; border-radius: 999px; background: {{ ultInner }}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0">
+      <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1 L14.6 8.4 L22 9.2 L16.4 14 L18.2 21.6 L12 17.6 L5.8 21.6 L7.6 14 L2 9.2 L9.4 8.4 Z" fill="{{ ultIcon }}"></path></svg>
+      <span style="font-size: 10px; font-weight: 700; letter-spacing: 1px; color: {{ ultIcon }}">ULT</span>
+    </span>
+  </button>
+  <sc-for list="{{ skills }}" as="sk" hint-placeholder-count="2">
+    <button type="button" onClick="{{ sk.go }}" aria-label="{{ sk.aria }}" style="position: absolute; left: {{ sk.left }}; top: {{ sk.top }}; width: 60px; height: 60px; padding: 0; border-radius: 999px; border: 2px solid {{ sk.border }}; background: {{ sk.bg }}; overflow: hidden; display: flex; align-items: center; justify-content: center">
+      <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ sk.icon }}" fill="{{ sk.iconFill }}"></path></svg>
+      <span style="position: absolute; inset: 0; background: {{ sk.sweep }}"></span>
+      <sc-if value="{{ sk.cooling }}" hint-placeholder-val="{{ false }}">
+        <span style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: 'Russo One', Rubik, sans-serif; font-size: 20px; color: #FFFFFF">{{ sk.cd }}</span>
+      </sc-if>
+    </button>
+  </sc-for>
+  <button type="button" onClick="{{ guard }}" aria-label="Guard. Tap just before a hit for Perfect Guard" style="position: absolute; left: 602px; top: 288px; width: 60px; height: 60px; padding: 0; border-radius: 999px; border: 2px solid {{ guardBorder }}; background: rgba(11,16,32,0.72); display: flex; align-items: center; justify-content: center">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#C9D2F2" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 L20 5 V11 C20 16 16.5 19.5 12 22 C7.5 19.5 4 16 4 11 V5 Z"></path></svg>
+  </button>
+  <button type="button" onClick="{{ attack }}" aria-label="Attack. Tap repeatedly to combo" style="position: absolute; left: 676px; top: 252px; width: 88px; height: 88px; padding: 0; border-radius: 999px; border: 2px solid rgba(255,255,255,0.35); background: radial-gradient(circle at 35% 30%, #8B5CF6 0%, #4F46E5 70%); box-shadow: 0 6px 18px rgba(79,70,229,0.55); display: flex; align-items: center; justify-content: center">
+    <svg width="38" height="38" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 3 L21 3 L21 9.5 L11 19.5 L8.5 17 L6.5 19 L7.5 20.5 L5.5 22 L2 18.5 L3.5 16.5 L5 17.5 L7 15.5 L4.5 13 Z" fill="#FFFFFF"></path></svg>
+  </button>
+
+  <div style="position: absolute; left: 304px; top: 318px; display: flex; align-items: center; gap: 6px; padding: 3px 4px 3px 10px; border-radius: 999px; background: rgba(11,16,32,0.8); border: 1px dashed rgba(255,255,255,0.3)">
+    <span style="font-size: 11px; font-weight: 700; letter-spacing: 1px; color: #A9B3D6">PROTOTYPE</span>
+    <button type="button" onClick="{{ win }}" style="height: 28px; padding: 0 12px; border-radius: 999px; border: 0; background: #22C55E; color: #052E16; font-size: 12px; font-weight: 700">Win</button>
+    <button type="button" onClick="{{ lose }}" style="height: 28px; padding: 0 12px; border-radius: 999px; border: 0; background: #EF4444; color: #FFFFFF; font-size: 12px; font-weight: 700">Lose</button>
+  </div>
+
+  <sc-if value="{{ ultOn }}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; inset: 0; background: rgba(5,8,20,0.72)">
+      <div style="position: absolute; left: -40px; right: -40px; top: 112px; height: 136px; transform: skewY(-6deg); background: {{ ultBand }}; box-shadow: 0 0 40px rgba(255,138,76,0.5)"></div>
+      <div style="position: absolute; left: 110px; top: 96px; width: 150px">
+        <dc-import name="ShapeFighter" seed="{{ me.seed }}" px="{{ 150 }}" pose="victory" force-element="{{ me.fe }}" force-class="{{ me.fc }}" force-rarity="{{ me.fr }}" hint-size="150px,165px"></dc-import>
+      </div>
+      <div class="stamp" style="position: absolute; left: 290px; top: 150px; display: flex; flex-direction: column; gap: 4px">
+        <span style="font-size: 13px; font-weight: 700; letter-spacing: 3px; color: #2A0D1C">ULTIMATE</span>
+        <span style="font-family: 'Russo One', Rubik, sans-serif; font-size: 38px; line-height: 40px; color: #FFFFFF; text-shadow: 0 3px 0 #5C1608">{{ ultName }}</span>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ paused }}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; inset: 0; background: rgba(5,8,20,0.78); display: flex; align-items: center; justify-content: center">
+      <div role="dialog" aria-label="Paused" style="width: 300px; box-sizing: border-box; padding: 20px; border-radius: 20px; background: #121933; border: 1px solid rgba(255,255,255,0.12); display: flex; flex-direction: column; gap: 8px">
+        <div style="font-family: 'Russo One', Rubik, sans-serif; font-size: 24px; text-align: center; margin-bottom: 4px">PAUSED</div>
+        <button type="button" onClick="{{ resume }}" style="height: 44px; border: 0; border-radius: 14px; background: linear-gradient(180deg, #7C3AED 0%, #4F46E5 100%); color: #FFFFFF; font-size: 15px; font-weight: 700">Resume</button>
+        <button type="button" onClick="{{ restart }}" style="height: 44px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.16); background: #1A2347; color: #F4F6FF; font-size: 14px; font-weight: 600">Restart battle</button>
+        <a href="S90-Settings.dc.html" style="height: 44px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.16); background: #1A2347; color: #F4F6FF; text-decoration: none; font-size: 14px; font-weight: 600; display: flex; align-items: center; justify-content: center">Settings</a>
+        <a href="S10-Home.dc.html" style="height: 44px; border-radius: 14px; border: 1px solid rgba(239,68,68,0.5); background: #1A2347; color: #FF8A8A; font-size: 14px; font-weight: 600; text-decoration: none; display: flex; align-items: center; justify-content: center">Quit to Home</a>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ won }}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; inset: 0; background: rgba(5,8,20,0.7); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px">
+      <div class="stamp" style="font-family: 'Russo One', Rubik, sans-serif; font-size: 72px; line-height: 76px; color: #FFC83D; text-shadow: 0 4px 0 #7A4E00, 0 0 24px rgba(255,200,61,0.5)">{{ wonTitle }}</div>
+      <div style="font-size: 15px; font-weight: 600">Stage 3-7 cleared</div>
+      <div style="display: flex; gap: 10px; margin-top: 6px">
+        <button type="button" onClick="{{ restart }}" style="width: 140px; height: 44px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.16); background: #1A2347; color: #F4F6FF; font-size: 14px; font-weight: 600">Replay</button>
+        <sc-if value="{{ wonKo }}" hint-placeholder-val="{{ true }}"><a href="S33-Victory.dc.html" style="width: 180px; height: 44px; border-radius: 14px; background: linear-gradient(180deg, #7C3AED 0%, #4F46E5 100%); color: #FFFFFF; font-size: 14px; font-weight: 700; text-decoration: none; display: flex; align-items: center; justify-content: center">See results</a></sc-if><sc-if value="{{ wonTime }}" hint-placeholder-val="{{ false }}"><a href="S35-TimeUp.dc.html" style="width: 180px; height: 44px; border-radius: 14px; background: linear-gradient(180deg, #7C3AED 0%, #4F46E5 100%); color: #FFFFFF; font-size: 14px; font-weight: 700; text-decoration: none; display: flex; align-items: center; justify-content: center">See results</a></sc-if>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ lost }}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; inset: 0; background: rgba(5,8,20,0.78); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px">
+      <div class="stamp" style="font-family: 'Russo One', Rubik, sans-serif; font-size: 52px; line-height: 56px; color: #FCA5A5; text-shadow: 0 4px 0 #5C1608">{{ lostTitle }}</div>
+      <div style="font-size: 14px; color: #F4F6FF">Tip: tap Guard just before a hit for a Perfect Guard and +15 Energy.</div>
+      <div style="display: flex; gap: 10px; margin-top: 6px">
+        <button type="button" onClick="{{ restart }}" style="width: 140px; height: 44px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.16); background: #1A2347; color: #F4F6FF; font-size: 14px; font-weight: 600">Retry now</button>
+        <sc-if value="{{ lostKo }}" hint-placeholder-val="{{ true }}"><a href="S34-Defeat.dc.html" style="width: 180px; height: 44px; border-radius: 14px; background: linear-gradient(180deg, #7C3AED 0%, #4F46E5 100%); color: #FFFFFF; font-size: 14px; font-weight: 700; text-decoration: none; display: flex; align-items: center; justify-content: center">See results</a></sc-if><sc-if value="{{ lostTime }}" hint-placeholder-val="{{ false }}"><a href="S35-TimeUp.dc.html" style="width: 180px; height: 44px; border-radius: 14px; background: linear-gradient(180deg, #7C3AED 0%, #4F46E5 100%); color: #FFFFFF; font-size: 14px; font-weight: 700; text-decoration: none; display: flex; align-items: center; justify-content: center">See results</a></sc-if>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ hasToast }}" hint-placeholder-val="{{ false }}">
+    <div role="status" style="position: absolute; left: 50%; top: 116px; transform: translateX(-50%); max-width: 440px; padding: 8px 14px; border-radius: 12px; background: #121933; border: 1px solid rgba(94,234,212,0.5); font-size: 13px; color: #F4F6FF; text-align: center">{{ toast }}</div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":800,"height":360}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this._pid = 0;
+    this._timers = [];
+    this.state = this.fresh();
+  }
+  fresh() {
+    return { php: 100, pghost: 100, ehp: 100, eghost: 100, energy: 40, combo: 0, lastHit: 0, cd1: 0, cd2: 0, tagCd: 0, timer: 72, pops: [], ult: false, paused: false, result: '', active: 0, pPose: 'idle', ePose: 'idle', toast: '' };
+  }
+  componentDidMount() { var self = this; this._iv = setInterval(function () { self.tick(); }, 1000); }
+  componentWillUnmount() { clearInterval(this._iv); this._timers.forEach(clearTimeout); }
+  later(fn, ms) { var self = this; this._timers.push(setTimeout(function () { fn.call(self); }, ms)); }
+  locked() { var s = this.state; return s.paused || !!s.result || s.ult; }
+  tick() {
+    var s = this.state;
+    if (s.paused || s.result || s.ult) return;
+    var n = { cd1: Math.max(0, s.cd1 - 1), cd2: Math.max(0, s.cd2 - 1), tagCd: Math.max(0, s.tagCd - 1), timer: Math.max(0, s.timer - 1), eghost: s.ehp, pghost: s.php, energy: Math.min(100, s.energy + 2) };
+    if (Date.now() - s.lastHit > 2000) n.combo = 0;
+    if (n.timer === 0) n.result = s.php >= s.ehp ? 'timeWin' : 'timeLose';
+    this.setState(n);
+  }
+  addPop(list, text, color, size, where) {
+    var id = ++this._pid;
+    var x = where === 'player' ? 230 + (id * 29) % 50 : where === 'high' ? 470 + (id * 13) % 30 : 480 + (id * 37) % 60;
+    var y = where === 'high' ? 104 : 126 + (id * 17) % 34;
+    this.later(function () { this.setState({ pops: this.state.pops.filter(function (q) { return q.id !== id; }) }); }, 850);
+    return list.concat([{ id: id, text: text, color: color, size: size + 'px', left: x + 'px', top: y + 'px' }]);
+  }
+  say(msg) {
+    var self = this;
+    return function () {
+      clearTimeout(self._toastT);
+      self.setState({ toast: msg });
+      self._toastT = setTimeout(function () { self.setState({ toast: '' }); }, 1800);
+    };
+  }
+  hit(pct, text, color, size, pose, extra) {
+    var s = this.state;
+    var ehp = Math.max(0, s.ehp - pct);
+    var pops = this.addPop(s.pops, text, color, size, 'enemy');
+    if (extra) pops = this.addPop(pops, extra.text, extra.color, extra.size, 'high');
+    this.setState({ ehp: ehp, pops: pops, pPose: pose, ePose: ehp === 0 ? 'ko' : 'hurt', result: ehp === 0 ? 'ko' : s.result, lastHit: Date.now() });
+    this.later(function () { this.setState({ pPose: 'idle', ePose: this.state.ehp === 0 ? 'ko' : 'idle' }); }, 280);
+  }
+  renderVals() {
+    var self = this;
+    var s = this.state;
+    var TEAM = [
+      { seed: 2012, fe: 'Fire', fc: 'Blitz', fr: 'Epic', lv: 24, color: '#FF5A36', ult: 'EMBER OVERDRIVE', band: 'linear-gradient(90deg, #E2401F 0%, #FF8A4C 55%, #FFD166 100%)' },
+      { seed: 2101, fe: 'Water', fc: 'Guardian', fr: 'Rare', lv: 22, color: '#2F8BFF', ult: 'TIDAL CRASH', band: 'linear-gradient(90deg, #1F66E0 0%, #5AA9FF 55%, #B8F0FF 100%)' },
+      { seed: 2203, fe: 'Light', fc: 'Mystic', fr: 'Legendary', lv: 20, color: '#FFD84D', ult: 'SOLAR FLARE', band: 'linear-gradient(90deg, #F2B126 0%, #FFE47E 55%, #FFFFFF 100%)' }
+    ];
+    var foe = { seed: 2306, fe: 'Air', fc: 'Striker', fr: 'Rare', lv: 23, color: '#5EEAD4' };
+    var me = TEAM[s.active];
+    var adv = me.fe === 'Fire';
+    var mult = adv ? 1.3 : 1;
+    var fmt = function (n) { return Math.round(n).toLocaleString('en-US'); };
+    var hpFill = function (v) { return v <= 25 ? 'linear-gradient(180deg, #F87171 0%, #DC2626 100%)' : 'linear-gradient(180deg, #4ADE80 0%, #16A34A 100%)'; };
+    var segs = [0, 1, 2, 3, 4].map(function (i) { return { w: Math.max(0, Math.min(100, (s.energy - i * 20) * 5)) + '%' }; });
+    var ready = s.energy >= 100;
+    var sweep = function (cd, max) { var pc = Math.round(cd / max * 100); return cd > 0 ? 'conic-gradient(rgba(11,16,32,0.78) 0% ' + pc + '%, rgba(0,0,0,0) ' + pc + '% 100%)' : 'rgba(0,0,0,0)'; };
+    var bench = [0, 1, 2].filter(function (i) { return i !== s.active; }).map(function (i) {
+      var t = TEAM[i];
+      return {
+        seed: t.seed, fe: t.fe, fc: t.fc, fr: t.fr, color: t.color, cooling: s.tagCd > 0, cd: String(s.tagCd),
+        aria: s.tagCd > 0 ? 'Tag ready in ' + s.tagCd + ' seconds' : 'Tag in your ' + t.fe + ' ' + t.fc,
+        go: function () {
+          if (self.locked()) return;
+          if (self.state.tagCd > 0) { self.setState({ pops: self.addPop(self.state.pops, 'Tag in ' + self.state.tagCd + 's', '#C9D2F2', 14, 'player') }); return; }
+          self.setState({ active: i, tagCd: 8, pops: self.addPop(self.state.pops, 'TAG IN!', '#5EEAD4', 18, 'player') });
+        }
+      };
+    });
+    var skill = function (n) {
+      return function () {
+        if (self.locked()) return;
+        var st = self.state, key = n === 1 ? 'cd1' : 'cd2';
+        if (st[key] > 0) { self.setState({ pops: self.addPop(st.pops, 'Cooldown ' + st[key] + 's', '#C9D2F2', 14, 'player') }); return; }
+        var o = {}; o[key] = n === 1 ? 6 : 9; self.setState(o);
+        self.hit(n === 1 ? 10 : 14, '-' + fmt((n === 1 ? 2140 : 3020) * mult), '#FFFFFF', 22, 'attack', { text: n === 1 ? 'BURN' : 'STAGGER', color: '#FF8A4C', size: 15 });
+      };
+    };
+    var won = s.result === 'ko' || s.result === 'timeWin';
+    var lost = s.result === 'defeat' || s.result === 'timeLose';
+    return {
+      me: me, foe: foe, pPose: s.pPose, ePose: s.ePose,
+      phpW: s.php + '%', pghostW: s.pghost + '%', phpFill: hpFill(s.php), phpText: fmt(s.php * 100) + ' / 10,000',
+      ehpW: s.ehp + '%', eghostW: s.eghost + '%', ehpFill: hpFill(s.ehp), ehpText: fmt(s.ehp * 96) + ' / 9,600',
+      energySegs: segs, energyAria: 'Energy ' + s.energy + ' percent',
+      bench: bench,
+      advText: adv ? 'Fire › Air · +30%' : me.fe + ' vs Air · even', advBg: adv ? '#FF8A4C' : 'rgba(11,16,32,0.72)', advFg: adv ? '#2A0D1C' : '#C9D2F2',
+      timer: s.timer, timerAria: s.timer + ' seconds left', timerColor: s.timer <= 10 ? '#F87171' : '#F4F6FF', timerBorder: s.timer <= 10 ? '#EF4444' : 'rgba(255,255,255,0.16)',
+      showCombo: s.combo >= 2, combo: s.combo,
+      pops: s.pops,
+      ultRing: 'conic-gradient(#22D3EE 0% ' + s.energy + '%, rgba(255,255,255,0.14) ' + s.energy + '% 100%)',
+      ultInner: ready ? 'radial-gradient(circle at 35% 30%, #67E8F9 0%, #0891B2 75%)' : '#121933',
+      ultIcon: ready ? '#FFFFFF' : '#6B76A0', ultClass: ready ? 'ready' : '',
+      ultAria: ready ? 'Ultimate ready' : 'Ultimate charging, ' + s.energy + ' percent',
+      skills: [
+        { left: '582px', top: '214px', go: skill(1), cooling: s.cd1 > 0, cd: String(s.cd1), sweep: sweep(s.cd1, 6), aria: s.cd1 > 0 ? 'Skill 1 ready in ' + s.cd1 + ' seconds' : 'Skill 1: Flame Dash', border: me.color, bg: 'rgba(11,16,32,0.72)', iconFill: me.color, icon: 'M3 13 L13 13 L10 20 L21 9 L11 9 L14 3 Z' },
+        { left: '634px', top: '162px', go: skill(2), cooling: s.cd2 > 0, cd: String(s.cd2), sweep: sweep(s.cd2, 9), aria: s.cd2 > 0 ? 'Skill 2 ready in ' + s.cd2 + ' seconds' : 'Skill 2: Burst', border: me.color, bg: 'rgba(11,16,32,0.72)', iconFill: me.color, icon: 'M12 2 L14 9 L21 7 L16 12 L21 17 L14 15 L12 22 L10 15 L3 17 L8 12 L3 7 L10 9 Z' }
+      ],
+      guardBorder: 'rgba(201,210,242,0.6)',
+      ultOn: s.ult, ultName: me.ult, ultBand: me.band,
+      paused: s.paused, won: won, lost: lost,
+      wonTitle: s.result === 'timeWin' ? 'TIME!' : 'K.O.!', lostTitle: s.result === 'timeLose' ? 'TIME UP' : 'DEFEATED',
+      wonKo: s.result === 'ko', wonTime: s.result === 'timeWin', lostKo: s.result === 'defeat', lostTime: s.result === 'timeLose',
+      hasToast: !!s.toast, toast: s.toast,
+      attack: function () {
+        if (self.locked()) return;
+        var st = self.state;
+        var combo = st.combo + 1, crit = combo % 4 === 0;
+        var dmg = (620 + combo * 35) * (crit ? 1.5 : 1) * mult;
+        var extra = adv && (combo === 1 || combo % 5 === 0) ? { text: 'SUPER!', color: '#FF8A4C', size: 16 } : null;
+        self.setState({ combo: combo, energy: Math.min(100, st.energy + 8) });
+        self.hit(crit ? 6 : 4, (crit ? 'CRIT -' : '-') + fmt(dmg), crit ? '#FFC83D' : '#FFFFFF', crit ? 26 : 20, 'attack', extra);
+        if (combo % 6 === 0) {
+          self.later(function () {
+            var php = Math.max(0, this.state.php - 7);
+            this.setState({ php: php, pops: this.addPop(this.state.pops, '-910', '#FCA5A5', 18, 'player'), result: php === 0 ? 'defeat' : this.state.result });
+          }, 320);
+        }
+      },
+      guard: function () {
+        if (self.locked()) return;
+        self.setState({ energy: Math.min(100, self.state.energy + 15), pops: self.addPop(self.state.pops, 'PERFECT GUARD', '#5EEAD4', 16, 'player') });
+      },
+      ult: function () {
+        if (self.locked()) return;
+        if (self.state.energy < 100) { self.setState({ pops: self.addPop(self.state.pops, 'Energy ' + self.state.energy + '%', '#C9D2F2', 14, 'player') }); return; }
+        self.setState({ ult: true, energy: 0 });
+        self.later(function () {
+          this.setState({ ult: false });
+          this.hit(35, '-' + fmt(9840 * mult), '#FFC83D', 32, 'victory', { text: 'ULTIMATE', color: '#22D3EE', size: 16 });
+        }, 1300);
+      },
+      stick: this.say('Drag to move. Push up to jump, double-tap a direction to dash.'),
+      modInfo: this.say('Burning Ground: standing still burns 1% HP per second.'),
+      pause: function () { if (!self.state.result) self.setState({ paused: true }); },
+      resume: function () { self.setState({ paused: false }); },
+      restart: function () { self._timers.forEach(clearTimeout); self._timers = []; self.setState(self.fresh()); },
+      win: function () { if (self.state.result) return; self.setState({ ehp: 0, eghost: 0, ePose: 'ko', result: 'ko', paused: false }); },
+      lose: function () { if (self.state.result) return; self.setState({ php: 0, pghost: 0, pPose: 'ko', result: 'defeat', paused: false }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

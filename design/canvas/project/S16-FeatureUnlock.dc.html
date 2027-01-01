@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>S16 Feature unlocked</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Russo+One&amp;family=Rubik:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#FFFFFF}a:hover{color:#FFFFFF}
+@keyframes pop { from { transform: scale(0.85); } to { transform: scale(1); } }
+.pop { animation: pop 0.35s cubic-bezier(0.2, 0, 0, 1) both; }
+@media (prefers-reduced-motion: reduce) { .pop { animation: none; } }
+</style>
+</helmet>
+<div style="position: relative; width: 800px; height: 360px; overflow: hidden; background: repeating-conic-gradient(from 0deg at 400px 150px, rgba(239,68,68,0.08) 0deg 9deg, rgba(5,8,20,0) 9deg 18deg), #070A16; color: #F4F6FF; font-family: Rubik, system-ui, sans-serif">
+  <div class="pop" role="dialog" aria-label="Arena unlocked" style="position: absolute; left: 180px; top: 20px; width: 440px; box-sizing: border-box; padding: 14px 22px; border-radius: 22px; background: linear-gradient(180deg, #2A1216 0%, #121933 100%); border: 2px solid #EF4444; box-shadow: 0 0 40px rgba(239,68,68,0.3); display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center">
+    <span style="font-size: 12px; font-weight: 700; letter-spacing: 3px; color: #FCA5A5">NEW MODE UNLOCKED</span>
+    <svg width="64" height="64" viewBox="0 0 84 84" aria-hidden="true">
+      <circle cx="42" cy="42" r="40" fill="#EF4444" opacity="0.18"></circle>
+      <path d="M22 62 L58 22 M50 20 H62 V32 M62 62 L26 22 M22 32 V20 H34" fill="none" stroke="#FCA5A5" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"></path>
+      <path d="M16 58 L28 70 M56 70 L68 58" stroke="#FFC83D" stroke-width="6" stroke-linecap="round"></path>
+    </svg>
+    <h1 style="margin: 0; font-family: 'Russo One', Rubik, sans-serif; font-weight: 400; font-size: 32px; line-height: 36px">ARENA</h1>
+    <p style="margin: 0; font-size: 13px; line-height: 19px; color: #C9D2F2; max-width: 360px">Battle rival teams and climb from Bronze to Legend. Rivals are simulated on your device, so it works offline.</p>
+    <span style="display: flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; border-radius: 999px; background: #0B1020; border: 1px solid rgba(255,200,61,0.5); font-size: 12px; font-weight: 700; color: #FFE7A3">Unlock gift: 10 Arena Tickets</span>
+    <div style="display: flex; gap: 10px; margin-top: 4px">
+      <a href="S10-Home.dc.html" style="width: 130px; height: 44px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.16); background: #1A2347; color: #F4F6FF; text-decoration: none; font-size: 14px; font-weight: 600; display: flex; align-items: center; justify-content: center">Later</a>
+      <a href="S62-Arena.dc.html" style="width: 180px; height: 44px; border-radius: 14px; background: linear-gradient(180deg, #EF4444 0%, #B91C1C 100%); color: #FFFFFF; text-decoration: none; font-size: 15px; font-weight: 700; display: flex; align-items: center; justify-content: center">Go to Arena</a>
+    </div>
+  </div>
+  <div style="position: absolute; left: 24px; bottom: 12px; font-size: 11px; color: #8C96BE">Shown once when a feature unlocks (Arena at Stage 4-1, Fusion at 2-5, Challenges at 1-8)</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":800,"height":360}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

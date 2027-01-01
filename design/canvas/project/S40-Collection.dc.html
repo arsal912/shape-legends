@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>S40 Shape collection</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Russo+One&amp;family=Rubik:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#FFFFFF}a:hover{color:#FFFFFF}
+button,input{font-family:Rubik, system-ui, sans-serif}
+.grid::-webkit-scrollbar{width:6px}.grid::-webkit-scrollbar-thumb{background:#2A3358;border-radius:3px}
+</style>
+</helmet>
+<div style="position: relative; width: 800px; height: 360px; overflow: hidden; background: radial-gradient(ellipse 420px 200px at 400px 100px, #1A1F48 0%, #0B1020 100%); color: #F4F6FF; font-family: Rubik, system-ui, sans-serif">
+  <header style="position: absolute; left: 24px; right: 24px; top: 10px; height: 44px; display: flex; align-items: center; gap: 10px">
+    <a href="S10-Home.dc.html" aria-label="Back to Home" style="width: 44px; height: 44px; flex-shrink: 0; border-radius: 14px; border: 1px solid rgba(255,255,255,0.14); background: rgba(18,25,51,0.85); display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F4F6FF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 L8 12 L15 19"></path></svg></a>
+    <h1 style="margin: 0; font-family: 'Russo One', Rubik, sans-serif; font-weight: 400; font-size: 22px">Shapes</h1>
+    <span style="height: 24px; padding: 0 8px; border-radius: 999px; background: #121933; border: 1px solid rgba(255,255,255,0.14); font-size: 12px; font-weight: 600; color: #C9D2F2; display: flex; align-items: center; font-variant-numeric: tabular-nums">16 / 200</span>
+    <span style="margin-left: auto; display: flex; align-items: center; gap: 8px">
+      <label for="col-search" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Search Shapes</label>
+      <input id="col-search" type="search" placeholder="Search element, class…" value="{{ q }}" onChange="{{ onQ }}" style="width: 170px; height: 40px; box-sizing: border-box; padding: 0 12px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.16); background: #0B1020; color: #F4F6FF; font-size: 13px">
+      <button type="button" onClick="{{ cycleSort }}" aria-label="{{ sortAria }}" style="height: 40px; padding: 0 12px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.16); background: #1A2347; color: #F4F6FF; font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 6px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#5EEAD4" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 6 H20 M7 12 H17 M10 18 H14"></path></svg>{{ sortLabel }}</button>
+      <a href="S46-Shapedex.dc.html" style="height: 40px; padding: 0 12px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.16); background: #1A2347; color: #F4F6FF; text-decoration: none; font-size: 13px; font-weight: 600; display: flex; align-items: center">Shapedex</a>
+      <a href="S48-Recycle.dc.html" style="height: 40px; padding: 0 12px; border-radius: 12px; border: 1px solid rgba(240,171,252,0.5); background: #2A0F33; color: #F5D0FE; text-decoration: none; font-size: 13px; font-weight: 600; display: flex; align-items: center">Recycle</a>
+    </span>
+  </header>
+
+  <div style="position: absolute; left: 24px; top: 62px; display: flex; gap: 6px">
+    <sc-for list="{{ filters }}" as="f" hint-placeholder-count="8">
+      <button type="button" onClick="{{ f.pick }}" aria-pressed="{{ f.pressed }}" style="height: 30px; padding: 0 10px; border-radius: 999px; border: 1px solid {{ f.bd }}; background: {{ f.bg }}; color: {{ f.fg }}; font-size: 12px; font-weight: 600">{{ f.label }}</button>
+    </sc-for>
+  </div>
+
+  <div class="grid" style="position: absolute; left: 24px; right: 18px; top: 102px; bottom: 8px; overflow-y: auto; padding-right: 6px">
+    <div style="display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 8px; padding-top: 6px">
+      <sc-for list="{{ cards }}" as="c" hint-placeholder-count="16">
+        <a href="S41-ShapeDetail.dc.html" aria-label="{{ c.aria }}" style="position: relative; height: 112px; box-sizing: border-box; border-radius: 14px; border: 2px solid {{ c.frame }}; background: linear-gradient(180deg, #1A2347 0%, #121933 100%); color: #F4F6FF; text-decoration: none; display: flex; flex-direction: column; align-items: center; padding-top: 2px">
+          <dc-import name="ShapeFighter" seed="{{ c.seed }}" px="{{ 62 }}" force-element="{{ c.fe }}" force-class="{{ c.fc }}" force-rarity="{{ c.fr }}" hint-size="62px,68px"></dc-import>
+          <span style="font-size: 12px; font-weight: 700">Lv {{ c.lv }}</span>
+          <span style="font-size: 11px; color: #A9B3D6; font-variant-numeric: tabular-nums">{{ c.power }}</span>
+          <sc-if value="{{ c.isNew }}" hint-placeholder-val="{{ false }}"><span style="position: absolute; top: -6px; right: -4px; padding: 1px 5px; border-radius: 6px; background: #E11D48; color: #FFFFFF; font-size: 10px; font-weight: 700; letter-spacing: 1px">NEW</span></sc-if>
+          <sc-if value="{{ c.inTeam }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="position: absolute; top: 4px; left: 4px; width: 18px; height: 18px; border-radius: 999px; background: #06B6D4; display: flex; align-items: center; justify-content: center"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#0B1020" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12 L10 17 L19 7"></path></svg></span></sc-if>
+          <sc-if value="{{ c.canUp }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="position: absolute; top: 4px; right: 4px; width: 18px; height: 18px; border-radius: 999px; background: #22C55E; display: flex; align-items: center; justify-content: center"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#052E16" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19 V5 M6 11 L12 5 L18 11"></path></svg></span></sc-if>
+        </a>
+      </sc-for>
+    </div>
+    <sc-if value="{{ empty }}" hint-placeholder-val="{{ false }}">
+      <div style="margin-top: 40px; display: flex; flex-direction: column; align-items: center; gap: 8px; color: #A9B3D6; font-size: 13px">
+        <span>No Shapes match these filters.</span>
+        <button type="button" onClick="{{ clear }}" style="height: 40px; padding: 0 16px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.16); background: #1A2347; color: #F4F6FF; font-size: 13px; font-weight: 600">Clear filters</button>
+      </div>
+    </sc-if>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":800,"height":360}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { el: '', team: false, sort: 0, q: '' }; }
+  renderVals() {
+    var self = this;
+    var st = this.state;
+    var R = [
+      [2012, 'Fire', 'Blitz', 'Epic', 24, 2340], [2101, 'Water', 'Guardian', 'Rare', 22, 2180], [2203, 'Light', 'Mystic', 'Legendary', 20, 2300],
+      [2401, 'Water', 'Guardian', 'Epic', 18, 1760], [2402, 'Air', 'Mystic', 'Epic', 18, 1690], [2501, 'Earth', 'Striker', 'Rare', 15, 1320],
+      [2502, 'Shadow', 'Blitz', 'Common', 14, 980], [2503, 'Fire', 'Striker', 'Rare', 16, 1410], [2504, 'Air', 'Guardian', 'Common', 12, 860],
+      [2505, 'Earth', 'Mystic', 'Common', 11, 800], [2506, 'Shadow', 'Striker', 'Epic', 10, 1120], [2507, 'Light', 'Blitz', 'Rare', 9, 780],
+      [2508, 'Water', 'Striker', 'Common', 8, 610], [2509, 'Fire', 'Guardian', 'Common', 7, 560], [2510, 'Earth', 'Blitz', 'Rare', 6, 600],
+      [2511, 'Shadow', 'Guardian', 'Mythic', 1, 1480]
+    ];
+    var RANK = { Common: 0, Rare: 1, Epic: 2, Legendary: 3, Mythic: 4 };
+    var FRAME = { Common: '#8A94A6', Rare: '#3B82F6', Epic: '#A855F7', Legendary: '#FFC83D', Mythic: '#FF9BE0' };
+    var SORTS = ['Power', 'Level', 'Rarity', 'Newest'];
+    var q = st.q.trim().toLowerCase();
+    var list = R.map(function (r, i) { return { i: i, seed: r[0], fe: r[1], fc: r[2], fr: r[3], lv: r[4], p: r[5] }; }).filter(function (x) {
+      if (st.el && x.fe !== st.el) return false;
+      if (st.team && x.i > 2) return false;
+      if (q && (x.fe + ' ' + x.fc + ' ' + x.fr).toLowerCase().indexOf(q) < 0) return false;
+      return true;
+    });
+    list.sort(function (a, b) {
+      if (st.sort === 0) return b.p - a.p;
+      if (st.sort === 1) return b.lv - a.lv;
+      if (st.sort === 2) return RANK[b.fr] - RANK[a.fr] || b.p - a.p;
+      return b.i - a.i;
+    });
+    var chip = function (label, on, fn) { return { label: label, pressed: on ? 'true' : 'false', bd: on ? '#8B5CF6' : 'rgba(255,255,255,0.16)', bg: on ? '#2E2A7A' : '#0B1020', fg: on ? '#FFFFFF' : '#C9D2F2', pick: fn }; };
+    var filters = ['', 'Fire', 'Water', 'Earth', 'Air', 'Light', 'Shadow'].map(function (el) { return chip(el || 'All', st.el === el, function () { self.setState({ el: el }); }); });
+    filters.push(chip('In team', st.team, function () { self.setState({ team: !self.state.team }); }));
+    return {
+      q: st.q, onQ: function (e) { self.setState({ q: e && e.target ? e.target.value : '' }); },
+      sortLabel: SORTS[st.sort], sortAria: 'Sort by ' + SORTS[st.sort] + '. Tap to change',
+      cycleSort: function () { self.setState({ sort: (self.state.sort + 1) % 4 }); },
+      filters: filters,
+      cards: list.map(function (x) {
+        return {
+          seed: x.seed, fe: x.fe, fc: x.fc, fr: x.fr, lv: x.lv, power: x.p.toLocaleString('en-US'), frame: FRAME[x.fr],
+          isNew: x.i === 15, inTeam: x.i <= 2, canUp: x.i === 3 || x.i === 4,
+          aria: x.fr + ' ' + x.fe + ' ' + x.fc + ', level ' + x.lv + ', power ' + x.p + (x.i <= 2 ? ', in team' : '') + (x.i === 15 ? ', new' : '')
+        };
+      }),
+      empty: list.length === 0,
+      clear: function () { self.setState({ el: '', team: false, q: '' }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>S14 Inbox</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Russo+One&amp;family=Rubik:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#FFFFFF}a:hover{color:#FFFFFF}
+button{font-family:Rubik, system-ui, sans-serif}
+</style>
+</helmet>
+<div style="position: relative; width: 800px; height: 360px; overflow: hidden; background: radial-gradient(ellipse 420px 200px at 400px 120px, #161D42 0%, #0B1020 100%); color: #F4F6FF; font-family: Rubik, system-ui, sans-serif">
+  <header style="position: absolute; left: 24px; right: 24px; top: 10px; height: 44px; display: flex; align-items: center; gap: 12px">
+    <a href="S10-Home.dc.html" aria-label="Back to Home" style="width: 44px; height: 44px; flex-shrink: 0; border-radius: 14px; border: 1px solid rgba(255,255,255,0.14); background: rgba(18,25,51,0.85); display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F4F6FF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 L8 12 L15 19"></path></svg></a>
+    <h1 style="margin: 0; font-family: 'Russo One', Rubik, sans-serif; font-weight: 400; font-size: 22px">Inbox</h1>
+    <span style="font-size: 12px; color: #A9B3D6">Rewards wait here for 30 days</span>
+    <sc-if value="{{ anyLeft }}" hint-placeholder-val="{{ true }}">
+      <button type="button" onClick="{{ claimAll }}" style="margin-left: auto; height: 40px; padding: 0 16px; border: 0; border-radius: 12px; background: linear-gradient(180deg, #FFD966 0%, #FFB82E 100%); color: #3A2600; font-size: 13px; font-weight: 700">Claim all ({{ left }})</button>
+    </sc-if>
+  </header>
+
+  <sc-if value="{{ anyLeft }}" hint-placeholder-val="{{ true }}">
+    <ul style="position: absolute; left: 24px; right: 24px; top: 64px; margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px">
+      <sc-for list="{{ items }}" as="m" hint-placeholder-count="4">
+        <li style="height: 58px; box-sizing: border-box; padding: 0 12px; border-radius: 14px; background: {{ m.bg }}; border: 1px solid {{ m.bd }}; display: flex; align-items: center; gap: 12px; opacity: {{ m.op }}">
+          <span style="width: 40px; height: 40px; flex-shrink: 0; border-radius: 12px; background: #0B1020; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="{{ m.iconColor }}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ m.icon }}"></path></svg></span>
+          <span style="flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0">
+            <span style="font-size: 14px; font-weight: 700">{{ m.title }}</span>
+            <span style="font-size: 12px; color: #A9B3D6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ m.body }}</span>
+          </span>
+          <span style="display: flex; gap: 6px">
+            <sc-for list="{{ m.rewards }}" as="rw" hint-placeholder-count="1">
+              <span style="height: 28px; padding: 0 8px; border-radius: 999px; background: #0B1020; border: 1px solid rgba(255,255,255,0.12); font-size: 12px; font-weight: 700; display: flex; align-items: center; gap: 4px"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ rw.icon }}" fill="{{ rw.fill }}"></path></svg>{{ rw.label }}</span>
+            </sc-for>
+          </span>
+          <sc-if value="{{ m.canClaim }}" hint-placeholder-val="{{ true }}">
+            <button type="button" onClick="{{ m.claim }}" style="width: 90px; height: 40px; border: 0; border-radius: 12px; background: linear-gradient(180deg, #FFD966 0%, #FFB82E 100%); color: #3A2600; font-size: 13px; font-weight: 700">Claim</button>
+          </sc-if>
+          <sc-if value="{{ m.canRead }}" hint-placeholder-val="{{ false }}">
+            <button type="button" onClick="{{ m.claim }}" style="width: 90px; height: 40px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.16); background: #1A2347; color: #F4F6FF; font-size: 13px; font-weight: 600">Got it</button>
+          </sc-if>
+          <sc-if value="{{ m.done }}" hint-placeholder-val="{{ false }}">
+            <span style="width: 90px; display: flex; align-items: center; justify-content: center; gap: 4px; font-size: 12px; font-weight: 700; color: #4ADE80"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#4ADE80" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12 L10 17 L19 7"></path></svg>Done</span>
+          </sc-if>
+        </li>
+      </sc-for>
+    </ul>
+  </sc-if>
+  <sc-if value="{{ empty }}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; left: 0; right: 0; top: 110px; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center">
+      <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#5C6688" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7 H21 V19 H3 Z M3 7 L12 13 L21 7"></path></svg>
+      <span style="font-size: 18px; font-weight: 700">All caught up</span>
+      <span style="font-size: 13px; color: #A9B3D6">Season rewards and gifts will show up here.</span>
+      <a href="S10-Home.dc.html" style="margin-top: 6px; width: 180px; height: 44px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.16); background: #1A2347; color: #F4F6FF; text-decoration: none; font-size: 14px; font-weight: 600; display: flex; align-items: center; justify-content: center">Back to Home</a>
+    </div>
+  </sc-if>
+
+  <div style="position: absolute; left: 24px; top: 322px; display: flex; align-items: center; gap: 6px; padding: 3px 4px 3px 10px; border-radius: 999px; background: rgba(11,16,32,0.8); border: 1px dashed rgba(255,255,255,0.3)">
+    <span style="font-size: 11px; font-weight: 700; letter-spacing: 1px; color: #A9B3D6">PROTOTYPE</span>
+    <button type="button" onClick="{{ reset }}" style="height: 24px; padding: 0 10px; border-radius: 999px; border: 0; background: #1A2347; color: #C9D2F2; font-size: 12px; font-weight: 600">Refill inbox</button>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":800,"height":360}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { done: [] }; }
+  renderVals() {
+    var self = this;
+    var st = this.state;
+    var COIN = { icon: 'M2 12 A10 10 0 1 0 22 12 A10 10 0 1 0 2 12 Z', fill: '#FFC83D' };
+    var GEM = { icon: 'M6 4 H18 L22 9 L12 21 L2 9 Z', fill: '#5EEAD4' };
+    var CORE = { icon: 'M12 2 L21 7 L21 17 L12 22 L3 17 L3 7 Z', fill: '#8B5CF6' };
+    var CHEST = { icon: 'M2 10 H22 V21 H2 Z M4 4 H20 L22 10 H2 Z', fill: '#A855F7' };
+    var M = [
+      { title: 'Level 12 gift', body: 'You reached player level 12. Keep it up!', icon: 'M12 2 L14.9 8.6 L22 9.3 L16.6 14 L18.2 21 L12 17.3 L5.8 21 L7.4 14 L2 9.3 L9.1 8.6 Z', iconColor: '#A78BFA', rewards: [[GEM, '100']] },
+      { title: 'Chapter 2 cleared', body: 'Bonus for clearing Gale Spires with 26 stars.', icon: 'M5 21 V4 M5 4 H16 L14 8 L16 12 H5', iconColor: '#5EEAD4', rewards: [[COIN, '2,000'], [CORE, '1']] },
+      { title: 'Season 1 has begun', body: 'Ember Rift is live. Fire Shapes earn +20% Season XP.', icon: 'M12 2 C13 6 18 8.5 18 14 A6 6 0 0 1 6 14 C6 10.5 8.5 9 9 6 C10 8 11 8.6 12 9 C12.3 6.5 11.2 4.4 12 2 Z', iconColor: '#FF8A4C', rewards: [[CHEST, 'Epic chest']] },
+      { title: 'Tip: recycle spare Shapes', body: 'Turn Shapes you do not use into Essence for Ascend.', icon: 'M12 8 V12 M12 16 V16.5 M3 12 A9 9 0 1 0 21 12 A9 9 0 1 0 3 12', iconColor: '#7DD3FC', rewards: [] }
+    ];
+    var left = M.filter(function (m, i) { return st.done.indexOf(i) < 0; }).length;
+    return {
+      left: left, anyLeft: left > 0, empty: left === 0,
+      items: M.map(function (m, i) {
+        var d = st.done.indexOf(i) >= 0, reward = m.rewards.length > 0;
+        return {
+          title: m.title, body: m.body, icon: m.icon, iconColor: m.iconColor,
+          rewards: m.rewards.map(function (r) { return { icon: r[0].icon, fill: r[0].fill, label: r[1] }; }),
+          canClaim: !d && reward, canRead: !d && !reward, done: d,
+          bg: d ? '#0E1430' : '#121933', bd: d ? 'rgba(255,255,255,0.04)' : 'rgba(255,255,255,0.10)', op: d ? '0.6' : '1',
+          claim: function () { self.setState({ done: self.state.done.concat([i]) }); }
+        };
+      }),
+      claimAll: function () { self.setState({ done: [0, 1, 2, 3] }); },
+      reset: function () { self.setState({ done: [] }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

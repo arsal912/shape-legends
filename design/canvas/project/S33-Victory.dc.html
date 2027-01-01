@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>S33 Victory</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Russo+One&amp;family=Rubik:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#FFFFFF}a:hover{color:#FFFFFF}
+button{font-family:Rubik, system-ui, sans-serif}
+@keyframes starIn { from { transform: scale(1.7) rotate(-20deg); } to { transform: scale(1) rotate(0deg); } }
+.s1 { animation: starIn 0.35s cubic-bezier(0.2, 0, 0, 1) 0.1s both; }
+.s2 { animation: starIn 0.35s cubic-bezier(0.2, 0, 0, 1) 0.35s both; }
+.s3 { animation: starIn 0.35s cubic-bezier(0.2, 0, 0, 1) 0.6s both; }
+@media (prefers-reduced-motion: reduce) { .s1, .s2, .s3 { animation: none; } }
+</style>
+</helmet>
+<div style="position: relative; width: 800px; height: 360px; overflow: hidden; background: repeating-conic-gradient(from 0deg at 144px 200px, rgba(255,200,61,0.08) 0deg 9deg, rgba(11,16,32,0) 9deg 18deg), radial-gradient(ellipse 260px 220px at 144px 200px, #3A2A08 0%, #0B1020 100%); color: #F4F6FF; font-family: Rubik, system-ui, sans-serif">
+  <svg width="800" height="360" viewBox="0 0 800 360" aria-hidden="true" style="position: absolute; inset: 0">
+    <ellipse cx="144" cy="318" rx="110" ry="18" fill="#121933"></ellipse>
+    <ellipse cx="144" cy="314" rx="110" ry="18" fill="none" stroke="#FFC83D" stroke-opacity="0.6" stroke-width="2"></ellipse>
+  </svg>
+  <div style="position: absolute; left: 54px; top: 132px; width: 180px"><dc-import name="ShapeFighter" seed="2012" px="{{ 180 }}" pose="victory" animate="{{ true }}" force-element="Fire" force-class="Blitz" force-rarity="Epic" hint-size="180px,198px"></dc-import></div>
+  <div style="position: absolute; left: 24px; top: 20px; display: flex; flex-direction: column; gap: 2px">
+    <span style="font-size: 11px; font-weight: 700; letter-spacing: 2px; color: #FFE7A3">MVP</span>
+    <dc-import name="ShapeFighter" seed="2012" mode="name" px="{{ 20 }}" force-element="Fire" force-class="Blitz" force-rarity="Epic" hint-size="80px,24px"></dc-import>
+    <span style="font-size: 12px; color: #A9B3D6">24 hits · 9,840 top damage</span>
+  </div>
+
+  <div style="position: absolute; left: 290px; top: 22px; width: 486px; display: flex; flex-direction: column; gap: 10px">
+    <div style="display: flex; align-items: baseline; gap: 14px">
+      <h1 style="margin: 0; font-family: 'Russo One', Rubik, sans-serif; font-weight: 400; font-size: 40px; line-height: 44px; color: #FFC83D; text-shadow: 0 3px 0 #7A4E00">VICTORY</h1>
+      <span style="font-size: 14px; font-weight: 600">Stage 3-7 cleared</span>
+      <span style="height: 22px; padding: 0 8px; border-radius: 6px; background: #FFC83D; color: #3A2600; font-size: 11px; font-weight: 700; display: flex; align-items: center">FIRST CLEAR</span>
+    </div>
+
+    <div style="display: flex; align-items: center; gap: 18px">
+      <div style="display: flex; gap: 6px" role="img" aria-label="3 of 3 stars">
+        <svg class="s1" width="44" height="44" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L14.9 8.6 L22 9.3 L16.6 14 L18.2 21 L12 17.3 L5.8 21 L7.4 14 L2 9.3 L9.1 8.6 Z" fill="#FFC83D" stroke="#7A4E00" stroke-width="1.2" stroke-linejoin="round"></path></svg>
+        <svg class="s2" width="44" height="44" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L14.9 8.6 L22 9.3 L16.6 14 L18.2 21 L12 17.3 L5.8 21 L7.4 14 L2 9.3 L9.1 8.6 Z" fill="#FFC83D" stroke="#7A4E00" stroke-width="1.2" stroke-linejoin="round"></path></svg>
+        <svg class="s3" width="44" height="44" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L14.9 8.6 L22 9.3 L16.6 14 L18.2 21 L12 17.3 L5.8 21 L7.4 14 L2 9.3 L9.1 8.6 Z" fill="#FFC83D" stroke="#7A4E00" stroke-width="1.2" stroke-linejoin="round"></path></svg>
+      </div>
+      <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 2px">
+        <sc-for list="{{ goals }}" as="g" hint-placeholder-count="3">
+          <li style="display: flex; align-items: center; gap: 6px; font-size: 13px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#4ADE80" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12 L10 17 L19 7"></path></svg>{{ g }}</li>
+        </sc-for>
+      </ul>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
+      <sc-for list="{{ rewards }}" as="rw" hint-placeholder-count="4">
+        <div style="height: 58px; border-radius: 12px; background: #121933; border: 1px solid {{ rw.border }}; display: flex; align-items: center; justify-content: center; gap: 8px">
+          <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ rw.icon }}" fill="{{ rw.fill }}" stroke="{{ rw.stroke }}" stroke-width="1.5" stroke-linejoin="round"></path></svg>
+          <span style="display: flex; flex-direction: column">
+            <span style="font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums">{{ rw.amount }}</span>
+            <span style="font-size: 11px; color: #A9B3D6">{{ rw.label }}</span>
+          </span>
+        </div>
+      </sc-for>
+    </div>
+
+    <div style="display: flex; align-items: center; gap: 10px; height: 34px">
+      <span style="font-size: 12px; font-weight: 700; color: #5EEAD4; white-space: nowrap">Lv 12 → 13</span>
+      <span style="flex: 1; height: 8px; border-radius: 4px; background: #1A2347; overflow: hidden; display: block"><span style="display: block; width: 100%; height: 100%; background: linear-gradient(90deg, #7C3AED, #06B6D4)"></span></span>
+      <a href="S36-LevelUp.dc.html" style="height: 34px; padding: 0 12px; border-radius: 10px; background: linear-gradient(180deg, #FFD966 0%, #FFB82E 100%); color: #3A2600; text-decoration: none; font-size: 12px; font-weight: 700; display: flex; align-items: center; white-space: nowrap">LEVEL UP! See rewards</a>
+    </div>
+
+    <div style="display: flex; gap: 8px; margin-top: 2px">
+      <a href="S10-Home.dc.html" style="width: 92px; height: 44px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.16); background: #1A2347; color: #F4F6FF; text-decoration: none; font-size: 14px; font-weight: 600; display: flex; align-items: center; justify-content: center">Home</a>
+      <a href="S24-Versus.dc.html" style="width: 92px; height: 44px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.16); background: #1A2347; color: #F4F6FF; text-decoration: none; font-size: 14px; font-weight: 600; display: flex; align-items: center; justify-content: center">Replay</a>
+      <a href="S41-ShapeDetail.dc.html" style="width: 100px; height: 44px; border-radius: 14px; border: 1px solid rgba(94,234,212,0.5); background: #0E2A33; color: #5EEAD4; text-decoration: none; font-size: 14px; font-weight: 700; display: flex; align-items: center; justify-content: center">Upgrade</a>
+      <a href="S22-StageDetail.dc.html" style="flex: 1; height: 44px; border-radius: 14px; background: linear-gradient(180deg, #7C3AED 0%, #4F46E5 100%); box-shadow: 0 0 0 1px rgba(255,255,255,0.18) inset, 0 6px 18px rgba(124,58,237,0.45); color: #FFFFFF; text-decoration: none; font-size: 15px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 6px">Next stage · 3-8<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5 L19 12 L8 19 Z" fill="#FFFFFF"></path></svg></a>
+    </div>
+  </div>
+
+  <sc-if value="{{ hasToast }}" hint-placeholder-val="{{ false }}">
+    <div role="status" style="position: absolute; left: 50%; top: 12px; transform: translateX(-50%); max-width: 420px; padding: 8px 14px; border-radius: 12px; background: #1A2347; border: 1px solid rgba(94,234,212,0.5); font-size: 13px; color: #F4F6FF; text-align: center">{{ toast }}</div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":800,"height":360}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { toast: '' }; }
+  componentWillUnmount() { clearTimeout(this._t); }
+  renderVals() {
+    var self = this;
+    return {
+      hasToast: !!this.state.toast, toast: this.state.toast,
+      goals: ['Won the battle', 'Finished with 68% team HP', 'Used 1 tag'],
+      rewards: [
+        { amount: '+1,240', label: 'Coins', border: 'rgba(255,255,255,0.08)', icon: 'M2 12 A10 10 0 1 0 22 12 A10 10 0 1 0 2 12 Z', fill: '#FFC83D', stroke: '#B7791F' },
+        { amount: '+60', label: 'Player XP', border: 'rgba(255,255,255,0.08)', icon: 'M12 2 L14.9 8.6 L22 9.3 L16.6 14 L18.2 21 L12 17.3 L5.8 21 L7.4 14 L2 9.3 L9.1 8.6 Z', fill: '#A78BFA', stroke: '#4C1D95' },
+        { amount: '+30', label: 'Essence', border: 'rgba(255,255,255,0.08)', icon: 'M12 2 L19 12 L12 22 L5 12 Z', fill: '#F0ABFC', stroke: '#86198F' },
+        { amount: '+1', label: 'Forge Core', border: '#FFC83D', icon: 'M12 2 L21 7 L21 17 L12 22 L3 17 L3 7 Z', fill: '#8B5CF6', stroke: '#4C1D95' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

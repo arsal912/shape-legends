@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>S52 Forge reveal</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Russo+One&amp;family=Rubik:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#FFFFFF}a:hover{color:#FFFFFF}
+button{font-family:Rubik, system-ui, sans-serif}
+@keyframes shake { 0% { transform: translate(0px, 0px); } 25% { transform: translate(-3px, 1px); } 50% { transform: translate(3px, -1px); } 75% { transform: translate(-2px, -1px); } 100% { transform: translate(0px, 0px); } }
+.shake { animation: shake 0.35s linear infinite; }
+@keyframes reveal { from { transform: scale(0.6); } to { transform: scale(1); } }
+.reveal { animation: reveal 0.45s cubic-bezier(0.2, 0, 0, 1) both; }
+@media (prefers-reduced-motion: reduce) { .shake, .reveal { animation: none; } }
+</style>
+</helmet>
+<div style="position: relative; width: 800px; height: 360px; overflow: hidden; background: {{ bg }}; color: #F4F6FF; font-family: Rubik, system-ui, sans-serif">
+  <div style="position: absolute; right: 24px; top: 12px; display: flex; align-items: center; gap: 6px; padding: 3px 4px 3px 10px; border-radius: 999px; background: rgba(11,16,32,0.8); border: 1px dashed rgba(255,255,255,0.3); z-index: 2">
+    <span style="font-size: 11px; font-weight: 700; letter-spacing: 1px; color: #A9B3D6">PROTOTYPE</span>
+    <sc-for list="{{ modes }}" as="m" hint-placeholder-count="2">
+      <button type="button" onClick="{{ m.pick }}" aria-pressed="{{ m.pressed }}" style="height: 28px; padding: 0 12px; border-radius: 999px; border: 0; background: {{ m.bg }}; color: {{ m.fg }}; font-size: 12px; font-weight: 700">{{ m.label }}</button>
+    </sc-for>
+  </div>
+
+  <sc-if value="{{ charging }}" hint-placeholder-val="{{ true }}">
+    <button type="button" onClick="{{ open }}" aria-label="Tap to open" style="position: absolute; inset: 0; width: 800px; height: 360px; padding: 0; border: 0; background: none; color: #F4F6FF; cursor: pointer">
+      <svg class="shake" width="220" height="220" viewBox="0 0 220 220" aria-hidden="true" style="position: absolute; left: 290px; top: 50px">
+        <circle cx="110" cy="110" r="100" fill="{{ glow }}" opacity="0.35"></circle>
+        <path d="M110 30 L180 70 L180 150 L110 190 L40 150 L40 70 Z" fill="#6D28D9" stroke="{{ glow }}" stroke-width="5" stroke-linejoin="round"></path>
+        <circle cx="110" cy="110" r="30" fill="{{ glow }}"></circle>
+      </svg>
+      <span style="position: absolute; left: 0; right: 0; top: 288px; text-align: center; font-family: 'Russo One', Rubik, sans-serif; font-size: 20px; letter-spacing: 3px">TAP TO OPEN</span>
+      <span style="position: absolute; left: 0; right: 0; top: 318px; text-align: center; font-size: 12px; color: #C9D2F2">The glow colour hints at the rarest Shape inside</span>
+    </button>
+    <button type="button" onClick="{{ open }}" style="position: absolute; left: 24px; top: 12px; height: 40px; padding: 0 14px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.2); background: rgba(11,16,32,0.7); color: #F4F6FF; font-size: 13px; font-weight: 600">Skip animation</button>
+  </sc-if>
+
+  <sc-if value="{{ single }}" hint-placeholder-val="{{ false }}">
+    <svg width="800" height="360" viewBox="0 0 800 360" aria-hidden="true" style="position: absolute; inset: 0">
+      <g opacity="0.25" fill="#FFC83D"><path d="M400 150 L340 0 L380 0 Z M400 150 L460 0 L420 0 Z M400 150 L560 0 L600 30 Z M400 150 L240 0 L200 30 Z M400 150 L640 120 L640 170 Z M400 150 L160 120 L160 170 Z"></path></g>
+    </svg>
+    <div class="reveal" style="position: absolute; left: 0; right: 0; top: 30px; display: flex; flex-direction: column; align-items: center; gap: 4px">
+      <span style="height: 26px; padding: 0 12px; border-radius: 8px; background: linear-gradient(90deg, #FFE38A, #FFC83D, #B7791F); color: #3A2600; font-size: 13px; font-weight: 700; letter-spacing: 3px; display: flex; align-items: center">LEGENDARY · NEW</span>
+      <dc-import name="ShapeFighter" seed="7001" px="{{ 170 }}" mode="card" pose="victory" animate="{{ true }}" force-rarity="Legendary" hint-size="170px,232px"></dc-import>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ ten }}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; left: 24px; top: 20px; font-family: 'Russo One', Rubik, sans-serif; font-size: 20px">10 new Shapes</div>
+    <div style="position: absolute; left: 24px; right: 24px; top: 60px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px">
+      <sc-for list="{{ results }}" as="r" hint-placeholder-count="10">
+        <div class="reveal" style="position: relative; height: 112px; box-sizing: border-box; border-radius: 14px; border: 2px solid {{ r.frame }}; background: {{ r.bg }}; display: flex; flex-direction: column; align-items: center">
+          <dc-import name="ShapeFighter" seed="{{ r.seed }}" px="{{ 74 }}" force-rarity="{{ r.fr }}" hint-size="74px,81px"></dc-import>
+          <span style="font-size: 12px; font-weight: 700; color: {{ r.text }}">{{ r.fr }}</span>
+          <sc-if value="{{ r.isNew }}" hint-placeholder-val="{{ false }}"><span style="position: absolute; top: -6px; right: -4px; padding: 1px 5px; border-radius: 6px; background: #E11D48; color: #FFFFFF; font-size: 10px; font-weight: 700; letter-spacing: 1px">NEW</span></sc-if>
+        </div>
+      </sc-for>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ done }}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; left: 0; right: 0; top: 304px; display: flex; justify-content: center; gap: 10px">
+      <a href="S51-Forge.dc.html" style="width: 160px; height: 44px; border-radius: 14px; background: linear-gradient(180deg, #7C3AED 0%, #4F46E5 100%); color: #FFFFFF; text-decoration: none; font-size: 14px; font-weight: 700; display: flex; align-items: center; justify-content: center">Forge again</a>
+      <a href="S41-ShapeDetail.dc.html" style="width: 140px; height: 44px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.16); background: #1A2347; color: #F4F6FF; text-decoration: none; font-size: 14px; font-weight: 600; display: flex; align-items: center; justify-content: center">View Shape</a>
+      <a href="S40-Collection.dc.html" style="width: 140px; height: 44px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.16); background: #1A2347; color: #F4F6FF; text-decoration: none; font-size: 14px; font-weight: 600; display: flex; align-items: center; justify-content: center">Collection</a>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":800,"height":360}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { mode: 'one', opened: false }; }
+  renderVals() {
+    var self = this;
+    var st = this.state;
+    var FR = ['Common', 'Rare', 'Common', 'Epic', 'Rare', 'Common', 'Legendary', 'Rare', 'Common', 'Epic'];
+    var FRAME = { Common: '#8A94A6', Rare: '#3B82F6', Epic: '#A855F7', Legendary: '#FFC83D' };
+    var TEXT = { Common: '#C3CAD8', Rare: '#7DB2FF', Epic: '#D4A5FF', Legendary: '#FFC83D' };
+    var charging = !st.opened;
+    return {
+      bg: charging ? 'radial-gradient(circle at 400px 160px, #3A2A08 0%, #0B1020 70%)' : 'radial-gradient(circle at 400px 150px, #2A2166 0%, #0B1020 75%)',
+      glow: '#FFC83D',
+      charging: charging, single: !charging && st.mode === 'one', ten: !charging && st.mode === 'ten', done: !charging,
+      open: function () { self.setState({ opened: true }); },
+      modes: [['one', '×1'], ['ten', '×10']].map(function (m) { var on = st.mode === m[0]; return { label: m[1], pressed: on ? 'true' : 'false', bg: on ? '#8B5CF6' : '#1A2347', fg: on ? '#FFFFFF' : '#C9D2F2', pick: function () { self.setState({ mode: m[0], opened: false }); } }; }),
+      results: FR.map(function (fr, i) { return { seed: 7101 + i, fr: fr, frame: FRAME[fr], text: TEXT[fr], bg: fr === 'Legendary' ? 'linear-gradient(180deg, #3A2A08 0%, #121933 100%)' : '#121933', isNew: i !== 2 && i !== 8 }; })
+    };
+  }
+}
+</script>
+</body>
+</html>

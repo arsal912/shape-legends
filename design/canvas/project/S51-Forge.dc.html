@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>S51 Forge</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Russo+One&amp;family=Rubik:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#FFFFFF}a:hover{color:#FFFFFF}
+button{font-family:Rubik, system-ui, sans-serif}
+@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.ring1 { transform-origin: 150px 130px; animation: spin 18s linear infinite; }
+.ring2 { transform-origin: 150px 130px; animation: spin 11s linear infinite reverse; }
+@keyframes breathe { from { opacity: 0.55; } to { opacity: 1; } }
+.core { animation: breathe 1.6s ease-in-out infinite alternate; }
+@media (prefers-reduced-motion: reduce) { .ring1, .ring2, .core { animation: none; } }
+</style>
+</helmet>
+<div style="position: relative; width: 800px; height: 360px; overflow: hidden; background: radial-gradient(ellipse 280px 220px at 200px 200px, #3B1A8C 0%, rgba(11,16,32,0) 100%), #0B1020; color: #F4F6FF; font-family: Rubik, system-ui, sans-serif">
+  <header style="position: absolute; left: 24px; right: 24px; top: 10px; height: 44px; display: flex; align-items: center; gap: 12px">
+    <a href="S50-ShapeLab.dc.html" aria-label="Back to Shape Lab" style="width: 44px; height: 44px; flex-shrink: 0; border-radius: 14px; border: 1px solid rgba(255,255,255,0.14); background: rgba(18,25,51,0.85); display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F4F6FF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 L8 12 L15 19"></path></svg></a>
+    <h1 style="margin: 0; font-family: 'Russo One', Rubik, sans-serif; font-weight: 400; font-size: 22px">Forge</h1>
+    <span style="margin-left: auto; display: flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border-radius: 999px; background: rgba(18,25,51,0.85); border: 1px solid rgba(139,92,246,0.5); font-size: 13px; font-weight: 600"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L21 7 L21 17 L12 22 L3 17 L3 7 Z" fill="#8B5CF6" stroke="#4C1D95" stroke-width="1.5"></path></svg>6 Forge Cores</span>
+  </header>
+
+  <svg width="300" height="260" viewBox="0 0 300 260" role="img" aria-label="The Forge" style="position: absolute; left: 50px; top: 70px">
+    <circle cx="150" cy="130" r="110" fill="#8B5CF6" opacity="0.12"></circle>
+    <g class="ring1"><circle cx="150" cy="130" r="96" fill="none" stroke="#C4B5FD" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="4 14"></circle><path d="M150 30 L156 42 L150 54 L144 42 Z M246 130 L234 136 L222 130 L234 124 Z M150 230 L144 218 L150 206 L156 218 Z M54 130 L66 124 L78 130 L66 136 Z" fill="#C4B5FD" opacity="0.8"></path></g>
+    <g class="ring2"><circle cx="150" cy="130" r="74" fill="none" stroke="#5EEAD4" stroke-opacity="0.4" stroke-width="3" stroke-dasharray="30 12"></circle></g>
+    <path d="M150 74 L198 102 L198 158 L150 186 L102 158 L102 102 Z" fill="#6D28D9" stroke="#2E1065" stroke-width="4" stroke-linejoin="round"></path>
+    <path d="M150 74 L198 102 L150 130 L102 102 Z" fill="#8B5CF6" opacity="0.8"></path>
+    <circle class="core" cx="150" cy="130" r="22" fill="#F5D0FE"></circle>
+  </svg>
+
+  <section aria-label="Forge options" style="position: absolute; left: 420px; top: 64px; width: 356px; display: flex; flex-direction: column; gap: 8px">
+    <div style="padding: 10px 12px; border-radius: 14px; background: rgba(18,25,51,0.92); border: 1px solid rgba(255,200,61,0.35); display: flex; flex-direction: column; gap: 6px">
+      <span style="display: flex; justify-content: space-between; font-size: 12px"><span style="font-weight: 700; color: #FFE7A3">Legendary or better guaranteed</span><span style="color: #C9D2F2; font-variant-numeric: tabular-nums">in 37 forges</span></span>
+      <span style="height: 8px; border-radius: 4px; background: #1A2347; overflow: hidden; display: block"><span style="display: block; width: 26%; height: 100%; background: linear-gradient(90deg, #FFC83D, #FFE7A3)"></span></span>
+    </div>
+    <a href="S52-ForgeReveal.dc.html" style="height: 50px; box-sizing: border-box; padding: 0 16px; border-radius: 16px; background: linear-gradient(180deg, #22C55E 0%, #15803D 100%); color: #FFFFFF; text-decoration: none; display: flex; align-items: center; justify-content: space-between">
+      <span style="display: flex; flex-direction: column"><span style="font-family: 'Russo One', Rubik, sans-serif; font-size: 18px">FREE FORGE</span><span style="font-size: 12px; color: #DCFCE7">1 free every day · next in 23h after use</span></span>
+      <span style="font-size: 14px; font-weight: 700">×1</span>
+    </a>
+    <a href="S52-ForgeReveal.dc.html" style="height: 50px; box-sizing: border-box; padding: 0 16px; border-radius: 16px; background: linear-gradient(180deg, #7C3AED 0%, #4F46E5 100%); color: #FFFFFF; text-decoration: none; display: flex; align-items: center; justify-content: space-between">
+      <span style="font-family: 'Russo One', Rubik, sans-serif; font-size: 18px">FORGE ×1</span>
+      <span style="display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 700"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L21 7 L21 17 L12 22 L3 17 L3 7 Z" fill="#C4B5FD" stroke="#2E1065" stroke-width="1.5"></path></svg>1</span>
+    </a>
+    <button type="button" onClick="{{ needCores }}" style="height: 50px; box-sizing: border-box; padding: 0 16px; border-radius: 16px; border: 1px solid rgba(239,68,68,0.6); background: #1E1530; color: #F4F6FF; display: flex; align-items: center; justify-content: space-between; text-align: left">
+      <span style="display: flex; flex-direction: column"><span style="font-family: 'Russo One', Rubik, sans-serif; font-size: 18px">FORGE ×10</span><span style="font-size: 12px; color: #FF8A8A">Need 3 more Cores</span></span>
+      <span style="display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 700; color: #FF8A8A"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L21 7 L21 17 L12 22 L3 17 L3 7 Z" fill="#C4B5FD" stroke="#2E1065" stroke-width="1.5"></path></svg>9</span>
+    </button>
+    <a href="S55-Odds.dc.html" style="align-self: flex-start; height: 44px; padding: 0 4px; color: #7DD3FC; font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 6px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7DD3FC" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11 V17 M12 7.5 V8"></path></svg>Rates and pity rules</a>
+  </section>
+
+  <sc-if value="{{ hasToast }}" hint-placeholder-val="{{ false }}">
+    <div role="status" style="position: absolute; left: 50%; top: 14px; transform: translateX(-50%); max-width: 420px; padding: 8px 14px; border-radius: 12px; background: #1A2347; border: 1px solid rgba(139,92,246,0.6); font-size: 13px; color: #F4F6FF; text-align: center">{{ toast }}</div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":800,"height":360}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { toast: '' }; }
+  componentWillUnmount() { clearTimeout(this._t); }
+  renderVals() {
+    var self = this;
+    return {
+      hasToast: !!this.state.toast, toast: this.state.toast,
+      needCores: function () { clearTimeout(self._t); self.setState({ toast: 'Get Forge Cores from first clears, chapter chests, quests and the Shop.' }); self._t = setTimeout(function () { self.setState({ toast: '' }); }, 2200); }
+    };
+  }
+}
+</script>
+</body>
+</html>

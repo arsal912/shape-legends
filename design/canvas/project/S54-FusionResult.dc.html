@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>S54 Fusion result</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Russo+One&amp;family=Rubik:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#FFFFFF}a:hover{color:#FFFFFF}
+@keyframes reveal { from { transform: scale(0.6); } to { transform: scale(1); } }
+.reveal { animation: reveal 0.5s cubic-bezier(0.2, 0, 0, 1) both; }
+@media (prefers-reduced-motion: reduce) { .reveal { animation: none; } }
+</style>
+</helmet>
+<div style="position: relative; width: 800px; height: 360px; overflow: hidden; background: radial-gradient(circle at 300px 170px, #22104A 0%, #0B1020 65%); color: #F4F6FF; font-family: Rubik, system-ui, sans-serif">
+  <svg width="800" height="360" viewBox="0 0 800 360" aria-hidden="true" style="position: absolute; inset: 0">
+    <path d="M110 110 Q170 110 210 150" fill="none" stroke="#B04BFF" stroke-width="3" stroke-dasharray="6 8"></path>
+    <path d="M110 250 Q170 250 210 200" fill="none" stroke="#5EEAD4" stroke-width="3" stroke-dasharray="6 8"></path>
+    <circle cx="300" cy="170" r="120" fill="#FFC83D" opacity="0.08"></circle>
+  </svg>
+  <div style="position: absolute; left: 24px; top: 20px; font-family: 'Russo One', Rubik, sans-serif; font-size: 20px">Fusion complete!</div>
+
+  <div style="position: absolute; left: 30px; top: 66px; width: 80px; opacity: 0.55; display: flex; flex-direction: column; align-items: center"><dc-import name="ShapeFighter" seed="2506" px="{{ 64 }}" force-element="Shadow" force-class="Striker" force-rarity="Epic" hint-size="64px,70px"></dc-import><span style="font-size: 11px; color: #C9D2F2">Parent A</span></div>
+  <div style="position: absolute; left: 30px; top: 206px; width: 80px; opacity: 0.55; display: flex; flex-direction: column; align-items: center"><dc-import name="ShapeFighter" seed="2402" px="{{ 64 }}" force-element="Air" force-class="Mystic" force-rarity="Epic" hint-size="64px,70px"></dc-import><span style="font-size: 11px; color: #C9D2F2">Parent B</span></div>
+
+  <div class="reveal" style="position: absolute; left: 215px; top: 44px; width: 170px; display: flex; flex-direction: column; align-items: center; gap: 4px">
+    <span style="height: 24px; padding: 0 10px; border-radius: 8px; background: linear-gradient(90deg, #FFE38A, #FFC83D, #B7791F); color: #3A2600; font-size: 12px; font-weight: 700; letter-spacing: 2px; display: flex; align-items: center">LEGENDARY · NEW</span>
+    <dc-import name="ShapeFighter" seed="5151" px="{{ 170 }}" mode="card" pose="victory" animate="{{ true }}" force-element="Shadow" force-class="Mystic" force-rarity="Legendary" hint-size="170px,232px"></dc-import>
+  </div>
+
+  <section aria-label="Traits inherited" style="position: absolute; left: 420px; top: 20px; width: 356px; box-sizing: border-box; padding: 12px 14px; border-radius: 18px; background: rgba(18,25,51,0.92); border: 1px solid rgba(255,255,255,0.08); display: flex; flex-direction: column; gap: 6px">
+    <span style="font-size: 12px; font-weight: 600; letter-spacing: 2px; color: #8C96BE">TRAITS INHERITED</span>
+    <sc-for list="{{ traits }}" as="t" hint-placeholder-count="5">
+      <div style="display: flex; align-items: center; gap: 8px; height: 30px; padding: 0 10px; border-radius: 8px; background: #0E1430; font-size: 13px">
+        <span style="width: 56px; color: #A9B3D6">{{ t.k }}</span>
+        <span style="font-weight: 700">{{ t.v }}</span>
+        <span style="margin-left: auto; height: 20px; padding: 0 7px; border-radius: 999px; background: {{ t.bg }}; color: {{ t.fg }}; font-size: 11px; font-weight: 700; display: flex; align-items: center">{{ t.from }}</span>
+      </div>
+    </sc-for>
+    <span style="display: flex; align-items: center; gap: 6px; font-size: 12px; color: #C9D2F2"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L19 12 L12 22 L5 12 Z" fill="#F0ABFC" stroke="#86198F" stroke-width="1.5"></path></svg>+84 Essence from the parents' levels</span>
+  </section>
+
+  <div style="position: absolute; left: 420px; top: 304px; display: flex; gap: 8px">
+    <a href="S53-Fusion.dc.html" style="width: 124px; height: 44px; border-radius: 14px; background: linear-gradient(180deg, #14B8A6 0%, #0F766E 100%); color: #FFFFFF; text-decoration: none; font-size: 14px; font-weight: 700; display: flex; align-items: center; justify-content: center">Fuse again</a>
+    <a href="S41-ShapeDetail.dc.html" style="width: 112px; height: 44px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.16); background: #1A2347; color: #F4F6FF; text-decoration: none; font-size: 14px; font-weight: 600; display: flex; align-items: center; justify-content: center">View Shape</a>
+    <a href="S40-Collection.dc.html" style="width: 104px; height: 44px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.16); background: #1A2347; color: #F4F6FF; text-decoration: none; font-size: 14px; font-weight: 600; display: flex; align-items: center; justify-content: center">Collection</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":800,"height":360}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      traits: [
+        { k: 'Element', v: 'Shadow', from: 'Parent A', bg: '#B04BFF', fg: '#0B1020' },
+        { k: 'Class', v: 'Mystic', from: 'Parent B', bg: '#5EEAD4', fg: '#0B1020' },
+        { k: 'Body', v: 'Mystic family', from: 'Parent B', bg: '#5EEAD4', fg: '#0B1020' },
+        { k: 'Eyes', v: 'A brand-new look', from: 'Mutation', bg: '#FFC83D', fg: '#3A2600' },
+        { k: 'Rarity', v: 'Legendary', from: 'Upgraded · 25%', bg: '#FFC83D', fg: '#3A2600' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

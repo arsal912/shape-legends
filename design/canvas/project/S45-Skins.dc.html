@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>S45 Skins</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Russo+One&amp;family=Rubik:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#FFFFFF}a:hover{color:#FFFFFF}
+button{font-family:Rubik, system-ui, sans-serif}
+</style>
+</helmet>
+<div style="position: relative; width: 800px; height: 360px; overflow: hidden; background: radial-gradient(ellipse 240px 220px at 170px 200px, {{ glowBg }} 0%, rgba(11,16,32,0) 100%), #0B1020; color: #F4F6FF; font-family: Rubik, system-ui, sans-serif">
+  <svg width="800" height="360" viewBox="0 0 800 360" aria-hidden="true" style="position: absolute; inset: 0">
+    <ellipse cx="170" cy="294" rx="110" ry="18" fill="#121933"></ellipse>
+    <ellipse cx="170" cy="290" rx="110" ry="18" fill="none" stroke="{{ ring }}" stroke-opacity="0.7" stroke-width="2"></ellipse>
+  </svg>
+  <header style="position: absolute; left: 24px; right: 24px; top: 10px; height: 44px; display: flex; align-items: center; gap: 12px">
+    <a href="S41-ShapeDetail.dc.html" aria-label="Back to Shape" style="width: 44px; height: 44px; flex-shrink: 0; border-radius: 14px; border: 1px solid rgba(255,255,255,0.14); background: rgba(18,25,51,0.85); display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F4F6FF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 L8 12 L15 19"></path></svg></a>
+    <h1 style="margin: 0; font-family: 'Russo One', Rubik, sans-serif; font-weight: 400; font-size: 22px">Skins</h1>
+    <span style="font-size: 13px; color: #A9B3D6">Colour variants unlock as your Shape gains stars.</span>
+  </header>
+
+  <div style="position: absolute; left: 80px; top: 110px; width: 180px"><dc-import name="ShapeFighter" seed="2012" px="{{ 180 }}" animate="{{ true }}" force-palette="{{ preview }}" force-element="Fire" force-class="Blitz" force-rarity="Epic" hint-size="180px,198px"></dc-import></div>
+  <div style="position: absolute; left: 24px; top: 66px; display: flex; align-items: center; gap: 8px">
+    <span style="font-size: 16px; font-weight: 700">{{ previewName }}</span>
+    <span style="height: 22px; padding: 0 8px; border-radius: 999px; background: {{ tagBg }}; color: {{ tagFg }}; font-size: 11px; font-weight: 700; display: flex; align-items: center">{{ tagText }}</span>
+  </div>
+
+  <div style="position: absolute; left: 330px; top: 66px; width: 446px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+    <sc-for list="{{ skins }}" as="sk" hint-placeholder-count="4">
+      <button type="button" onClick="{{ sk.pick }}" aria-pressed="{{ sk.pressed }}" aria-label="{{ sk.aria }}" style="position: relative; height: 112px; box-sizing: border-box; padding: 6px 12px; border-radius: 16px; border: 2px solid {{ sk.bd }}; background: #121933; color: #F4F6FF; display: flex; align-items: center; gap: 10px; text-align: left">
+        <span style="display: block; width: 84px; flex-shrink: 0; opacity: {{ sk.op }}"><dc-import name="ShapeFighter" seed="2012" px="{{ 84 }}" force-palette="{{ sk.i }}" silhouette="{{ sk.sil }}" force-element="Fire" force-class="Blitz" force-rarity="Epic" hint-size="84px,92px"></dc-import></span>
+        <span style="display: flex; flex-direction: column; gap: 4px">
+          <span style="font-size: 15px; font-weight: 700">{{ sk.name }}</span>
+          <span style="font-size: 12px; color: {{ sk.subColor }}">{{ sk.sub }}</span>
+          <span style="display: flex; gap: 4px" aria-hidden="true"><span style="width: 14px; height: 14px; border-radius: 4px; background: {{ sk.c1 }}; display: block"></span><span style="width: 14px; height: 14px; border-radius: 4px; background: {{ sk.c2 }}; display: block"></span><span style="width: 14px; height: 14px; border-radius: 4px; background: {{ sk.c3 }}; display: block"></span></span>
+        </span>
+        <sc-if value="{{ sk.locked }}" hint-placeholder-val="{{ false }}"><span style="position: absolute; top: 8px; right: 8px; width: 24px; height: 24px; border-radius: 999px; background: rgba(11,16,32,0.85); display: flex; align-items: center; justify-content: center"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#C9D2F2" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11 V8 A4 4 0 0 1 16 8 V11"></path></svg></span></sc-if>
+        <sc-if value="{{ sk.equipped }}" hint-placeholder-val="{{ false }}"><span style="position: absolute; top: 8px; right: 8px; padding: 2px 7px; border-radius: 6px; background: #22C55E; color: #052E16; font-size: 10px; font-weight: 700; letter-spacing: 1px">EQUIPPED</span></sc-if>
+      </button>
+    </sc-for>
+  </div>
+
+  <div style="position: absolute; left: 330px; top: 304px; width: 446px; display: flex; gap: 10px">
+    <sc-if value="{{ canEquip }}" hint-placeholder-val="{{ false }}">
+      <button type="button" onClick="{{ equip }}" style="flex: 1; height: 44px; border: 0; border-radius: 14px; background: linear-gradient(180deg, #7C3AED 0%, #4F46E5 100%); color: #FFFFFF; font-size: 15px; font-weight: 700">Equip {{ previewName }}</button>
+    </sc-if>
+    <sc-if value="{{ isEquipped }}" hint-placeholder-val="{{ true }}">
+      <button type="button" disabled style="flex: 1; height: 44px; border: 0; border-radius: 14px; background: #2A3358; color: #A9B3D6; font-size: 15px; font-weight: 700">Equipped</button>
+    </sc-if>
+    <sc-if value="{{ isLocked }}" hint-placeholder-val="{{ false }}">
+      <a href="S43-Ascend.dc.html" style="flex: 1; height: 44px; border-radius: 14px; background: linear-gradient(180deg, #FFD966 0%, #FFB82E 100%); color: #3A2600; text-decoration: none; font-size: 15px; font-weight: 700; display: flex; align-items: center; justify-content: center">{{ lockCta }}</a>
+    </sc-if>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":800,"height":360}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { preview: 0, equipped: 0 }; }
+  renderVals() {
+    var self = this;
+    var st = this.state;
+    var STARS = 2;
+    var SK = [
+      { name: 'Ember', need: 0, c: ['#FF8A4C', '#E2401F', '#FFD166'] },
+      { name: 'Amber', need: 1, c: ['#FFA94D', '#E8590C', '#FFE8A3'] },
+      { name: 'Rose', need: 3, c: ['#FF6B8B', '#D3304F', '#FFC078'] },
+      { name: 'Solar', need: 5, c: ['#FFC14D', '#F06428', '#FFF3B0'] }
+    ];
+    var p = st.preview, cur = SK[p];
+    var locked = cur.need > STARS, equipped = p === st.equipped;
+    return {
+      preview: p, previewName: cur.name,
+      glowBg: cur.c[1] + '55', ring: cur.c[0],
+      tagText: equipped ? 'EQUIPPED' : locked ? 'LOCKED' : 'PREVIEW', tagBg: equipped ? '#22C55E' : locked ? '#2A3358' : '#1A2347', tagFg: equipped ? '#052E16' : '#C9D2F2',
+      skins: SK.map(function (s, i) {
+        var lk = s.need > STARS, eq = i === st.equipped, on = i === p;
+        return {
+          i: i, name: s.name, c1: s.c[0], c2: s.c[1], c3: s.c[2], locked: lk, equipped: eq, sil: false, op: lk ? '0.55' : '1',
+          sub: lk ? 'Unlocks at ' + s.need + '★' : eq ? 'Worn now' : 'Owned', subColor: lk ? '#FFE7A3' : '#A9B3D6',
+          bd: on ? '#22D3EE' : 'rgba(255,255,255,0.08)', pressed: on ? 'true' : 'false',
+          aria: s.name + ' skin, ' + (lk ? 'locked until ' + s.need + ' stars' : eq ? 'equipped' : 'owned'),
+          pick: function () { self.setState({ preview: i }); }
+        };
+      }),
+      canEquip: !locked && !equipped, isEquipped: equipped, isLocked: locked,
+      lockCta: 'Reach ' + cur.need + '★ to unlock · Ascend',
+      equip: function () { self.setState({ equipped: p }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

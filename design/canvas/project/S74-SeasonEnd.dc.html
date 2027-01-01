@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>S74 Season end summary</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Russo+One&amp;family=Rubik:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#FFFFFF}a:hover{color:#FFFFFF}
+</style>
+</helmet>
+<div style="position: relative; width: 800px; height: 360px; overflow: hidden; background: linear-gradient(100deg, #3A1226 0%, #0B1020 60%); color: #F4F6FF; font-family: Rubik, system-ui, sans-serif">
+  <div style="position: absolute; left: 24px; top: 22px; display: flex; align-items: center; gap: 14px">
+    <svg width="64" height="64" viewBox="0 0 96 96" aria-hidden="true">
+      <path d="M48 4 L86 26 L86 70 L48 92 L10 70 L10 26 Z" fill="#2A1208" stroke="#FF8A4C" stroke-width="3"></path>
+      <path d="M48 22 C52 32 64 36 64 52 A16 16 0 0 1 32 52 C32 42 39 39 40 30 C43 37 46 38 48 39 C49 33 46 28 48 22 Z" fill="#FF8A4C"></path>
+    </svg>
+    <span style="display: flex; flex-direction: column; gap: 2px">
+      <span style="font-size: 12px; font-weight: 700; letter-spacing: 3px; color: #FFB48F">SEASON 1 COMPLETE</span>
+      <h1 style="margin: 0; font-family: 'Russo One', Rubik, sans-serif; font-weight: 400; font-size: 30px; line-height: 34px">Ember Rift</h1>
+    </span>
+  </div>
+
+  <div style="position: absolute; left: 24px; top: 104px; width: 420px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+    <sc-for list="{{ stats }}" as="st" hint-placeholder-count="4">
+      <div style="height: 72px; box-sizing: border-box; padding: 10px 14px; border-radius: 14px; background: rgba(18,25,51,0.9); border: 1px solid rgba(255,255,255,0.08); display: flex; flex-direction: column; justify-content: center; gap: 2px">
+        <span style="font-size: 12px; color: #A9B3D6">{{ st.k }}</span>
+        <span style="font-family: 'Russo One', Rubik, sans-serif; font-size: 24px; font-variant-numeric: tabular-nums">{{ st.v }}</span>
+      </div>
+    </sc-for>
+  </div>
+
+  <section aria-label="Rewards sent to your Inbox" style="position: absolute; left: 460px; top: 22px; width: 316px; height: 262px; box-sizing: border-box; padding: 14px; border-radius: 18px; background: rgba(18,25,51,0.92); border: 1px solid rgba(255,200,61,0.4); display: flex; flex-direction: column; gap: 8px">
+    <span style="font-size: 12px; font-weight: 600; letter-spacing: 2px; color: #FFE7A3">SENT TO YOUR INBOX</span>
+    <sc-for list="{{ rewards }}" as="r" hint-placeholder-count="3">
+      <div style="display: flex; align-items: center; gap: 10px; height: 42px; padding: 0 10px; border-radius: 10px; background: #0E1430">
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ r.icon }}" fill="{{ r.fill }}" stroke="{{ r.stroke }}" stroke-width="1.4" stroke-linejoin="round"></path></svg>
+        <span style="font-size: 13px; font-weight: 700">{{ r.label }}</span>
+        <span style="margin-left: auto; font-size: 11px; color: #A9B3D6">{{ r.why }}</span>
+      </div>
+    </sc-for>
+    <span style="margin-top: auto; font-size: 12px; line-height: 17px; color: #C9D2F2">Arena rating eases back to 1,200 so everyone starts fresh. Your Shapes, levels and stars stay.</span>
+  </section>
+
+  <a href="S75-NewSeason.dc.html" style="position: absolute; left: 460px; top: 298px; width: 316px; height: 48px; border-radius: 14px; background: linear-gradient(180deg, #7C3AED 0%, #4F46E5 100%); color: #FFFFFF; text-decoration: none; font-family: 'Russo One', Rubik, sans-serif; font-size: 18px; letter-spacing: 2px; display: flex; align-items: center; justify-content: center">SEE SEASON 2</a>
+  <a href="S14-Inbox.dc.html" style="position: absolute; left: 24px; top: 298px; width: 180px; height: 48px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.16); background: #1A2347; color: #F4F6FF; text-decoration: none; font-size: 14px; font-weight: 600; display: flex; align-items: center; justify-content: center">Open Inbox</a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":800,"height":360}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      stats: [{ k: 'Final rank', v: '#9 of 51' }, { k: 'Pass tier reached', v: '34' }, { k: 'Battles won', v: '96' }, { k: 'Best Tower floor', v: '21' }],
+      rewards: [
+        { label: '200 Gems', why: 'Top 10 rival', icon: 'M6 4 H18 L22 9 L12 21 L2 9 Z', fill: '#5EEAD4', stroke: '#0F766E' },
+        { label: 'Epic chest', why: 'Pass tier 30', icon: 'M2 10 H22 V21 H2 Z M4 4 H20 L22 10 H2 Z', fill: '#A855F7', stroke: '#3B0764' },
+        { label: 'Ember Rift badge', why: 'Played the season', icon: 'M12 2 C13 6 18 8.5 18 14 A6 6 0 0 1 6 14 C6 10.5 8.5 9 9 6 C10 8 11 8.6 12 9 C12.3 6.5 11.2 4.4 12 2 Z', fill: '#FF8A4C', stroke: '#5C1608' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

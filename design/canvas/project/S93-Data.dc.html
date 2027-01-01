@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>S93 Save data</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Russo+One&amp;family=Rubik:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#FFFFFF}a:hover{color:#FFFFFF}
+button,input{font-family:Rubik, system-ui, sans-serif}
+</style>
+</helmet>
+<div style="position: relative; width: 800px; height: 360px; overflow: hidden; background: radial-gradient(ellipse 420px 200px at 400px 100px, #161D42 0%, #0B1020 100%); color: #F4F6FF; font-family: Rubik, system-ui, sans-serif">
+  <header style="position: absolute; left: 24px; right: 24px; top: 10px; height: 44px; display: flex; align-items: center; gap: 12px">
+    <a href="S90-Settings.dc.html" aria-label="Back to settings" style="width: 44px; height: 44px; flex-shrink: 0; border-radius: 14px; border: 1px solid rgba(255,255,255,0.14); background: rgba(18,25,51,0.85); display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F4F6FF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 L8 12 L15 19"></path></svg></a>
+    <h1 style="margin: 0; font-family: 'Russo One', Rubik, sans-serif; font-weight: 400; font-size: 22px">Save data</h1>
+    <span style="font-size: 12px; color: #A9B3D6">Your progress lives only on this phone. Keep a backup file to be safe.</span>
+  </header>
+
+  <div style="position: absolute; left: 24px; right: 24px; top: 64px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+    <section style="height: 220px; box-sizing: border-box; padding: 14px; border-radius: 18px; background: #121933; border: 1px solid rgba(94,234,212,0.35); display: flex; flex-direction: column; gap: 8px">
+      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#5EEAD4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 V15 M7 10 L12 15 L17 10 M4 19 H20"></path></svg>
+      <h2 style="margin: 0; font-size: 17px; font-weight: 700">Export save</h2>
+      <p style="margin: 0; font-size: 12px; line-height: 17px; color: #C9D2F2">Saves one backup file. Android asks where to put it, for example Downloads or Google Drive.</p>
+      <button type="button" onClick="{{ doExport }}" style="margin-top: auto; height: 44px; border: 0; border-radius: 12px; background: linear-gradient(180deg, #14B8A6 0%, #0F766E 100%); color: #FFFFFF; font-size: 14px; font-weight: 700">Export</button>
+    </section>
+    <section style="height: 220px; box-sizing: border-box; padding: 14px; border-radius: 18px; background: #121933; border: 1px solid rgba(167,139,250,0.35); display: flex; flex-direction: column; gap: 8px">
+      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#A78BFA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15 V3 M7 8 L12 3 L17 8 M4 19 H20"></path></svg>
+      <h2 style="margin: 0; font-size: 17px; font-weight: 700">Import save</h2>
+      <p style="margin: 0; font-size: 12px; line-height: 17px; color: #C9D2F2">Loads a backup file. Your current progress is backed up first, just in case.</p>
+      <button type="button" onClick="{{ doPick }}" style="margin-top: auto; height: 44px; border: 0; border-radius: 12px; background: linear-gradient(180deg, #7C3AED 0%, #4F46E5 100%); color: #FFFFFF; font-size: 14px; font-weight: 700">Choose file</button>
+    </section>
+    <section style="height: 220px; box-sizing: border-box; padding: 14px; border-radius: 18px; background: #121933; border: 1px solid rgba(239,68,68,0.45); display: flex; flex-direction: column; gap: 8px">
+      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#FCA5A5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12 A8 8 0 1 0 7 5.8 M4 4 V9 H9"></path></svg>
+      <h2 style="margin: 0; font-size: 17px; font-weight: 700">Reset progress</h2>
+      <p style="margin: 0; font-size: 12px; line-height: 17px; color: #C9D2F2">Deletes everything on this phone and starts the game from the beginning.</p>
+      <button type="button" onClick="{{ doReset }}" style="margin-top: auto; height: 44px; border-radius: 12px; border: 1px solid rgba(239,68,68,0.6); background: #2A1216; color: #FF8A8A; font-size: 14px; font-weight: 700">Reset…</button>
+    </section>
+  </div>
+  <div style="position: absolute; left: 24px; right: 24px; top: 296px; height: 48px; box-sizing: border-box; padding: 0 14px; border-radius: 14px; background: rgba(18,25,51,0.9); display: flex; align-items: center; gap: 10px; font-size: 12px; color: #A9B3D6">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4ADE80" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12 L10 17 L19 7"></path></svg>
+    <span>Android also backs up your save automatically if phone backup is on. Last local snapshot: today, 09:41.</span>
+  </div>
+
+  <sc-if value="{{ hasDialog }}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; inset: 0; background: rgba(5,8,20,0.82); display: flex; align-items: center; justify-content: center">
+      <div role="dialog" aria-label="{{ dTitle }}" style="width: 420px; box-sizing: border-box; padding: 18px 20px; border-radius: 20px; background: #121933; border: 1px solid {{ dBorder }}; display: flex; flex-direction: column; gap: 10px">
+        <h2 style="margin: 0; font-size: 18px; font-weight: 700; color: {{ dTitleColor }}">{{ dTitle }}</h2>
+        <p style="margin: 0; font-size: 13px; line-height: 19px; color: #C9D2F2">{{ dText }}</p>
+        <sc-if value="{{ isPick }}" hint-placeholder-val="{{ false }}">
+          <div style="display: flex; flex-direction: column; gap: 6px">
+            <button type="button" onClick="{{ pickGood }}" style="height: 44px; padding: 0 12px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.14); background: #0E1430; color: #F4F6FF; font-size: 13px; text-align: left">shape-legends-save-2026-12-28.json · 48 KB</button>
+            <button type="button" onClick="{{ pickBad }}" style="height: 44px; padding: 0 12px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.14); background: #0E1430; color: #F4F6FF; font-size: 13px; text-align: left">holiday-photo.jpg · 2.1 MB</button>
+          </div>
+        </sc-if>
+        <sc-if value="{{ isReset }}" hint-placeholder-val="{{ false }}">
+          <label for="reset-word" style="font-size: 12px; font-weight: 600; color: #A9B3D6">Type RESET to confirm</label>
+          <input id="reset-word" type="text" autocomplete="off" value="{{ word }}" onChange="{{ onWord }}" style="height: 44px; box-sizing: border-box; padding: 0 12px; border-radius: 12px; border: 2px solid {{ wordBorder }}; background: #0B1020; color: #F4F6FF; font-family: 'Russo One', Rubik, sans-serif; font-size: 18px; letter-spacing: 3px">
+        </sc-if>
+        <div style="display: flex; gap: 10px; margin-top: 4px">
+          <sc-if value="{{ hasCancel }}" hint-placeholder-val="{{ true }}">
+            <button type="button" onClick="{{ close }}" style="flex: 1; height: 44px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.16); background: #1A2347; color: #F4F6FF; font-size: 14px; font-weight: 600">{{ cancelText }}</button>
+          </sc-if>
+          <sc-if value="{{ hasOk }}" hint-placeholder-val="{{ true }}">
+            <button type="button" onClick="{{ ok }}" style="flex: 1; height: 44px; border: 0; border-radius: 14px; background: {{ okBg }}; color: {{ okFg }}; font-size: 14px; font-weight: 700">{{ okText }}</button>
+          </sc-if>
+          <sc-if value="{{ hasRestart }}" hint-placeholder-val="{{ false }}">
+            <a href="S01-Splash.dc.html" style="flex: 1; height: 44px; border-radius: 14px; background: linear-gradient(180deg, #7C3AED 0%, #4F46E5 100%); color: #FFFFFF; text-decoration: none; font-size: 14px; font-weight: 700; display: flex; align-items: center; justify-content: center">Start again</a>
+          </sc-if>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":800,"height":360}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { mode: '', word: '' }; }
+  renderVals() {
+    var self = this;
+    var st = this.state;
+    var go = function (m) { return function () { self.setState({ mode: m, word: '' }); }; };
+    var typed = st.word.trim() === 'RESET';
+    var M = {
+      exported: { t: 'Backup saved', x: 'shape-legends-save-2027-01-01.json was saved where you chose. Keep it somewhere safe.', c: '', ok: 'Done', okAction: go(''), color: '#4ADE80' },
+      pick: { t: 'Choose a backup file', x: 'Android shows your files here. Pick a Shape Legends save.', c: 'Cancel', ok: '', color: '#F4F6FF' },
+      importConfirm: { t: 'Replace your progress?', x: 'This save is from Dec 28 (player level 11). Your current progress is backed up first, so you can undo this.', c: 'Cancel', ok: 'Replace', okAction: go('imported'), color: '#F4F6FF' },
+      imported: { t: 'Save loaded', x: 'Welcome back! Your progress from Dec 28 is now active.', c: '', ok: 'Done', okAction: go(''), color: '#4ADE80' },
+      importError: { t: 'That file can’t be used', x: 'It isn’t a Shape Legends save, or it is damaged. Nothing was changed.', c: '', ok: 'Try another file', okAction: go('pick'), color: '#FCA5A5' },
+      reset: { t: 'Reset all progress?', x: 'This deletes every Shape, currency and record on this phone. It cannot be undone unless you exported a backup.', c: 'Cancel', ok: typed ? 'Reset forever' : 'Type RESET first', okAction: typed ? go('resetDone') : function () {}, color: '#FCA5A5', danger: true },
+      resetDone: { t: 'Progress reset', x: 'Everything was cleared. The game starts again from the beginning.', c: '', ok: '', restart: true, color: '#F4F6FF' }
+    };
+    var d = M[st.mode];
+    return {
+      doExport: go('exported'), doPick: go('pick'), doReset: go('reset'),
+      pickGood: go('importConfirm'), pickBad: go('importError'),
+      hasDialog: !!d, dTitle: d ? d.t : '', dText: d ? d.x : '', dTitleColor: d ? d.color : '#F4F6FF', dBorder: d && d.danger ? 'rgba(239,68,68,0.6)' : 'rgba(255,255,255,0.12)',
+      isPick: st.mode === 'pick', isReset: st.mode === 'reset',
+      word: st.word, onWord: function (e) { self.setState({ word: e && e.target ? e.target.value : '' }); }, wordBorder: typed ? '#EF4444' : 'rgba(255,255,255,0.18)',
+      hasCancel: !!(d && d.c), cancelText: d ? d.c : '', close: go(''),
+      hasOk: !!(d && d.ok), okText: d ? d.ok : '', ok: d && d.okAction ? d.okAction : function () {},
+      okBg: d && d.danger ? (typed ? '#DC2626' : '#2A3358') : 'linear-gradient(180deg, #7C3AED 0%, #4F46E5 100%)', okFg: d && d.danger && !typed ? '#6B76A0' : '#FFFFFF',
+      hasRestart: !!(d && d.restart)
+    };
+  }
+}
+</script>
+</body>
+</html>

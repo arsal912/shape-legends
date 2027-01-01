@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>S24 VS loading</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Russo+One&amp;family=Rubik:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#FFFFFF}a:hover{color:#FFFFFF}
+@keyframes slam { from { transform: scale(1.8); } to { transform: scale(1); } }
+.slam { animation: slam 0.4s cubic-bezier(0.2, 0, 0, 1) both; }
+@media (prefers-reduced-motion: reduce) { .slam { animation: none; } }
+</style>
+</helmet>
+<a href="S30-Battle.dc.html" aria-label="Stage 3-7, your team versus the enemy team. Tap to fight" style="position: relative; display: block; width: 800px; height: 360px; overflow: hidden; background: #0B1020; color: #F4F6FF; text-decoration: none; font-family: Rubik, system-ui, sans-serif">
+  <svg width="800" height="360" viewBox="0 0 800 360" aria-hidden="true" style="position: absolute; inset: 0">
+    <defs>
+      <linearGradient id="vl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3B1A8C"></stop><stop offset="1" stop-color="#1E1A52"></stop></linearGradient>
+      <linearGradient id="vr" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7A1E10"></stop><stop offset="1" stop-color="#2A0D1C"></stop></linearGradient>
+    </defs>
+    <path d="M0 0 H450 L350 360 H0 Z" fill="url(#vl)"></path>
+    <path d="M450 0 H800 V360 H350 Z" fill="url(#vr)"></path>
+    <path d="M446 0 L454 0 L354 360 L346 360 Z" fill="#FFC83D"></path>
+  </svg>
+
+  <span style="position: absolute; left: 20px; top: 96px; display: block; width: 100px; opacity: 0.85"><dc-import name="ShapeFighter" seed="2101" px="{{ 100 }}" force-element="Water" force-class="Guardian" force-rarity="Rare" hint-size="100px,110px"></dc-import></span>
+  <span style="position: absolute; left: 196px; top: 96px; display: block; width: 100px; opacity: 0.85"><dc-import name="ShapeFighter" seed="2203" px="{{ 100 }}" force-element="Light" force-class="Mystic" force-rarity="Legendary" hint-size="100px,110px"></dc-import></span>
+  <span style="position: absolute; left: 82px; top: 126px; display: block; width: 160px"><dc-import name="ShapeFighter" seed="2012" px="{{ 160 }}" pose="attack" force-element="Fire" force-class="Blitz" force-rarity="Epic" hint-size="160px,176px"></dc-import></span>
+
+  <span style="position: absolute; left: 680px; top: 96px; display: block; width: 100px; opacity: 0.85"><dc-import name="ShapeFighter" seed="2308" px="{{ 100 }}" flip="{{ true }}" force-element="Shadow" force-class="Mystic" force-rarity="Rare" hint-size="100px,110px"></dc-import></span>
+  <span style="position: absolute; left: 504px; top: 96px; display: block; width: 100px; opacity: 0.85"><dc-import name="ShapeFighter" seed="2307" px="{{ 100 }}" flip="{{ true }}" force-element="Earth" force-class="Guardian" force-rarity="Common" hint-size="100px,110px"></dc-import></span>
+  <span style="position: absolute; left: 558px; top: 126px; display: block; width: 160px"><dc-import name="ShapeFighter" seed="2306" px="{{ 160 }}" pose="attack" flip="{{ true }}" force-element="Air" force-class="Striker" force-rarity="Rare" hint-size="160px,176px"></dc-import></span>
+
+  <span style="position: absolute; left: 24px; top: 16px; display: flex; flex-direction: column; gap: 2px">
+    <span style="font-size: 12px; font-weight: 700; letter-spacing: 2px; color: #C4B5FD">NOVA · TEAM POWER 6,820</span>
+    <dc-import name="ShapeFighter" seed="2012" mode="name" px="{{ 24 }}" force-element="Fire" force-class="Blitz" force-rarity="Epic" hint-size="100px,28px"></dc-import>
+  </span>
+  <span style="position: absolute; right: 24px; top: 16px; display: flex; flex-direction: column; align-items: flex-end; gap: 2px">
+    <span style="font-size: 12px; font-weight: 700; letter-spacing: 2px; color: #FFB48F">ENEMY · POWER 6,400</span>
+    <dc-import name="ShapeFighter" seed="2306" mode="name" px="{{ 24 }}" force-element="Air" force-class="Striker" force-rarity="Rare" hint-size="100px,28px"></dc-import>
+  </span>
+
+  <span class="slam" style="position: absolute; left: 340px; top: 120px; width: 120px; text-align: center; display: block; font-family: 'Russo One', Rubik, sans-serif; font-size: 72px; line-height: 80px; color: #FFFFFF; text-shadow: 0 4px 0 #7A4E00, 0 0 30px rgba(255,200,61,0.8)">VS</span>
+
+  <span style="position: absolute; left: 24px; right: 24px; bottom: 14px; height: 44px; box-sizing: border-box; padding: 0 14px; border-radius: 14px; background: rgba(11,16,32,0.8); display: flex; align-items: center; gap: 14px">
+    <span style="font-size: 13px; font-weight: 700; white-space: nowrap">Stage 3-7 · Ember Wastes</span>
+    <span style="flex: 1; font-size: 12px; color: #C9D2F2">Tip: keep moving. Burning Ground hurts Shapes that stand still.</span>
+    <span style="display: flex; align-items: center; gap: 8px">
+      <span role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ pct }}" aria-label="Loading battle" style="width: 120px; height: 8px; border-radius: 4px; background: #1A2347; overflow: hidden; display: block"><span style="display: block; width: {{ pctW }}; height: 100%; background: linear-gradient(90deg, #7C3AED, #06B6D4)"></span></span>
+      <span style="width: 92px; font-size: 12px; font-weight: 700; color: {{ readyColor }}">{{ readyText }}</span>
+    </span>
+  </span>
+</a>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":800,"height":360}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { pct: 20 }; }
+  componentDidMount() {
+    var self = this;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) { this.setState({ pct: 100 }); return; }
+    this._iv = setInterval(function () { var n = Math.min(100, self.state.pct + 10); self.setState({ pct: n }); if (n >= 100) clearInterval(self._iv); }, 120);
+  }
+  componentWillUnmount() { clearInterval(this._iv); }
+  renderVals() {
+    var p = this.state.pct;
+    return { pct: p, pctW: p + '%', readyText: p >= 100 ? 'Tap to fight' : 'Loading ' + p + '%', readyColor: p >= 100 ? '#5EEAD4' : '#A9B3D6' };
+  }
+}
+</script>
+</body>
+</html>

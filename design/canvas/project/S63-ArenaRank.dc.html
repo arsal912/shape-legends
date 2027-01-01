@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>S63 Arena rank change</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Russo+One&amp;family=Rubik:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#FFFFFF}a:hover{color:#FFFFFF}
+button{font-family:Rubik, system-ui, sans-serif}
+@keyframes pop { from { transform: scale(0.8); } to { transform: scale(1); } }
+.pop { animation: pop 0.35s cubic-bezier(0.2, 0, 0, 1) both; }
+@media (prefers-reduced-motion: reduce) { .pop { animation: none; } }
+</style>
+</helmet>
+<div style="position: relative; width: 800px; height: 360px; overflow: hidden; background: {{ bg }}; color: #F4F6FF; font-family: Rubik, system-ui, sans-serif">
+  <div style="position: absolute; right: 24px; top: 12px; display: flex; align-items: center; gap: 6px; padding: 3px 4px 3px 10px; border-radius: 999px; background: rgba(11,16,32,0.8); border: 1px dashed rgba(255,255,255,0.3)">
+    <span style="font-size: 11px; font-weight: 700; letter-spacing: 1px; color: #A9B3D6">PROTOTYPE</span>
+    <sc-for list="{{ variants }}" as="vr" hint-placeholder-count="3">
+      <button type="button" onClick="{{ vr.pick }}" aria-pressed="{{ vr.pressed }}" style="height: 28px; padding: 0 10px; border-radius: 999px; border: 0; background: {{ vr.bg }}; color: {{ vr.fg }}; font-size: 12px; font-weight: 700">{{ vr.label }}</button>
+    </sc-for>
+  </div>
+
+  <div role="dialog" aria-label="{{ title }}" style="position: absolute; left: 0; right: 0; top: 24px; display: flex; flex-direction: column; align-items: center; gap: 10px">
+    <h1 class="pop" style="margin: 0; font-family: 'Russo One', Rubik, sans-serif; font-weight: 400; font-size: 36px; line-height: 40px; color: {{ titleColor }}">{{ title }}</h1>
+    <div style="display: flex; align-items: center; gap: 24px">
+      <span style="display: flex; flex-direction: column; align-items: center; gap: 4px; opacity: 0.6">
+        <svg width="70" height="76" viewBox="0 0 96 104" aria-hidden="true"><path d="M48 4 L88 18 V52 C88 76 70 92 48 100 C26 92 8 76 8 52 V18 Z" fill="{{ from.fill }}" stroke="{{ from.stroke }}" stroke-width="3"></path><path d="M48 30 L54 44 L69 45 L57 55 L61 70 L48 62 L35 70 L39 55 L27 45 L42 44 Z" fill="{{ from.stroke }}"></path></svg>
+        <span style="font-size: 14px; font-weight: 700">{{ from.name }}</span>
+      </span>
+      <svg width="40" height="20" viewBox="0 0 40 20" aria-hidden="true"><path d="M0 10 H32 M24 3 L33 10 L24 17" fill="none" stroke="{{ titleColor }}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+      <span class="pop" style="display: flex; flex-direction: column; align-items: center; gap: 4px">
+        <svg width="92" height="100" viewBox="0 0 96 104" aria-hidden="true"><path d="M48 4 L88 18 V52 C88 76 70 92 48 100 C26 92 8 76 8 52 V18 Z" fill="{{ to.fill }}" stroke="{{ to.stroke }}" stroke-width="3"></path><path d="M48 30 L54 44 L69 45 L57 55 L61 70 L48 62 L35 70 L39 55 L27 45 L42 44 Z" fill="{{ to.stroke }}"></path></svg>
+        <span style="font-family: 'Russo One', Rubik, sans-serif; font-size: 20px">{{ to.name }}</span>
+      </span>
+    </div>
+    <span style="font-size: 14px; color: #C9D2F2">{{ sub }}</span>
+    <a href="S62-Arena.dc.html" style="width: 220px; height: 44px; border-radius: 14px; background: linear-gradient(180deg, #7C3AED 0%, #4F46E5 100%); color: #FFFFFF; text-decoration: none; font-size: 15px; font-weight: 700; display: flex; align-items: center; justify-content: center">Continue</a>
+  </div>
+
+  <ol aria-label="Arena tiers" style="position: absolute; left: 24px; right: 24px; bottom: 10px; margin: 0; padding: 0; list-style: none; display: flex; justify-content: center; gap: 6px">
+    <sc-for list="{{ tiers }}" as="t" hint-placeholder-count="7">
+      <li style="height: 24px; padding: 0 9px; border-radius: 999px; border: 1px solid {{ t.bd }}; background: {{ t.bg }}; color: {{ t.fg }}; font-size: 11px; font-weight: 700; display: flex; align-items: center">{{ t.name }}</li>
+    </sc-for>
+  </ol>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":800,"height":360}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { v: 'up' }; }
+  renderVals() {
+    var self = this;
+    var v = this.state.v;
+    var SILVER = { fill: '#94A3B8', stroke: '#E2E8F0' };
+    var PRISM = { fill: '#7C3AED', stroke: '#FFD84D' };
+    var D = {
+      up: { title: 'PROMOTED!', color: '#FFC83D', from: [SILVER, 'Silver II'], to: [SILVER, 'Silver I'], sub: 'Reward: 50 Gems, sent to your Inbox.', bg: 'radial-gradient(circle at 400px 160px, #3A2A08 0%, #070A16 70%)', cur: 'Silver' },
+      down: { title: 'RANK DOWN', color: '#FCA5A5', from: [SILVER, 'Silver II'], to: [SILVER, 'Silver III'], sub: 'Win 2 fights to climb back. You never drop below Bronze III.', bg: 'radial-gradient(circle at 400px 160px, #2A1216 0%, #070A16 70%)', cur: 'Silver' },
+      legend: { title: 'LEGEND 13', color: '#FF9BE0', from: [PRISM, 'Legend 12'], to: [PRISM, 'Legend 13'], sub: 'Legend ranks never end. Every 100 rating adds one.', bg: 'radial-gradient(circle at 400px 160px, #2E1A5A 0%, #070A16 70%)', cur: 'Legend' }
+    };
+    var d = D[v];
+    var TIERS = ['Bronze', 'Silver', 'Gold', 'Platinum', 'Diamond', 'Master', 'Legend 1, 2, 3 …'];
+    return {
+      bg: d.bg, title: d.title, titleColor: d.color, sub: d.sub,
+      from: { fill: d.from[0].fill, stroke: d.from[0].stroke, name: d.from[1] },
+      to: { fill: d.to[0].fill, stroke: d.to[0].stroke, name: d.to[1] },
+      variants: [['up', 'Promoted'], ['down', 'Demoted'], ['legend', 'Legend']].map(function (x) { var on = v === x[0]; return { label: x[1], pressed: on ? 'true' : 'false', bg: on ? '#8B5CF6' : '#1A2347', fg: on ? '#FFFFFF' : '#C9D2F2', pick: function () { self.setState({ v: x[0] }); } }; }),
+      tiers: TIERS.map(function (t) { var on = t.indexOf(d.cur) === 0; return { name: t, bd: on ? d.color : 'rgba(255,255,255,0.14)', bg: on ? '#1A2347' : '#0E1430', fg: on ? '#FFFFFF' : '#A9B3D6' }; })
+    };
+  }
+}
+</script>
+</body>
+</html>

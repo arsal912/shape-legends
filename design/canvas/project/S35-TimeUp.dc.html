@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>S35 Time up result</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Russo+One&amp;family=Rubik:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#FFFFFF}a:hover{color:#FFFFFF}
+button{font-family:Rubik, system-ui, sans-serif}
+</style>
+</helmet>
+<div style="position: relative; width: 800px; height: 360px; overflow: hidden; background: radial-gradient(ellipse 380px 200px at 400px 160px, #1E1A52 0%, #0B1020 100%); color: #F4F6FF; font-family: Rubik, system-ui, sans-serif">
+  <div style="position: absolute; right: 24px; top: 14px; display: flex; align-items: center; gap: 6px; padding: 3px 4px 3px 10px; border-radius: 999px; background: rgba(11,16,32,0.8); border: 1px dashed rgba(255,255,255,0.3)">
+    <span style="font-size: 11px; font-weight: 700; letter-spacing: 1px; color: #A9B3D6">PROTOTYPE</span>
+    <sc-for list="{{ variants }}" as="vr" hint-placeholder-count="2">
+      <button type="button" onClick="{{ vr.pick }}" aria-pressed="{{ vr.pressed }}" style="height: 28px; padding: 0 12px; border-radius: 999px; border: 0; background: {{ vr.bg }}; color: {{ vr.fg }}; font-size: 12px; font-weight: 700">{{ vr.label }}</button>
+    </sc-for>
+  </div>
+
+  <div style="position: absolute; left: 0; right: 0; top: 24px; display: flex; flex-direction: column; align-items: center; gap: 4px">
+    <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#FFC83D" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13" r="8"></circle><path d="M12 9 V13 L15 15 M9 2 H15"></path></svg>
+    <h1 style="margin: 0; font-family: 'Russo One', Rubik, sans-serif; font-weight: 400; font-size: 40px; line-height: 44px">TIME UP</h1>
+    <p style="margin: 0; font-size: 13px; color: #A9B3D6">When the timer runs out, the team with more total HP wins.</p>
+  </div>
+
+  <div style="position: absolute; left: 60px; right: 60px; top: 134px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px">
+    <sc-for list="{{ sides }}" as="sd" hint-placeholder-count="2">
+      <div style="display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; border-radius: 16px; background: rgba(18,25,51,0.9); border: 2px solid {{ sd.border }}">
+        <div style="display: flex; align-items: center; justify-content: space-between">
+          <span style="font-size: 13px; font-weight: 700; letter-spacing: 1px; color: {{ sd.labelColor }}">{{ sd.label }}</span>
+          <span style="font-family: 'Russo One', Rubik, sans-serif; font-size: 26px; color: {{ sd.pctColor }}; font-variant-numeric: tabular-nums">{{ sd.pct }}</span>
+        </div>
+        <div style="height: 14px; border-radius: 7px; background: #1A2347; overflow: hidden"><div style="width: {{ sd.pct }}; height: 100%; background: {{ sd.bar }}"></div></div>
+        <div style="display: flex; gap: 6px">
+          <sc-for list="{{ sd.team }}" as="m" hint-placeholder-count="3">
+            <span style="width: 40px; height: 40px; border-radius: 999px; border: 2px solid {{ m.color }}; background: #1A2347; overflow: hidden; display: flex; justify-content: center; opacity: {{ m.op }}"><dc-import name="ShapeFighter" seed="{{ m.seed }}" px="{{ 46 }}" flip="{{ sd.flip }}" force-element="{{ m.fe }}" force-class="{{ m.fc }}" force-rarity="{{ m.fr }}" hint-size="46px,51px"></dc-import></span>
+          </sc-for>
+        </div>
+      </div>
+    </sc-for>
+  </div>
+
+  <div role="status" style="position: absolute; left: 0; right: 0; top: 274px; text-align: center; font-size: 15px; font-weight: 700; color: {{ resultColor }}">{{ resultText }}</div>
+
+  <div style="position: absolute; left: 0; right: 0; top: 302px; display: flex; justify-content: center; gap: 10px">
+    <sc-if value="{{ lost }}" hint-placeholder-val="{{ true }}">
+      <a href="S10-Home.dc.html" style="width: 140px; height: 44px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.16); background: #1A2347; color: #F4F6FF; text-decoration: none; font-size: 14px; font-weight: 600; display: flex; align-items: center; justify-content: center">Home</a>
+      <a href="S34-Defeat.dc.html" style="width: 140px; height: 44px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.16); background: #1A2347; color: #F4F6FF; text-decoration: none; font-size: 14px; font-weight: 600; display: flex; align-items: center; justify-content: center">See tips</a>
+      <a href="S24-Versus.dc.html" style="width: 180px; height: 44px; border-radius: 14px; background: linear-gradient(180deg, #7C3AED 0%, #4F46E5 100%); color: #FFFFFF; text-decoration: none; font-family: 'Russo One', Rubik, sans-serif; font-size: 18px; letter-spacing: 2px; display: flex; align-items: center; justify-content: center">RETRY</a>
+    </sc-if>
+    <sc-if value="{{ won }}" hint-placeholder-val="{{ false }}">
+      <a href="S33-Victory.dc.html" style="width: 240px; height: 44px; border-radius: 14px; background: linear-gradient(180deg, #7C3AED 0%, #4F46E5 100%); color: #FFFFFF; text-decoration: none; font-family: 'Russo One', Rubik, sans-serif; font-size: 18px; letter-spacing: 2px; display: flex; align-items: center; justify-content: center">CONTINUE</a>
+    </sc-if>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":800,"height":360}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { v: 'lost' }; }
+  renderVals() {
+    var self = this;
+    var lost = this.state.v === 'lost';
+    var mine = lost ? 54 : 63, theirs = lost ? 61 : 47;
+    var MY = [
+      { seed: 2012, fe: 'Fire', fc: 'Blitz', fr: 'Epic', color: '#FF5A36', op: '1' },
+      { seed: 2101, fe: 'Water', fc: 'Guardian', fr: 'Rare', color: '#2F8BFF', op: '1' },
+      { seed: 2203, fe: 'Light', fc: 'Mystic', fr: 'Legendary', color: '#FFD84D', op: '0.45' }
+    ];
+    var THEM = [
+      { seed: 2306, fe: 'Air', fc: 'Striker', fr: 'Rare', color: '#5EEAD4', op: '1' },
+      { seed: 2307, fe: 'Earth', fc: 'Guardian', fr: 'Common', color: '#C98B3A', op: '0.45' },
+      { seed: 2308, fe: 'Shadow', fc: 'Mystic', fr: 'Rare', color: '#B04BFF', op: '1' }
+    ];
+    var winBar = 'linear-gradient(180deg, #4ADE80 0%, #16A34A 100%)', loseBar = 'linear-gradient(180deg, #F87171 0%, #DC2626 100%)';
+    return {
+      lost: lost, won: !lost,
+      variants: [['lost', 'Lost'], ['won', 'Won']].map(function (x) { var on = self.state.v === x[0]; return { label: x[1], pressed: on ? 'true' : 'false', bg: on ? '#8B5CF6' : '#1A2347', fg: on ? '#FFFFFF' : '#C9D2F2', pick: function () { self.setState({ v: x[0] }); } }; }),
+      sides: [
+        { label: 'YOUR TEAM', labelColor: '#C4B5FD', pct: mine + '%', pctColor: mine > theirs ? '#4ADE80' : '#FCA5A5', bar: mine > theirs ? winBar : loseBar, border: mine > theirs ? 'rgba(74,222,128,0.6)' : 'rgba(255,255,255,0.08)', team: MY, flip: false },
+        { label: 'ENEMY TEAM', labelColor: '#FFB48F', pct: theirs + '%', pctColor: theirs > mine ? '#4ADE80' : '#FCA5A5', bar: theirs > mine ? winBar : loseBar, border: theirs > mine ? 'rgba(74,222,128,0.6)' : 'rgba(255,255,255,0.08)', team: THEM, flip: true }
+      ],
+      resultText: lost ? 'Enemy wins on HP · ' + mine + '% vs ' + theirs + '%' : 'You win on HP · ' + mine + '% vs ' + theirs + '%',
+      resultColor: lost ? '#FCA5A5' : '#4ADE80'
+    };
+  }
+}
+</script>
+</body>
+</html>

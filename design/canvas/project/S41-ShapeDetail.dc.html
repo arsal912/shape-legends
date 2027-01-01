@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>S41 Shape detail</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Russo+One&amp;family=Rubik:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#FFFFFF}a:hover{color:#FFFFFF}
+button{font-family:Rubik, system-ui, sans-serif}
+</style>
+</helmet>
+<div style="position: relative; width: 800px; height: 360px; overflow: hidden; background: radial-gradient(ellipse 260px 240px at 160px 200px, #3A1A3A 0%, rgba(11,16,32,0) 100%), #0B1020; color: #F4F6FF; font-family: Rubik, system-ui, sans-serif">
+  <svg width="800" height="360" viewBox="0 0 800 360" aria-hidden="true" style="position: absolute; inset: 0">
+    <ellipse cx="160" cy="246" rx="110" ry="18" fill="#121933"></ellipse>
+    <ellipse cx="160" cy="242" rx="110" ry="18" fill="none" stroke="#A855F7" stroke-opacity="0.6" stroke-width="2"></ellipse>
+  </svg>
+
+  <header style="position: absolute; left: 24px; right: 24px; top: 10px; height: 44px; display: flex; align-items: center; gap: 8px">
+    <a href="S40-Collection.dc.html" aria-label="Back to collection" style="width: 44px; height: 44px; flex-shrink: 0; border-radius: 14px; border: 1px solid rgba(255,255,255,0.14); background: rgba(18,25,51,0.85); display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F4F6FF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 L8 12 L15 19"></path></svg></a>
+    <span style="font-size: 12px; font-weight: 700; letter-spacing: 2px; color: #A9B3D6; margin-left: 4px">3 OF 16</span>
+    <span style="margin-left: auto; display: flex; gap: 8px">
+      <sc-for list="{{ tools }}" as="t" hint-placeholder-count="4">
+        <button type="button" onClick="{{ t.go }}" aria-label="{{ t.aria }}" aria-pressed="{{ t.pressed }}" style="width: 44px; height: 44px; border-radius: 14px; border: 1px solid {{ t.bd }}; background: {{ t.bg }}; display: flex; align-items: center; justify-content: center">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{ t.stroke }}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ t.icon }}"></path></svg>
+        </button>
+      </sc-for>
+      <a href="S48-Recycle.dc.html" aria-label="Recycle this Shape" style="width: 44px; height: 44px; border-radius: 14px; border: 1px solid rgba(240,171,252,0.5); background: #2A0F33; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F5D0FE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7 H20 M9 7 V4 H15 V7 M6 7 L7 20 H17 L18 7"></path></svg></a>
+    </span>
+  </header>
+
+  <button type="button" onClick="{{ cheer }}" aria-label="Tap to play the victory pose" style="position: absolute; left: 70px; top: 60px; width: 180px; padding: 0; border: 0; background: none; cursor: pointer">
+    <dc-import name="ShapeFighter" seed="2012" px="{{ 180 }}" mode="card" pose="{{ pose }}" animate="{{ true }}" force-element="Fire" force-class="Blitz" force-rarity="Epic" hint-size="180px,240px"></dc-import>
+  </button>
+
+  <div style="position: absolute; left: 316px; top: 62px; width: 460px; display: flex; flex-direction: column; gap: 8px">
+    <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap">
+      <span style="height: 26px; padding: 0 9px; border-radius: 999px; background: #FF5A36; color: #2A0D1C; font-size: 12px; font-weight: 700; display: flex; align-items: center">Fire</span>
+      <span style="height: 26px; padding: 0 9px; border-radius: 999px; background: #1A2347; border: 1px solid rgba(255,255,255,0.16); font-size: 12px; font-weight: 600; display: flex; align-items: center">Blitz</span>
+      <span style="height: 26px; padding: 0 9px; border-radius: 999px; background: #2E1A4A; border: 1px solid #A855F7; color: #D4A5FF; font-size: 12px; font-weight: 700; display: flex; align-items: center">Epic</span>
+      <span style="display: flex; gap: 1px" role="img" aria-label="2 of 5 stars">
+        <sc-for list="{{ stars }}" as="s" hint-placeholder-count="5">
+          <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L14.9 8.6 L22 9.3 L16.6 14 L18.2 21 L12 17.3 L5.8 21 L7.4 14 L2 9.3 L9.1 8.6 Z" fill="{{ s.fill }}" stroke="#7A4E00" stroke-width="1.2"></path></svg>
+        </sc-for>
+      </span>
+      <span style="font-size: 12px; font-weight: 700; color: #5EEAD4; margin-left: 4px">Lv 24 / 40</span>
+      <span style="margin-left: auto; display: flex; align-items: center; gap: 4px; font-size: 14px; font-weight: 700; color: #FFE7A3; font-variant-numeric: tabular-nums"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 L5 14 H11 L10 22 L18 10 H12 Z" fill="#FFC83D"></path></svg>2,340</span>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px">
+      <sc-for list="{{ stats }}" as="st" hint-placeholder-count="6">
+        <div style="height: 40px; box-sizing: border-box; padding: 0 10px; border-radius: 10px; background: #121933; border: 1px solid rgba(255,255,255,0.08); display: flex; align-items: center; justify-content: space-between">
+          <span style="font-size: 12px; color: #A9B3D6">{{ st.k }}</span>
+          <span style="font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums">{{ st.v }}</span>
+        </div>
+      </sc-for>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px">
+      <sc-for list="{{ skills }}" as="sk" hint-placeholder-count="4">
+        <a href="S44-Skills.dc.html" aria-label="{{ sk.aria }}" style="height: 62px; box-sizing: border-box; padding: 6px 8px; border-radius: 12px; background: #121933; border: 1px solid {{ sk.bd }}; color: #F4F6FF; text-decoration: none; display: flex; flex-direction: column; gap: 2px">
+          <span style="display: flex; align-items: center; justify-content: space-between">
+            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ sk.icon }}" fill="{{ sk.color }}"></path></svg>
+            <span style="font-size: 11px; font-weight: 700; color: #A9B3D6">Lv {{ sk.lv }}</span>
+          </span>
+          <span style="font-size: 12px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ sk.name }}</span>
+          <span style="font-size: 11px; color: #A9B3D6">{{ sk.kind }}</span>
+        </a>
+      </sc-for>
+    </div>
+
+    <div style="font-size: 12px; font-style: italic; color: #C9D2F2">"Born in a forge that never cools, it strikes before the sparks land."</div>
+
+    <div style="display: flex; gap: 8px">
+      <a href="S42-ShapeLevelUp.dc.html" style="flex: 1.3; height: 44px; border-radius: 14px; background: linear-gradient(180deg, #7C3AED 0%, #4F46E5 100%); color: #FFFFFF; text-decoration: none; font-size: 14px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 6px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19 V5 M6 11 L12 5 L18 11"></path></svg>Level up</a>
+      <a href="S43-Ascend.dc.html" style="flex: 1; height: 44px; border-radius: 14px; border: 1px solid rgba(255,200,61,0.6); background: #2A1F05; color: #FFE7A3; text-decoration: none; font-size: 14px; font-weight: 700; display: flex; align-items: center; justify-content: center">Ascend</a>
+      <a href="S45-Skins.dc.html" style="flex: 1; height: 44px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.16); background: #1A2347; color: #F4F6FF; text-decoration: none; font-size: 14px; font-weight: 600; display: flex; align-items: center; justify-content: center">Skins</a>
+      <a href="S47-Compare.dc.html" style="flex: 1; height: 44px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.16); background: #1A2347; color: #F4F6FF; text-decoration: none; font-size: 14px; font-weight: 600; display: flex; align-items: center; justify-content: center">Compare</a>
+    </div>
+  </div>
+
+  <sc-if value="{{ hasToast }}" hint-placeholder-val="{{ false }}">
+    <div role="status" style="position: absolute; left: 50%; top: 14px; transform: translateX(-50%); max-width: 360px; padding: 8px 14px; border-radius: 12px; background: #1A2347; border: 1px solid rgba(94,234,212,0.5); font-size: 13px; color: #F4F6FF; text-align: center">{{ toast }}</div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":800,"height":360}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { toast: '', locked: false, pose: 'idle' }; }
+  componentWillUnmount() { clearTimeout(this._t); clearTimeout(this._p); }
+  renderVals() {
+    var self = this;
+    var say = function (msg) { clearTimeout(self._t); self.setState({ toast: msg }); self._t = setTimeout(function () { self.setState({ toast: '' }); }, 1800); };
+    var lk = this.state.locked;
+    return {
+      pose: this.state.pose,
+      cheer: function () { clearTimeout(self._p); self.setState({ pose: 'victory' }); self._p = setTimeout(function () { self.setState({ pose: 'idle' }); }, 1200); },
+      hasToast: !!this.state.toast, toast: this.state.toast,
+      tools: [
+        { aria: 'Previous Shape', pressed: 'false', bd: 'rgba(255,255,255,0.14)', bg: 'rgba(18,25,51,0.85)', stroke: '#F4F6FF', icon: 'M15 5 L8 12 L15 19', go: function () { say('Shows the previous Shape in your sorted list.'); } },
+        { aria: 'Next Shape', pressed: 'false', bd: 'rgba(255,255,255,0.14)', bg: 'rgba(18,25,51,0.85)', stroke: '#F4F6FF', icon: 'M9 5 L16 12 L9 19', go: function () { say('Shows the next Shape in your sorted list.'); } },
+        { aria: lk ? 'Unlock Shape' : 'Lock Shape so it cannot be recycled', pressed: lk ? 'true' : 'false', bd: lk ? '#FFC83D' : 'rgba(255,255,255,0.14)', bg: lk ? '#2A1F05' : 'rgba(18,25,51,0.85)', stroke: lk ? '#FFC83D' : '#F4F6FF', icon: lk ? 'M7 11 H17 V21 H7 Z M9 11 V8 A3 3 0 0 1 15 8 V11' : 'M7 11 H17 V21 H7 Z M9 11 V8 A3 3 0 0 1 14.6 6.5', go: function () { var n = !self.state.locked; self.setState({ locked: n }); say(n ? 'Locked. This Shape cannot be recycled or fused.' : 'Unlocked.'); } },
+        { aria: 'Set as profile avatar', pressed: 'false', bd: 'rgba(255,255,255,0.14)', bg: 'rgba(18,25,51,0.85)', stroke: '#F4F6FF', icon: 'M8 8 A4 4 0 1 0 16 8 A4 4 0 1 0 8 8 M4 21 A8 8 0 0 1 20 21', go: function () { say('Set as your profile avatar.'); } }
+      ],
+      stars: [1, 2, 3, 4, 5].map(function (i) { return { fill: i <= 2 ? '#FFC83D' : 'rgba(255,255,255,0.16)' }; }),
+      stats: [
+        { k: 'HP', v: '3,920' }, { k: 'ATK', v: '612' }, { k: 'DEF', v: '288' },
+        { k: 'SPD', v: '134' }, { k: 'CRIT', v: '12%' }, { k: 'Energy', v: '1.10×' }
+      ],
+      skills: [
+        { name: 'Flame Dash', kind: 'Skill 1', lv: 3, color: '#FF8A4C', bd: 'rgba(255,255,255,0.08)', icon: 'M3 13 L13 13 L10 20 L21 9 L11 9 L14 3 Z', aria: 'Skill 1, Flame Dash, level 3' },
+        { name: 'Burst', kind: 'Skill 2', lv: 2, color: '#FF8A4C', bd: 'rgba(255,255,255,0.08)', icon: 'M12 2 L14 9 L21 7 L16 12 L21 17 L14 15 L12 22 L10 15 L3 17 L8 12 L3 7 L10 9 Z', aria: 'Skill 2, Burst, level 2' },
+        { name: 'Ember Overdrive', kind: 'Ultimate', lv: 2, color: '#22D3EE', bd: 'rgba(34,211,238,0.4)', icon: 'M12 1 L14.6 8.4 L22 9.2 L16.4 14 L18.2 21.6 L12 17.6 L5.8 21.6 L7.6 14 L2 9.2 L9.4 8.4 Z', aria: 'Ultimate, Ember Overdrive, level 2' },
+        { name: 'Kindle', kind: 'Passive', lv: 1, color: '#FFC83D', bd: 'rgba(255,255,255,0.08)', icon: 'M12 2 C13 6 18 8.5 18 14 A6 6 0 0 1 6 14 C6 10.5 8.5 9 9 6 C10 8 11 8.6 12 9 C12.3 6.5 11.2 4.4 12 2 Z', aria: 'Passive, Kindle, level 1' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

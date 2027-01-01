@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>S55 Odds and rules</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Russo+One&amp;family=Rubik:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#FFFFFF}a:hover{color:#FFFFFF}
+button{font-family:Rubik, system-ui, sans-serif}
+</style>
+</helmet>
+<div style="position: relative; width: 800px; height: 360px; overflow: hidden; background: #070A16; color: #F4F6FF; font-family: Rubik, system-ui, sans-serif">
+  <div role="dialog" aria-label="Odds and rules" style="position: absolute; left: 70px; top: 18px; width: 660px; height: 324px; box-sizing: border-box; padding: 16px 20px; border-radius: 22px; background: #121933; border: 1px solid rgba(255,255,255,0.12); display: flex; flex-direction: column; gap: 12px">
+    <div style="display: flex; align-items: center; gap: 12px">
+      <h1 style="margin: 0; font-family: 'Russo One', Rubik, sans-serif; font-weight: 400; font-size: 22px">Odds and rules</h1>
+      <div role="tablist" aria-label="Odds" style="display: flex; gap: 4px; padding: 3px; border-radius: 12px; background: #0B1020">
+        <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="2">
+          <button type="button" role="tab" aria-selected="{{ t.sel }}" onClick="{{ t.pick }}" style="height: 34px; padding: 0 16px; border-radius: 10px; border: 0; background: {{ t.bg }}; color: {{ t.fg }}; font-size: 13px; font-weight: 700">{{ t.label }}</button>
+        </sc-for>
+      </div>
+      <a href="S51-Forge.dc.html" aria-label="Close" style="margin-left: auto; width: 44px; height: 44px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.14); background: #1A2347; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F4F6FF" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6 L18 18 M18 6 L6 18"></path></svg></a>
+    </div>
+
+    <sc-if value="{{ forge }}" hint-placeholder-val="{{ true }}">
+      <div style="display: grid; grid-template-columns: 330px minmax(0, 1fr); gap: 20px">
+        <table style="border-collapse: collapse; font-size: 13px">
+          <caption style="text-align: left; font-size: 12px; font-weight: 600; letter-spacing: 2px; color: #8C96BE; padding-bottom: 6px">CHANCE PER FORGE</caption>
+          <tbody>
+            <sc-for list="{{ rates }}" as="r" hint-placeholder-count="5">
+              <tr style="height: 30px">
+                <th scope="row" style="text-align: left; font-weight: 700; color: {{ r.color }}; width: 90px">{{ r.name }}</th>
+                <td style="width: 170px"><span style="display: block; height: 8px; border-radius: 4px; background: #1A2347; overflow: hidden"><span style="display: block; width: {{ r.w }}; height: 100%; background: {{ r.color }}"></span></span></td>
+                <td style="text-align: right; font-weight: 700; font-variant-numeric: tabular-nums">{{ r.pct }}</td>
+              </tr>
+            </sc-for>
+          </tbody>
+        </table>
+        <ul style="margin: 0; padding: 0 0 0 16px; display: flex; flex-direction: column; gap: 8px; font-size: 13px; line-height: 18px; color: #C9D2F2">
+          <li>Legendary or better is guaranteed within 50 forges. The counter resets when you get one.</li>
+          <li>Forge ×10 costs 9 Cores and uses the same odds for each Shape.</li>
+          <li>The free daily forge uses the same odds and counts toward the guarantee.</li>
+          <li>Every forged Shape is generated fresh, so duplicates are practically impossible.</li>
+        </ul>
+      </div>
+    </sc-if>
+    <sc-if value="{{ fusion }}" hint-placeholder-val="{{ false }}">
+      <ul style="margin: 0; padding: 0 0 0 16px; display: flex; flex-direction: column; gap: 8px; font-size: 13px; line-height: 19px; color: #C9D2F2">
+        <li>Each trait (element, class, body, face, limbs, head, back, weapon, colours) comes from parent A or parent B with 45% each, and has a 10% chance to mutate into a new option.</li>
+        <li>The result's rarity is the higher of the two parents. If both parents share the same rarity, there is a 25% chance to go up one rarity.</li>
+        <li>Both parents are used up. Their levels are refunded as Essence. Locked and in-team Shapes can't be fused.</li>
+        <li>Fusion costs 5,000 Coins.</li>
+      </ul>
+    </sc-if>
+    <div style="margin-top: auto; font-size: 12px; color: #8C96BE">Rates are the same for every player. Forge Cores and Coins are only earned by playing. Nothing here can be bought with real money.</div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":800,"height":360}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { tab: 'forge' }; }
+  renderVals() {
+    var self = this;
+    var t = this.state.tab;
+    return {
+      forge: t === 'forge', fusion: t === 'fusion',
+      tabs: [['forge', 'Forge'], ['fusion', 'Fusion']].map(function (x) { var on = t === x[0]; return { label: x[1], sel: on ? 'true' : 'false', bg: on ? '#4F46E5' : 'transparent', fg: on ? '#FFFFFF' : '#C9D2F2', pick: function () { self.setState({ tab: x[0] }); } }; }),
+      rates: [
+        { name: 'Common', pct: '50%', w: '100%', color: '#C3CAD8' },
+        { name: 'Rare', pct: '30%', w: '60%', color: '#7DB2FF' },
+        { name: 'Epic', pct: '14%', w: '28%', color: '#D4A5FF' },
+        { name: 'Legendary', pct: '5%', w: '10%', color: '#FFC83D' },
+        { name: 'Mythic', pct: '1%', w: '2%', color: '#FF9BE0' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

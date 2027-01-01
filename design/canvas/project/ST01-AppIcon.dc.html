@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>App icon and adaptive layers</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Russo+One&amp;family=Rubik:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1200px; height: 600px; box-sizing: border-box; padding: 36px 40px; background: #0B1020; color: #F4F6FF; font-family: Rubik, system-ui, sans-serif; display: flex; gap: 40px">
+  <div style="display: flex; flex-direction: column; gap: 14px; width: 330px">
+    <h1 style="margin: 0; font-family: 'Russo One', Rubik, sans-serif; font-weight: 400; font-size: 28px">App icon</h1>
+    <div style="width: 300px; height: 300px; border-radius: 66px; overflow: hidden; box-shadow: 0 12px 36px rgba(0,0,0,0.5)">
+      <div style="width: 512px; height: 512px; transform: scale(0.5859); transform-origin: top left"><dc-import name="ST08-PlayIcon512" layer="full" hint-size="512px,512px"></dc-import></div>
+    </div>
+    <span style="font-size: 13px; line-height: 19px; color: #C9D2F2">Play Store icon: 512 × 512 PNG, square, no transparency. Google Play rounds the corners itself. The lead Shape in its victory pose on the brand gradient.</span>
+  </div>
+
+  <div style="flex: 1; display: flex; flex-direction: column; gap: 14px">
+    <h2 style="margin: 0; font-size: 18px; font-weight: 700">Adaptive icon layers (108 dp, keep art inside the 66 dp circle)</h2>
+    <div style="display: flex; gap: 20px">
+      <sc-for list="{{ layers }}" as="l" hint-placeholder-count="3">
+        <div style="display: flex; flex-direction: column; gap: 6px; align-items: center">
+          <div style="position: relative; width: 160px; height: 160px; border-radius: 12px; overflow: hidden; border: 1px solid rgba(255,255,255,0.14)">
+            <div style="width: 512px; height: 512px; transform: scale(0.3125); transform-origin: top left"><dc-import name="ST08-PlayIcon512" layer="{{ l.layer }}" hint-size="512px,512px"></dc-import></div>
+            <span aria-hidden="true" style="position: absolute; left: 31px; top: 31px; width: 98px; height: 98px; border-radius: 999px; border: 2px dashed #22D3EE; display: block"></span>
+          </div>
+          <span style="font-size: 13px; font-weight: 600">{{ l.name }}</span>
+          <span style="font-size: 11px; color: #A9B3D6">{{ l.file }}</span>
+        </div>
+      </sc-for>
+    </div>
+    <h2 style="margin: 8px 0 0; font-size: 18px; font-weight: 700">How launchers crop it</h2>
+    <div style="display: flex; gap: 24px; align-items: flex-end">
+      <sc-for list="{{ masks }}" as="m" hint-placeholder-count="4">
+        <div style="display: flex; flex-direction: column; gap: 6px; align-items: center">
+          <div style="width: {{ m.size }}; height: {{ m.size }}; border-radius: {{ m.radius }}; overflow: hidden">
+            <div style="width: 512px; height: 512px; transform: scale({{ m.scale }}); transform-origin: top left"><dc-import name="ST08-PlayIcon512" layer="full" hint-size="512px,512px"></dc-import></div>
+          </div>
+          <span style="font-size: 12px; color: #A9B3D6">{{ m.name }}</span>
+        </div>
+      </sc-for>
+    </div>
+    <span style="font-size: 12px; color: #A9B3D6">The face stays readable at 48 dp. The monochrome layer is what Android 13+ tints for themed icons.</span>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1200,"height":600}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      layers: [
+        { layer: 'foreground', name: 'Foreground', file: 'ic_launcher_foreground' },
+        { layer: 'background', name: 'Background', file: 'ic_launcher_background' },
+        { layer: 'monochrome', name: 'Monochrome', file: 'ic_launcher_monochrome' }
+      ],
+      masks: [
+        { name: 'Circle', size: '96px', radius: '999px', scale: 96 / 512 },
+        { name: 'Squircle', size: '96px', radius: '34px', scale: 96 / 512 },
+        { name: 'Rounded square', size: '96px', radius: '20px', scale: 96 / 512 },
+        { name: '48 dp', size: '48px', radius: '999px', scale: 48 / 512 }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

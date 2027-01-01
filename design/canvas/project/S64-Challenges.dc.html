@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>S64 Challenges</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Russo+One&amp;family=Rubik:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#FFFFFF}a:hover{color:#FFFFFF}
+</style>
+</helmet>
+<div style="position: relative; width: 800px; height: 360px; overflow: hidden; background: radial-gradient(ellipse 420px 200px at 400px 120px, #2A2008 0%, #0B1020 100%); color: #F4F6FF; font-family: Rubik, system-ui, sans-serif">
+  <header style="position: absolute; left: 24px; right: 24px; top: 10px; height: 44px; display: flex; align-items: center; gap: 12px">
+    <a href="S60-Modes.dc.html" aria-label="Back to modes" style="width: 44px; height: 44px; flex-shrink: 0; border-radius: 14px; border: 1px solid rgba(255,255,255,0.14); background: rgba(18,25,51,0.85); display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F4F6FF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 L8 12 L15 19"></path></svg></a>
+    <h1 style="margin: 0; font-family: 'Russo One', Rubik, sans-serif; font-weight: 400; font-size: 22px">Challenges</h1>
+    <span style="margin-left: auto; display: flex; gap: 8px">
+      <span style="height: 28px; padding: 0 10px; border-radius: 999px; background: #121933; border: 1px solid rgba(255,255,255,0.14); font-size: 12px; font-weight: 600; display: flex; align-items: center; font-variant-numeric: tabular-nums">Daily resets in 05:12:09</span>
+      <span style="height: 28px; padding: 0 10px; border-radius: 999px; background: #121933; border: 1px solid rgba(255,255,255,0.14); font-size: 12px; font-weight: 600; display: flex; align-items: center">Weekly in 3d 4h</span>
+    </span>
+  </header>
+
+  <div style="position: absolute; left: 24px; right: 24px; top: 64px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+    <sc-for list="{{ daily }}" as="c" hint-placeholder-count="3">
+      <div style="position: relative; height: 136px">
+        <sc-if value="{{ c.open }}" hint-placeholder-val="{{ true }}">
+          <a href="S65-ChallengeDetail.dc.html" aria-label="{{ c.aria }}" style="height: 136px; box-sizing: border-box; padding: 10px 12px; border-radius: 16px; background: #121933; border: 1px solid rgba(255,200,61,0.35); color: #F4F6FF; text-decoration: none; display: flex; flex-direction: column; gap: 6px">
+            <span style="font-size: 11px; font-weight: 700; letter-spacing: 2px; color: #FFE7A3">DAILY</span>
+            <span style="font-size: 15px; font-weight: 700">{{ c.name }}</span>
+            <span style="display: flex; gap: 4px; flex-wrap: wrap"><sc-for list="{{ c.mods }}" as="m" hint-placeholder-count="1"><span style="height: 22px; padding: 0 7px; border-radius: 999px; background: #2A1F05; color: #FFE7A3; font-size: 11px; font-weight: 700; display: flex; align-items: center">{{ m }}</span></sc-for></span>
+            <span style="margin-top: auto; display: flex; align-items: center; gap: 6px; font-size: 12px">
+              <span style="display: flex; gap: 1px" aria-label="{{ c.diffAria }}"><sc-for list="{{ c.diff }}" as="d" hint-placeholder-count="3"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 C13 6 18 8.5 18 14 A6 6 0 0 1 6 14 C6 10.5 8.5 9 9 6 C10 8 11 8.6 12 9 C12.3 6.5 11.2 4.4 12 2 Z" fill="{{ d.fill }}"></path></svg></sc-for></span>
+              <span style="margin-left: auto; font-weight: 700; color: #FFE7A3">{{ c.reward }}</span>
+            </span>
+          </a>
+        </sc-if>
+        <sc-if value="{{ c.done }}" hint-placeholder-val="{{ false }}">
+          <div aria-label="{{ c.aria }}" style="height: 136px; box-sizing: border-box; padding: 10px 12px; border-radius: 16px; background: #0E1430; border: 1px solid rgba(74,222,128,0.35); display: flex; flex-direction: column; gap: 6px; opacity: 0.75">
+            <span style="font-size: 11px; font-weight: 700; letter-spacing: 2px; color: #4ADE80">DAILY · DONE</span>
+            <span style="font-size: 15px; font-weight: 700">{{ c.name }}</span>
+            <span style="display: flex; gap: 4px"><sc-for list="{{ c.mods }}" as="m" hint-placeholder-count="1"><span style="height: 22px; padding: 0 7px; border-radius: 999px; background: #1A2347; color: #C9D2F2; font-size: 11px; font-weight: 700; display: flex; align-items: center">{{ m }}</span></sc-for></span>
+            <span style="margin-top: auto; display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: #4ADE80"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#4ADE80" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12 L10 17 L19 7"></path></svg>Reward claimed · {{ c.reward }}</span>
+          </div>
+        </sc-if>
+      </div>
+    </sc-for>
+  </div>
+
+  <div style="position: absolute; left: 24px; right: 24px; top: 212px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+    <sc-for list="{{ big }}" as="c" hint-placeholder-count="2">
+      <a href="S65-ChallengeDetail.dc.html" aria-label="{{ c.aria }}" style="height: 128px; box-sizing: border-box; padding: 10px 14px; border-radius: 16px; background: {{ c.bg }}; border: 1px solid {{ c.bd }}; color: #F4F6FF; text-decoration: none; display: flex; flex-direction: column; gap: 6px">
+        <span style="display: flex; align-items: center; justify-content: space-between"><span style="font-size: 11px; font-weight: 700; letter-spacing: 2px; color: {{ c.tagColor }}">{{ c.tag }}</span><span style="font-size: 12px; color: #A9B3D6">{{ c.ends }}</span></span>
+        <span style="font-size: 17px; font-weight: 700">{{ c.name }}</span>
+        <span style="display: flex; gap: 4px"><sc-for list="{{ c.mods }}" as="m" hint-placeholder-count="2"><span style="height: 22px; padding: 0 7px; border-radius: 999px; background: #0B1020; color: #F4F6FF; font-size: 11px; font-weight: 700; display: flex; align-items: center">{{ m }}</span></sc-for></span>
+        <span style="margin-top: auto; display: flex; align-items: center; gap: 8px; font-size: 12px">
+          <span style="flex: 1; height: 6px; border-radius: 3px; background: #0B1020; overflow: hidden; display: block"><span style="display: block; width: {{ c.pct }}; height: 100%; background: {{ c.tagColor }}"></span></span>
+          <span style="color: #C9D2F2">{{ c.progress }}</span>
+          <span style="font-weight: 700; color: #FFE7A3">{{ c.reward }}</span>
+        </span>
+      </a>
+    </sc-for>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":800,"height":360}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var flames = function (n) { return [1, 2, 3].map(function (i) { return { fill: i <= n ? '#FF8A4C' : 'rgba(255,255,255,0.18)' }; }); };
+    var D = [
+      { name: 'Glass Cannon Clash', mods: ['Glass Cannon'], diff: 1, reward: '600 Coins', done: true },
+      { name: 'Storm of Embers', mods: ['Elemental Storm · Fire', 'Burning Ground'], diff: 2, reward: '30 Gems', done: false },
+      { name: 'Silent Duel', mods: ['Silence'], diff: 2, reward: '1 Forge Core', done: false }
+    ];
+    return {
+      daily: D.map(function (c) { return { name: c.name, mods: c.mods, diff: flames(c.diff), diffAria: 'Difficulty ' + c.diff + ' of 3', reward: c.reward, open: !c.done, done: c.done, aria: 'Daily challenge ' + c.name + (c.done ? ', completed' : ', reward ' + c.reward) }; }),
+      big: [
+        { tag: 'WEEKLY', tagColor: '#A78BFA', ends: 'Ends in 3d 4h', name: 'Boss Rush Gauntlet', mods: ['Boss Rush', 'Iron Skin'], pct: '40%', progress: '2 / 5 bosses', reward: 'Epic chest', bg: 'linear-gradient(135deg, #2E1A5A 0%, #121933 70%)', bd: 'rgba(167,139,250,0.45)', aria: 'Weekly challenge Boss Rush Gauntlet, 2 of 5 bosses beaten' },
+        { tag: 'TRIAL · 3 DAYS', tagColor: '#5EEAD4', ends: 'Ends in 1d 6h', name: 'Tiny Titans Trial', mods: ['Tiny Titans', 'Low Gravity'], pct: '0%', progress: 'Best: none yet', reward: '80 Gems', bg: 'linear-gradient(135deg, #0E3A44 0%, #121933 70%)', bd: 'rgba(94,234,212,0.45)', aria: 'Rotating trial Tiny Titans Trial, not started' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>S82 Shop</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Russo+One&amp;family=Rubik:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#FFFFFF}a:hover{color:#FFFFFF}
+button{font-family:Rubik, system-ui, sans-serif}
+</style>
+</helmet>
+<div style="position: relative; width: 800px; height: 360px; overflow: hidden; background: radial-gradient(ellipse 420px 220px at 400px 160px, #1E1A52 0%, #0B1020 100%); color: #F4F6FF; font-family: Rubik, system-ui, sans-serif">
+  <header style="position: absolute; left: 24px; right: 24px; top: 10px; height: 44px; display: flex; align-items: center; gap: 12px">
+    <a href="S10-Home.dc.html" aria-label="Back to Home" style="width: 44px; height: 44px; flex-shrink: 0; border-radius: 14px; border: 1px solid rgba(255,255,255,0.14); background: rgba(18,25,51,0.85); display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F4F6FF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 L8 12 L15 19"></path></svg></a>
+    <h1 style="margin: 0; font-family: 'Russo One', Rubik, sans-serif; font-weight: 400; font-size: 22px">Shop</h1>
+    <span style="font-size: 12px; color: #A9B3D6">Earned currency only · no real money</span>
+    <a href="S84-Inventory.dc.html" style="height: 36px; padding: 0 12px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.16); background: #1A2347; color: #F4F6FF; text-decoration: none; font-size: 13px; font-weight: 600; display: flex; align-items: center">Inventory</a>
+    <span style="margin-left: auto; display: flex; gap: 8px">
+      <span style="display: flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border-radius: 999px; background: rgba(18,25,51,0.85); border: 1px solid rgba(255,255,255,0.12); font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12 A10 10 0 1 0 22 12 A10 10 0 1 0 2 12 Z" fill="#FFC83D" stroke="#B7791F" stroke-width="1.6"></path></svg>{{ coinsText }}</span>
+      <span style="display: flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border-radius: 999px; background: rgba(18,25,51,0.85); border: 1px solid rgba(255,255,255,0.12); font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4 H18 L22 9 L12 21 L2 9 Z" fill="#5EEAD4" stroke="#0F766E" stroke-width="1.6"></path></svg>{{ gems }}</span>
+    </span>
+  </header>
+
+  <a href="S83-ChestOpen.dc.html" aria-label="Free chest, ready to open" style="position: absolute; left: 24px; top: 64px; width: 180px; height: 284px; box-sizing: border-box; padding: 14px; border-radius: 18px; background: linear-gradient(180deg, #3A2A08 0%, #121933 70%); border: 2px solid #FFC83D; color: #F4F6FF; text-decoration: none; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center">
+    <span style="font-size: 12px; font-weight: 700; letter-spacing: 2px; color: #FFE7A3">FREE CHEST</span>
+    <svg width="110" height="110" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 10 H22 V21 H2 Z M4 4 H20 L22 10 H2 Z" fill="#FFC83D" stroke="#7A4E00" stroke-width="1"></path><path d="M10 10 H14 V15 H10 Z" fill="#7A4E00"></path></svg>
+    <span style="font-size: 13px; line-height: 18px; color: #C9D2F2">A new one every 4 hours.</span>
+    <span style="margin-top: auto; width: 100%; height: 44px; border-radius: 12px; background: linear-gradient(180deg, #FFD966 0%, #FFB82E 100%); color: #3A2600; font-size: 14px; font-weight: 700; display: flex; align-items: center; justify-content: center">Open now</span>
+  </a>
+
+  <section aria-label="Daily deals" style="position: absolute; left: 218px; top: 64px; width: 558px; display: flex; flex-direction: column; gap: 6px">
+    <span style="display: flex; justify-content: space-between; font-size: 12px"><span style="font-weight: 600; letter-spacing: 2px; color: #8C96BE">DAILY DEALS</span><span style="color: #A9B3D6; font-variant-numeric: tabular-nums">New deals in 05:12:09</span></span>
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+      <sc-for list="{{ deals }}" as="d" hint-placeholder-count="3">
+        <div style="position: relative; height: 136px; box-sizing: border-box; padding: 8px 10px; border-radius: 14px; background: #121933; border: 1px solid rgba(255,255,255,0.10); display: flex; flex-direction: column; align-items: center; gap: 4px; opacity: {{ d.op }}">
+          <svg width="44" height="44" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ d.icon }}" fill="{{ d.fill }}" stroke="{{ d.stroke }}" stroke-width="1.4" stroke-linejoin="round"></path></svg>
+          <span style="font-size: 14px; font-weight: 700">{{ d.label }}</span>
+          <span style="font-size: 11px; color: #4ADE80; font-weight: 700">{{ d.save }}</span>
+          <sc-if value="{{ d.available }}" hint-placeholder-val="{{ true }}">
+            <button type="button" onClick="{{ d.buy }}" style="margin-top: auto; width: 100%; height: 36px; border-radius: 10px; border: 1px solid rgba(94,234,212,0.5); background: #0E2A33; color: #F4F6FF; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 4px"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4 H18 L22 9 L12 21 L2 9 Z" fill="#5EEAD4"></path></svg>{{ d.price }}</button>
+          </sc-if>
+          <sc-if value="{{ d.sold }}" hint-placeholder-val="{{ false }}">
+            <span style="margin-top: auto; width: 100%; height: 36px; border-radius: 10px; background: #0B1020; color: #8C96BE; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center">Sold out</span>
+          </sc-if>
+        </div>
+      </sc-for>
+    </div>
+    <span style="font-size: 12px; font-weight: 600; letter-spacing: 2px; color: #8C96BE; margin-top: 4px">EXCHANGE &amp; UPGRADES</span>
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+      <button type="button" onClick="{{ exCoins }}" style="height: 66px; box-sizing: border-box; padding: 0 10px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.10); background: #121933; color: #F4F6FF; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; text-align: left"><span style="font-size: 13px; font-weight: 700">10,000 Coins</span><span style="font-size: 12px; color: #5EEAD4">for 100 Gems</span></button>
+      <a href="S85-Purchase.dc.html" style="height: 66px; box-sizing: border-box; padding: 0 10px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.10); background: #121933; color: #F4F6FF; text-decoration: none; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px"><span style="font-size: 13px; font-weight: 700">5 Forge Cores</span><span style="font-size: 12px; color: #5EEAD4">for 150 Gems</span></a>
+      <a href="S85-Purchase.dc.html" style="height: 66px; box-sizing: border-box; padding: 0 10px; border-radius: 14px; border: 1px solid rgba(239,68,68,0.5); background: #121933; color: #F4F6FF; text-decoration: none; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px"><span style="font-size: 13px; font-weight: 700">+10 Shape slots</span><span style="font-size: 12px; color: #FF8A8A">400 Gems · need more</span></a>
+    </div>
+  </section>
+
+  <sc-if value="{{ hasToast }}" hint-placeholder-val="{{ false }}">
+    <div role="status" style="position: absolute; left: 50%; top: 14px; transform: translateX(-50%); max-width: 380px; padding: 8px 14px; border-radius: 12px; background: #1A2347; border: 1px solid rgba(94,234,212,0.5); font-size: 13px; color: #F4F6FF; text-align: center">{{ toast }}</div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":800,"height":360}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { gems: 320, coins: 12480, sold: [], toast: '' }; }
+  componentWillUnmount() { clearTimeout(this._t); }
+  renderVals() {
+    var self = this;
+    var st = this.state;
+    var say = function (msg) { clearTimeout(self._t); self.setState({ toast: msg }); self._t = setTimeout(function () { self.setState({ toast: '' }); }, 1800); };
+    var D = [
+      { label: '3 Forge Cores', save: 'Save 40%', price: 54, icon: 'M12 2 L21 7 L21 17 L12 22 L3 17 L3 7 Z', fill: '#8B5CF6', stroke: '#4C1D95' },
+      { label: '5,000 Coins', save: 'Save 25%', price: 38, icon: 'M2 12 A10 10 0 1 0 22 12 A10 10 0 1 0 2 12 Z', fill: '#FFC83D', stroke: '#B7791F' },
+      { label: '200 Essence', save: 'Save 30%', price: 40, icon: 'M12 2 L19 12 L12 22 L5 12 Z', fill: '#F0ABFC', stroke: '#86198F' }
+    ];
+    return {
+      gems: st.gems, coinsText: st.coins.toLocaleString('en-US'),
+      deals: D.map(function (d, i) {
+        var sold = st.sold.indexOf(i) >= 0;
+        return { label: d.label, save: d.save, price: d.price, icon: d.icon, fill: d.fill, stroke: d.stroke, available: !sold, sold: sold, op: sold ? '0.55' : '1',
+          buy: function () { if (self.state.gems < d.price) { say('Not enough Gems.'); return; } self.setState({ gems: self.state.gems - d.price, sold: self.state.sold.concat([i]) }); say('Bought ' + d.label + '.'); } };
+      }),
+      exCoins: function () { if (self.state.gems < 100) { say('Not enough Gems.'); return; } self.setState({ gems: self.state.gems - 100, coins: self.state.coins + 10000 }); say('+10,000 Coins.'); },
+      hasToast: !!st.toast, toast: st.toast
+    };
+  }
+}
+</script>
+</body>
+</html>

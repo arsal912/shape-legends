@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>S07 Tutorial complete</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Russo+One&amp;family=Rubik:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#FFFFFF}a:hover{color:#FFFFFF}
+button{font-family:Rubik, system-ui, sans-serif}
+@keyframes bump { from { transform: scale(0.9); } to { transform: scale(1); } }
+.bump { animation: bump 0.35s cubic-bezier(0.2, 0, 0, 1) both; }
+@media (prefers-reduced-motion: reduce) { .bump { animation: none; } }
+</style>
+</helmet>
+<div style="position: relative; width: 800px; height: 360px; overflow: hidden; background: repeating-conic-gradient(from 0deg at 400px 120px, rgba(124,58,237,0.10) 0deg 10deg, rgba(11,16,32,0) 10deg 20deg), radial-gradient(ellipse 380px 220px at 400px 120px, #2A2166 0%, #0B1020 100%); color: #F4F6FF; font-family: Rubik, system-ui, sans-serif">
+  <div style="position: absolute; left: 0; right: 0; top: 22px; display: flex; flex-direction: column; align-items: center; gap: 4px">
+    <h1 style="margin: 0; font-family: 'Russo One', Rubik, sans-serif; font-weight: 400; font-size: 34px; line-height: 40px; color: #FFC83D; text-shadow: 0 3px 0 #7A4E00">YOU'RE READY!</h1>
+    <p style="margin: 0; font-size: 14px; color: #C9D2F2">Tutorial complete. Here is everything you need to start.</p>
+  </div>
+
+  <div style="position: absolute; left: 64px; top: 104px; width: 672px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px">
+    <sc-for list="{{ rewards }}" as="rw" hint-placeholder-count="3">
+      <div class="{{ bumpClass }}" style="position: relative; height: 144px; box-sizing: border-box; padding: 14px 10px; border-radius: 18px; background: #121933; border: 2px solid {{ tileBorder }}; box-shadow: {{ tileGlow }}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px">
+        <svg width="52" height="52" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ rw.icon }}" fill="{{ rw.fill }}" stroke="{{ rw.stroke }}" stroke-width="1.4" stroke-linejoin="round"></path><path d="{{ rw.detail }}" fill="{{ rw.stroke }}"></path></svg>
+        <span style="font-family: 'Russo One', Rubik, sans-serif; font-size: 22px; font-variant-numeric: tabular-nums">{{ rw.amount }}</span>
+        <span style="font-size: 12px; color: #A9B3D6">{{ rw.label }}</span>
+        <sc-if value="{{ claimed }}" hint-placeholder-val="{{ false }}">
+          <span style="position: absolute; top: 8px; right: 8px; width: 22px; height: 22px; border-radius: 999px; background: #22C55E; display: flex; align-items: center; justify-content: center"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#052E16" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12 L10 17 L19 7"></path></svg></span>
+        </sc-if>
+      </div>
+    </sc-for>
+    <div class="{{ bumpClass }}" style="position: relative; height: 144px; box-sizing: border-box; padding: 8px 10px; border-radius: 18px; background: #121933; border: 2px solid {{ tileBorder }}; box-shadow: {{ tileGlow }}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px">
+      <span style="display: flex; align-items: flex-end">
+        <dc-import name="ShapeFighter" seed="2401" px="{{ 66 }}" force-element="Water" force-class="Guardian" force-rarity="Epic" hint-size="66px,73px"></dc-import>
+        <dc-import name="ShapeFighter" seed="2402" px="{{ 66 }}" flip="{{ true }}" force-element="Air" force-class="Mystic" force-rarity="Epic" hint-size="66px,73px"></dc-import>
+      </span>
+      <span style="font-family: 'Russo One', Rubik, sans-serif; font-size: 18px">+2 Shapes</span>
+      <span style="font-size: 12px; color: #A9B3D6">joined your team</span>
+      <sc-if value="{{ claimed }}" hint-placeholder-val="{{ false }}">
+        <span style="position: absolute; top: 8px; right: 8px; width: 22px; height: 22px; border-radius: 999px; background: #22C55E; display: flex; align-items: center; justify-content: center"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#052E16" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12 L10 17 L19 7"></path></svg></span>
+      </sc-if>
+    </div>
+  </div>
+
+  <div style="position: absolute; left: 0; right: 0; top: 276px; display: flex; justify-content: center">
+    <sc-if value="{{ notClaimed }}" hint-placeholder-val="{{ true }}">
+      <button type="button" onClick="{{ claim }}" style="width: 280px; height: 52px; border: 0; border-radius: 16px; background: linear-gradient(180deg, #FFD966 0%, #FFB82E 100%); box-shadow: 0 8px 22px rgba(255,200,61,0.4); color: #3A2600; font-family: 'Russo One', Rubik, sans-serif; font-size: 18px; letter-spacing: 1px">CLAIM REWARDS</button>
+    </sc-if>
+    <sc-if value="{{ claimed }}" hint-placeholder-val="{{ false }}">
+      <a href="S10-Home.dc.html" style="width: 280px; height: 52px; border-radius: 16px; background: linear-gradient(180deg, #7C3AED 0%, #4F46E5 100%); box-shadow: 0 8px 22px rgba(124,58,237,0.45); color: #FFFFFF; text-decoration: none; font-family: 'Russo One', Rubik, sans-serif; font-size: 18px; letter-spacing: 1px; display: flex; align-items: center; justify-content: center">GO TO HOME</a>
+    </sc-if>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":800,"height":360}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { claimed: false };
+  }
+  renderVals() {
+    var self = this;
+    var c = this.state.claimed;
+    return {
+      claimed: c, notClaimed: !c,
+      bumpClass: c ? 'bump' : '',
+      tileBorder: c ? '#FFC83D' : 'rgba(255,255,255,0.12)',
+      tileGlow: c ? '0 0 18px rgba(255,200,61,0.35)' : 'none',
+      claim: function () { self.setState({ claimed: true }); },
+      rewards: [
+        { amount: '1,000', label: 'Coins', icon: 'M2 12 A10 10 0 1 0 22 12 A10 10 0 1 0 2 12 Z', fill: '#FFC83D', stroke: '#B7791F', detail: 'M12 7 L14.5 12 L12 17 L9.5 12 Z' },
+        { amount: '50', label: 'Gems', icon: 'M6 4 H18 L22 9 L12 21 L2 9 Z', fill: '#5EEAD4', stroke: '#0F766E', detail: '' },
+        { amount: '3', label: 'Forge Cores', icon: 'M12 2 L21 7 L21 17 L12 22 L3 17 L3 7 Z', fill: '#8B5CF6', stroke: '#4C1D95', detail: 'M8 12 A4 4 0 1 0 16 12 A4 4 0 1 0 8 12 Z' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

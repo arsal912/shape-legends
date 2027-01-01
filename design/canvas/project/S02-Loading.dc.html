@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>S02 Title and loading</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Russo+One&amp;family=Rubik:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#FFFFFF}a:hover{color:#FFFFFF}
+@keyframes blink { from { opacity: 1; } to { opacity: 0.55; } }
+.blink { animation: blink 0.9s ease-in-out infinite alternate; }
+@media (prefers-reduced-motion: reduce) { .blink { animation: none; } }
+</style>
+</helmet>
+<div style="position: relative; width: 800px; height: 360px; overflow: hidden; background: radial-gradient(ellipse 420px 200px at 400px 120px, #2A2166 0%, rgba(11,16,32,0) 100%), linear-gradient(180deg, #0B1020 0%, #140F2E 100%); color: #F4F6FF; font-family: Rubik, system-ui, sans-serif">
+  <svg width="800" height="360" viewBox="0 0 800 360" aria-hidden="true" style="position: absolute; inset: 0">
+    <path d="M0 300 L90 248 L160 282 L250 236 L330 276 L400 244 L480 280 L560 238 L640 276 L720 242 L800 270 L800 360 L0 360 Z" fill="#121933"></path>
+    <rect y="300" width="800" height="60" fill="#0E1430"></rect>
+    <rect y="300" width="800" height="2" fill="#5EEAD4" opacity="0.4"></rect>
+  </svg>
+
+  <div style="position: absolute; left: 70px; top: 168px; width: 130px"><dc-import name="ShapeFighter" seed="{{ a.seed }}" px="{{ 130 }}" animate="{{ true }}" force-element="{{ a.fe }}" force-class="{{ a.fc }}" force-rarity="{{ a.fr }}" hint-size="130px,143px"></dc-import></div>
+  <div style="position: absolute; left: 600px; top: 168px; width: 130px"><dc-import name="ShapeFighter" seed="{{ b.seed }}" px="{{ 130 }}" flip="{{ true }}" animate="{{ true }}" force-element="{{ b.fe }}" force-class="{{ b.fc }}" force-rarity="{{ b.fr }}" hint-size="130px,143px"></dc-import></div>
+
+  <div style="position: absolute; left: 0; right: 0; top: 40px; display: flex; flex-direction: column; align-items: center; gap: 6px">
+    <svg width="64" height="64" viewBox="0 0 68 68" aria-hidden="true">
+      <path d="M30 4 L54 18 L54 46 L30 60 L6 46 L6 18 Z" fill="#7C3AED" stroke="#3B1A8C" stroke-width="3" stroke-linejoin="round"></path>
+      <path d="M44 22 L64 58 L24 58 Z" fill="#06B6D4" stroke="#0B4D5C" stroke-width="3" stroke-linejoin="round" opacity="0.95"></path>
+      <circle cx="22" cy="30" r="8" fill="#FFC83D" stroke="#7A4E00" stroke-width="3"></circle>
+    </svg>
+    <h1 style="margin: 0; font-family: 'Russo One', Rubik, sans-serif; font-weight: 400; font-size: 46px; line-height: 50px; letter-spacing: 2px; text-shadow: 0 4px 0 #3B1A8C, 0 0 24px rgba(124,58,237,0.6)">SHAPE LEGENDS</h1>
+    <div style="font-size: 14px; font-weight: 600; letter-spacing: 6px; color: #5EEAD4">ELEMENTAL CLASH</div>
+  </div>
+
+  <div style="position: absolute; left: 240px; top: 222px; width: 320px; display: flex; flex-direction: column; align-items: center; gap: 8px">
+    <sc-if value="{{ loading }}" hint-placeholder-val="{{ true }}">
+      <div role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ pct }}" aria-label="Loading" style="width: 320px; height: 10px; border-radius: 5px; background: #1A2347; border: 1px solid rgba(255,255,255,0.12); overflow: hidden">
+        <div style="width: {{ pctW }}; height: 100%; background: linear-gradient(90deg, #7C3AED 0%, #06B6D4 100%)"></div>
+      </div>
+      <div style="font-size: 12px; color: #A9B3D6; font-variant-numeric: tabular-nums">{{ stepText }} {{ pct }}%</div>
+    </sc-if>
+    <sc-if value="{{ done }}" hint-placeholder-val="{{ false }}">
+      <a href="S03-Welcome.dc.html" class="blink" style="height: 48px; padding: 0 28px; border-radius: 999px; background: rgba(18,25,51,0.85); border: 1px solid rgba(94,234,212,0.6); color: #FFFFFF; text-decoration: none; font-family: 'Russo One', Rubik, sans-serif; font-size: 18px; letter-spacing: 3px; display: flex; align-items: center">TAP TO START</a>
+    </sc-if>
+  </div>
+
+  <div style="position: absolute; left: 160px; right: 160px; bottom: 16px; text-align: center; font-size: 12px; line-height: 16px; color: #C9D2F2">Tip: Fire beats Air, Air beats Earth, Earth beats Water, Water beats Fire.</div>
+  <div style="position: absolute; right: 24px; bottom: 16px; font-size: 11px; color: #8C96BE">v1.0.0</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":800,"height":360}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { pct: 0 };
+  }
+  componentDidMount() {
+    var self = this;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) { this.setState({ pct: 100 }); return; }
+    this._iv = setInterval(function () {
+      var n = Math.min(100, self.state.pct + 7);
+      self.setState({ pct: n });
+      if (n >= 100) clearInterval(self._iv);
+    }, 110);
+  }
+  componentWillUnmount() { clearInterval(this._iv); }
+  renderVals() {
+    var p = this.state.pct;
+    var step = p < 35 ? 'Loading Shapes…' : p < 70 ? 'Building arenas…' : 'Waking the fighters…';
+    return { pct: p, pctW: p + '%', loading: p < 100, done: p >= 100, stepText: step, a: { seed: 2012, fe: 'Fire', fc: 'Blitz', fr: 'Epic' }, b: { seed: 2306, fe: 'Air', fc: 'Striker', fr: 'Rare' } };
+  }
+}
+</script>
+</body>
+</html>

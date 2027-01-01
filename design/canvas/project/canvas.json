@@ -1,0 +1,945 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2027-01-01T10:00:00Z"
+  },
+  "title": "Shape Legends: Elemental Clash",
+  "launch": {
+    "view": "canvas",
+    "page": "system"
+  },
+  "pages": [
+    {
+      "id": "system",
+      "name": "1 · Art direction & Shapes"
+    },
+    {
+      "id": "screens",
+      "name": "2 · Home & Battle"
+    },
+    {
+      "id": "ftue",
+      "name": "3 · First launch"
+    },
+    {
+      "id": "campaign",
+      "name": "4 · Campaign & results"
+    },
+    {
+      "id": "shapes",
+      "name": "5 · Shapes & Shape Lab"
+    },
+    {
+      "id": "modes",
+      "name": "6 · Profile, modes & seasons"
+    },
+    {
+      "id": "meta",
+      "name": "7 · Meta, settings & store"
+    }
+  ],
+  "boards": {
+    "Main.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1600,
+      "h": 1040,
+      "title": "Design system",
+      "page": "system"
+    },
+    "ShapeFighter.dc.html": {
+      "x": 1680,
+      "y": 0,
+      "w": 200,
+      "h": 220,
+      "title": "Component · Shape fighter",
+      "page": "system"
+    },
+    "GeneratorLab.dc.html": {
+      "x": 0,
+      "y": 1160,
+      "w": 1440,
+      "h": 1680,
+      "title": "Shape Generator Lab",
+      "page": "system",
+      "is_interactive": true
+    },
+    "S10-Home.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 800,
+      "h": 360,
+      "title": "S10 · Home",
+      "page": "screens",
+      "is_interactive": true
+    },
+    "S30-Battle.dc.html": {
+      "x": 880,
+      "y": 0,
+      "w": 800,
+      "h": 360,
+      "title": "S30 · Battle HUD",
+      "page": "screens",
+      "is_interactive": true
+    },
+    "S01-Splash.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 800,
+      "h": 360,
+      "title": "S01 · Publisher splash",
+      "page": "ftue",
+      "is_interactive": true
+    },
+    "S02-Loading.dc.html": {
+      "x": 880,
+      "y": 0,
+      "w": 800,
+      "h": 360,
+      "title": "S02 · Title & loading",
+      "page": "ftue",
+      "is_interactive": true
+    },
+    "S03-Welcome.dc.html": {
+      "x": 1760,
+      "y": 0,
+      "w": 800,
+      "h": 360,
+      "title": "S03 · Welcome",
+      "page": "ftue",
+      "is_interactive": true
+    },
+    "S04-Starter.dc.html": {
+      "x": 2640,
+      "y": 0,
+      "w": 800,
+      "h": 360,
+      "title": "S04 · Choose starter",
+      "page": "ftue",
+      "is_interactive": true
+    },
+    "S05-Name.dc.html": {
+      "x": 0,
+      "y": 760,
+      "w": 800,
+      "h": 360,
+      "title": "S05 · Name your hero",
+      "page": "ftue",
+      "is_interactive": true
+    },
+    "S06-Tutorial.dc.html": {
+      "x": 880,
+      "y": 760,
+      "w": 800,
+      "h": 360,
+      "title": "S06 · Tutorial battle",
+      "page": "ftue",
+      "is_interactive": true
+    },
+    "S07-TutorialDone.dc.html": {
+      "x": 1760,
+      "y": 760,
+      "w": 800,
+      "h": 360,
+      "title": "S07 · Tutorial complete",
+      "page": "ftue",
+      "is_interactive": true
+    },
+    "S20-WorldMap.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 800,
+      "h": 360,
+      "title": "S20 · World map",
+      "page": "campaign",
+      "is_interactive": true
+    },
+    "S21-ChapterMap.dc.html": {
+      "x": 880,
+      "y": 0,
+      "w": 800,
+      "h": 360,
+      "title": "S21 · Chapter map",
+      "page": "campaign",
+      "is_interactive": true
+    },
+    "S22-StageDetail.dc.html": {
+      "x": 1760,
+      "y": 0,
+      "w": 800,
+      "h": 360,
+      "title": "S22 · Stage detail",
+      "page": "campaign",
+      "is_interactive": true
+    },
+    "S23-Team.dc.html": {
+      "x": 2640,
+      "y": 0,
+      "w": 800,
+      "h": 360,
+      "title": "S23 · Team select",
+      "page": "campaign",
+      "is_interactive": true
+    },
+    "S24-Versus.dc.html": {
+      "x": 3520,
+      "y": 0,
+      "w": 800,
+      "h": 360,
+      "title": "S24 · VS loading",
+      "page": "campaign",
+      "is_interactive": true
+    },
+    "S33-Victory.dc.html": {
+      "x": 0,
+      "y": 760,
+      "w": 800,
+      "h": 360,
+      "title": "S33 · Victory",
+      "page": "campaign",
+      "is_interactive": true
+    },
+    "S34-Defeat.dc.html": {
+      "x": 880,
+      "y": 760,
+      "w": 800,
+      "h": 360,
+      "title": "S34 · Defeat",
+      "page": "campaign",
+      "is_interactive": true
+    },
+    "S35-TimeUp.dc.html": {
+      "x": 1760,
+      "y": 760,
+      "w": 800,
+      "h": 360,
+      "title": "S35 · Time up",
+      "page": "campaign",
+      "is_interactive": true
+    },
+    "S36-LevelUp.dc.html": {
+      "x": 2640,
+      "y": 760,
+      "w": 800,
+      "h": 360,
+      "title": "S36 · Level up",
+      "page": "campaign",
+      "is_interactive": true
+    },
+    "S37-BossIntro.dc.html": {
+      "x": 3520,
+      "y": 760,
+      "w": 800,
+      "h": 360,
+      "title": "S37 · Boss intro",
+      "page": "campaign",
+      "is_interactive": true
+    },
+    "S40-Collection.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 800,
+      "h": 360,
+      "title": "S40 · Collection",
+      "page": "shapes",
+      "is_interactive": true
+    },
+    "S41-ShapeDetail.dc.html": {
+      "x": 880,
+      "y": 0,
+      "w": 800,
+      "h": 360,
+      "title": "S41 · Shape detail",
+      "page": "shapes",
+      "is_interactive": true
+    },
+    "S42-ShapeLevelUp.dc.html": {
+      "x": 1760,
+      "y": 0,
+      "w": 800,
+      "h": 360,
+      "title": "S42 · Level up",
+      "page": "shapes",
+      "is_interactive": true
+    },
+    "S43-Ascend.dc.html": {
+      "x": 2640,
+      "y": 0,
+      "w": 800,
+      "h": 360,
+      "title": "S43 · Ascend",
+      "page": "shapes",
+      "is_interactive": true
+    },
+    "S44-Skills.dc.html": {
+      "x": 3520,
+      "y": 0,
+      "w": 800,
+      "h": 360,
+      "title": "S44 · Skills",
+      "page": "shapes",
+      "is_interactive": true
+    },
+    "S45-Skins.dc.html": {
+      "x": 0,
+      "y": 760,
+      "w": 800,
+      "h": 360,
+      "title": "S45 · Skins",
+      "page": "shapes",
+      "is_interactive": true
+    },
+    "S46-Shapedex.dc.html": {
+      "x": 880,
+      "y": 760,
+      "w": 800,
+      "h": 360,
+      "title": "S46 · Shapedex",
+      "page": "shapes",
+      "is_interactive": true
+    },
+    "S47-Compare.dc.html": {
+      "x": 1760,
+      "y": 760,
+      "w": 800,
+      "h": 360,
+      "title": "S47 · Compare",
+      "page": "shapes",
+      "is_interactive": true
+    },
+    "S48-Recycle.dc.html": {
+      "x": 2640,
+      "y": 760,
+      "w": 800,
+      "h": 360,
+      "title": "S48 · Recycle",
+      "page": "shapes",
+      "is_interactive": true
+    },
+    "S50-ShapeLab.dc.html": {
+      "x": 0,
+      "y": 1520,
+      "w": 800,
+      "h": 360,
+      "title": "S50 · Shape Lab",
+      "page": "shapes",
+      "is_interactive": true
+    },
+    "S51-Forge.dc.html": {
+      "x": 880,
+      "y": 1520,
+      "w": 800,
+      "h": 360,
+      "title": "S51 · Forge",
+      "page": "shapes",
+      "is_interactive": true
+    },
+    "S52-ForgeReveal.dc.html": {
+      "x": 1760,
+      "y": 1520,
+      "w": 800,
+      "h": 360,
+      "title": "S52 · Forge reveal",
+      "page": "shapes",
+      "is_interactive": true
+    },
+    "S53-Fusion.dc.html": {
+      "x": 2640,
+      "y": 1520,
+      "w": 800,
+      "h": 360,
+      "title": "S53 · Fusion",
+      "page": "shapes",
+      "is_interactive": true
+    },
+    "S54-FusionResult.dc.html": {
+      "x": 3520,
+      "y": 1520,
+      "w": 800,
+      "h": 360,
+      "title": "S54 · Fusion result",
+      "page": "shapes",
+      "is_interactive": true
+    },
+    "S55-Odds.dc.html": {
+      "x": 4400,
+      "y": 1520,
+      "w": 800,
+      "h": 360,
+      "title": "S55 · Odds",
+      "page": "shapes",
+      "is_interactive": true
+    },
+    "S11-Profile.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 800,
+      "h": 360,
+      "title": "S11 · Profile",
+      "page": "modes",
+      "is_interactive": true
+    },
+    "S12-EditProfile.dc.html": {
+      "x": 880,
+      "y": 0,
+      "w": 800,
+      "h": 360,
+      "title": "S12 · Edit profile",
+      "page": "modes",
+      "is_interactive": true
+    },
+    "S13-DailyLogin.dc.html": {
+      "x": 1760,
+      "y": 0,
+      "w": 800,
+      "h": 360,
+      "title": "S13 · Daily login",
+      "page": "modes",
+      "is_interactive": true
+    },
+    "S14-Inbox.dc.html": {
+      "x": 2640,
+      "y": 0,
+      "w": 800,
+      "h": 360,
+      "title": "S14 · Inbox",
+      "page": "modes",
+      "is_interactive": true
+    },
+    "S15-ExitConfirm.dc.html": {
+      "x": 3520,
+      "y": 0,
+      "w": 800,
+      "h": 360,
+      "title": "S15 · Exit game",
+      "page": "modes",
+      "is_interactive": true
+    },
+    "S16-FeatureUnlock.dc.html": {
+      "x": 4400,
+      "y": 0,
+      "w": 800,
+      "h": 360,
+      "title": "S16 · Feature unlocked",
+      "page": "modes",
+      "is_interactive": true
+    },
+    "S60-Modes.dc.html": {
+      "x": 0,
+      "y": 760,
+      "w": 800,
+      "h": 360,
+      "title": "S60 · Modes",
+      "page": "modes",
+      "is_interactive": true
+    },
+    "S61-Tower.dc.html": {
+      "x": 880,
+      "y": 760,
+      "w": 800,
+      "h": 360,
+      "title": "S61 · Endless Tower",
+      "page": "modes",
+      "is_interactive": true
+    },
+    "S62-Arena.dc.html": {
+      "x": 1760,
+      "y": 760,
+      "w": 800,
+      "h": 360,
+      "title": "S62 · Arena",
+      "page": "modes",
+      "is_interactive": true
+    },
+    "S63-ArenaRank.dc.html": {
+      "x": 2640,
+      "y": 760,
+      "w": 800,
+      "h": 360,
+      "title": "S63 · Rank change",
+      "page": "modes",
+      "is_interactive": true
+    },
+    "S64-Challenges.dc.html": {
+      "x": 3520,
+      "y": 760,
+      "w": 800,
+      "h": 360,
+      "title": "S64 · Challenges",
+      "page": "modes",
+      "is_interactive": true
+    },
+    "S65-ChallengeDetail.dc.html": {
+      "x": 4400,
+      "y": 760,
+      "w": 800,
+      "h": 360,
+      "title": "S65 · Challenge detail",
+      "page": "modes",
+      "is_interactive": true
+    },
+    "S66-Training.dc.html": {
+      "x": 5280,
+      "y": 760,
+      "w": 800,
+      "h": 360,
+      "title": "S66 · Training",
+      "page": "modes",
+      "is_interactive": true
+    },
+    "S70-Season.dc.html": {
+      "x": 0,
+      "y": 1520,
+      "w": 800,
+      "h": 360,
+      "title": "S70 · Season hub",
+      "page": "modes",
+      "is_interactive": true
+    },
+    "S71-SeasonPass.dc.html": {
+      "x": 880,
+      "y": 1520,
+      "w": 800,
+      "h": 360,
+      "title": "S71 · Season pass",
+      "page": "modes",
+      "is_interactive": true
+    },
+    "S72-SeasonMissions.dc.html": {
+      "x": 1760,
+      "y": 1520,
+      "w": 800,
+      "h": 360,
+      "title": "S72 · Season missions",
+      "page": "modes",
+      "is_interactive": true
+    },
+    "S73-SeasonRivals.dc.html": {
+      "x": 2640,
+      "y": 1520,
+      "w": 800,
+      "h": 360,
+      "title": "S73 · Season rivals",
+      "page": "modes",
+      "is_interactive": true
+    },
+    "S74-SeasonEnd.dc.html": {
+      "x": 3520,
+      "y": 1520,
+      "w": 800,
+      "h": 360,
+      "title": "S74 · Season end",
+      "page": "modes",
+      "is_interactive": true
+    },
+    "S75-NewSeason.dc.html": {
+      "x": 4400,
+      "y": 1520,
+      "w": 800,
+      "h": 360,
+      "title": "S75 · New season",
+      "page": "modes",
+      "is_interactive": true
+    },
+    "S80-Quests.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 800,
+      "h": 360,
+      "title": "S80 · Quests",
+      "page": "meta",
+      "is_interactive": true
+    },
+    "S81-Achievements.dc.html": {
+      "x": 880,
+      "y": 0,
+      "w": 800,
+      "h": 360,
+      "title": "S81 · Achievements",
+      "page": "meta",
+      "is_interactive": true
+    },
+    "S82-Shop.dc.html": {
+      "x": 1760,
+      "y": 0,
+      "w": 800,
+      "h": 360,
+      "title": "S82 · Shop",
+      "page": "meta",
+      "is_interactive": true
+    },
+    "S83-ChestOpen.dc.html": {
+      "x": 2640,
+      "y": 0,
+      "w": 800,
+      "h": 360,
+      "title": "S83 · Chest opening",
+      "page": "meta",
+      "is_interactive": true
+    },
+    "S84-Inventory.dc.html": {
+      "x": 3520,
+      "y": 0,
+      "w": 800,
+      "h": 360,
+      "title": "S84 · Inventory",
+      "page": "meta",
+      "is_interactive": true
+    },
+    "S85-Purchase.dc.html": {
+      "x": 4400,
+      "y": 0,
+      "w": 800,
+      "h": 360,
+      "title": "S85 · Purchase / not enough",
+      "page": "meta",
+      "is_interactive": true
+    },
+    "S90-Settings.dc.html": {
+      "x": 0,
+      "y": 760,
+      "w": 800,
+      "h": 360,
+      "title": "S90 · Settings",
+      "page": "meta",
+      "is_interactive": true
+    },
+    "S91-ControlsEditor.dc.html": {
+      "x": 880,
+      "y": 760,
+      "w": 800,
+      "h": 360,
+      "title": "S91 · Controls editor",
+      "page": "meta",
+      "is_interactive": true
+    },
+    "S92-HowToPlay.dc.html": {
+      "x": 1760,
+      "y": 760,
+      "w": 800,
+      "h": 360,
+      "title": "S92 · How to play",
+      "page": "meta",
+      "is_interactive": true
+    },
+    "S93-Data.dc.html": {
+      "x": 2640,
+      "y": 760,
+      "w": 800,
+      "h": 360,
+      "title": "S93 · Save data",
+      "page": "meta",
+      "is_interactive": true
+    },
+    "S94-About.dc.html": {
+      "x": 3520,
+      "y": 760,
+      "w": 800,
+      "h": 360,
+      "title": "S94 · About",
+      "page": "meta",
+      "is_interactive": true
+    },
+    "S96-RatePrompt.dc.html": {
+      "x": 4400,
+      "y": 760,
+      "w": 800,
+      "h": 360,
+      "title": "S96 · Rate the game",
+      "page": "meta",
+      "is_interactive": true
+    },
+    "S95-ModalCatalog.dc.html": {
+      "x": 0,
+      "y": 1520,
+      "w": 1600,
+      "h": 760,
+      "title": "S95 · Pop-up & feedback catalog",
+      "page": "meta",
+      "is_interactive": true
+    },
+    "ST01-AppIcon.dc.html": {
+      "x": 0,
+      "y": 2600,
+      "w": 1200,
+      "h": 600,
+      "title": "Store · App icon & adaptive layers",
+      "page": "meta"
+    },
+    "ST02-FeatureGraphic.dc.html": {
+      "x": 1280,
+      "y": 2600,
+      "w": 1024,
+      "h": 500,
+      "title": "Store · Feature graphic 1024×500",
+      "page": "meta"
+    },
+    "ST07-ListingCopy.dc.html": {
+      "x": 2384,
+      "y": 2600,
+      "w": 900,
+      "h": 600,
+      "title": "Store · Listing copy",
+      "page": "meta"
+    },
+    "ST03-ShotBattle.dc.html": {
+      "x": 0,
+      "y": 3500,
+      "w": 1920,
+      "h": 1080,
+      "title": "Screenshot 1 · Battle",
+      "page": "meta"
+    },
+    "ST04-ShotShapes.dc.html": {
+      "x": 2000,
+      "y": 3500,
+      "w": 1920,
+      "h": 1080,
+      "title": "Screenshot 2 · Shapes",
+      "page": "meta"
+    },
+    "ST05-ShotForge.dc.html": {
+      "x": 4000,
+      "y": 3500,
+      "w": 1920,
+      "h": 1080,
+      "title": "Screenshot 3 · Forge & Fusion",
+      "page": "meta"
+    },
+    "ST06-ShotOffline.dc.html": {
+      "x": 6000,
+      "y": 3500,
+      "w": 1920,
+      "h": 1080,
+      "title": "Screenshot 4 · Offline",
+      "page": "meta"
+    },
+    "ST08-PlayIcon512.dc.html": {
+      "x": 3364,
+      "y": 2600,
+      "w": 512,
+      "h": 512,
+      "title": "Store · Play icon 512×512",
+      "page": "meta"
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "ShapeFighter.dc.html",
+    "GeneratorLab.dc.html",
+    "S10-Home.dc.html",
+    "S30-Battle.dc.html",
+    "S01-Splash.dc.html",
+    "S02-Loading.dc.html",
+    "S03-Welcome.dc.html",
+    "S04-Starter.dc.html",
+    "S05-Name.dc.html",
+    "S06-Tutorial.dc.html",
+    "S07-TutorialDone.dc.html",
+    "S20-WorldMap.dc.html",
+    "S21-ChapterMap.dc.html",
+    "S22-StageDetail.dc.html",
+    "S23-Team.dc.html",
+    "S24-Versus.dc.html",
+    "S33-Victory.dc.html",
+    "S34-Defeat.dc.html",
+    "S35-TimeUp.dc.html",
+    "S36-LevelUp.dc.html",
+    "S37-BossIntro.dc.html",
+    "S40-Collection.dc.html",
+    "S41-ShapeDetail.dc.html",
+    "S42-ShapeLevelUp.dc.html",
+    "S43-Ascend.dc.html",
+    "S44-Skills.dc.html",
+    "S45-Skins.dc.html",
+    "S46-Shapedex.dc.html",
+    "S47-Compare.dc.html",
+    "S48-Recycle.dc.html",
+    "S50-ShapeLab.dc.html",
+    "S51-Forge.dc.html",
+    "S52-ForgeReveal.dc.html",
+    "S53-Fusion.dc.html",
+    "S54-FusionResult.dc.html",
+    "S55-Odds.dc.html",
+    "S11-Profile.dc.html",
+    "S12-EditProfile.dc.html",
+    "S13-DailyLogin.dc.html",
+    "S14-Inbox.dc.html",
+    "S15-ExitConfirm.dc.html",
+    "S16-FeatureUnlock.dc.html",
+    "S60-Modes.dc.html",
+    "S61-Tower.dc.html",
+    "S62-Arena.dc.html",
+    "S63-ArenaRank.dc.html",
+    "S64-Challenges.dc.html",
+    "S65-ChallengeDetail.dc.html",
+    "S66-Training.dc.html",
+    "S70-Season.dc.html",
+    "S71-SeasonPass.dc.html",
+    "S72-SeasonMissions.dc.html",
+    "S73-SeasonRivals.dc.html",
+    "S74-SeasonEnd.dc.html",
+    "S75-NewSeason.dc.html",
+    "S80-Quests.dc.html",
+    "S81-Achievements.dc.html",
+    "S82-Shop.dc.html",
+    "S83-ChestOpen.dc.html",
+    "S84-Inventory.dc.html",
+    "S85-Purchase.dc.html",
+    "S90-Settings.dc.html",
+    "S91-ControlsEditor.dc.html",
+    "S92-HowToPlay.dc.html",
+    "S93-Data.dc.html",
+    "S94-About.dc.html",
+    "S96-RatePrompt.dc.html",
+    "S95-ModalCatalog.dc.html",
+    "ST01-AppIcon.dc.html",
+    "ST02-FeatureGraphic.dc.html",
+    "ST07-ListingCopy.dc.html",
+    "ST03-ShotBattle.dc.html",
+    "ST04-ShotShapes.dc.html",
+    "ST05-ShotForge.dc.html",
+    "ST06-ShotOffline.dc.html",
+    "ST08-PlayIcon512.dc.html"
+  ],
+  "notes": {
+    "t1": {
+      "x": 0,
+      "y": -300,
+      "text": "Art direction & Shape system",
+      "kind": "title1",
+      "maxW": 1880,
+      "page": "system"
+    },
+    "t2": {
+      "x": 0,
+      "y": -300,
+      "text": "Home & Battle",
+      "kind": "title1",
+      "maxW": 1680,
+      "page": "screens"
+    },
+    "t3": {
+      "x": 0,
+      "y": -300,
+      "text": "First launch · splash to tutorial",
+      "kind": "title1",
+      "maxW": 3440,
+      "page": "ftue"
+    },
+    "t4": {
+      "x": 0,
+      "y": 460,
+      "text": "Name, tutorial & first rewards",
+      "kind": "title1",
+      "maxW": 2560,
+      "page": "ftue"
+    },
+    "t5": {
+      "x": 0,
+      "y": -300,
+      "text": "Campaign · map to battle",
+      "kind": "title1",
+      "maxW": 4320,
+      "page": "campaign"
+    },
+    "t6": {
+      "x": 0,
+      "y": 460,
+      "text": "Battle results",
+      "kind": "title1",
+      "maxW": 4320,
+      "page": "campaign"
+    },
+    "t7": {
+      "x": 0,
+      "y": -300,
+      "text": "Shapes · collection & upgrades",
+      "kind": "title1",
+      "maxW": 4320,
+      "page": "shapes"
+    },
+    "t8": {
+      "x": 0,
+      "y": 460,
+      "text": "Skins, Shapedex, compare & recycle",
+      "kind": "title1",
+      "maxW": 3440,
+      "page": "shapes"
+    },
+    "t9": {
+      "x": 0,
+      "y": 1220,
+      "text": "Shape Lab · Forge & Fusion",
+      "kind": "title1",
+      "maxW": 5200,
+      "page": "shapes"
+    },
+    "t10": {
+      "x": 0,
+      "y": -300,
+      "text": "Profile, daily login & inbox",
+      "kind": "title1",
+      "maxW": 5200,
+      "page": "modes"
+    },
+    "t11": {
+      "x": 0,
+      "y": 460,
+      "text": "Modes · Tower, Arena, Challenges, Training",
+      "kind": "title1",
+      "maxW": 6080,
+      "page": "modes"
+    },
+    "t12": {
+      "x": 0,
+      "y": 1220,
+      "text": "Seasons",
+      "kind": "title1",
+      "maxW": 5200,
+      "page": "modes"
+    },
+    "t13": {
+      "x": 0,
+      "y": -300,
+      "text": "Quests, shop & inventory",
+      "kind": "title1",
+      "maxW": 5200,
+      "page": "meta"
+    },
+    "t14": {
+      "x": 0,
+      "y": 460,
+      "text": "Settings & system",
+      "kind": "title1",
+      "maxW": 5200,
+      "page": "meta"
+    },
+    "t15": {
+      "x": 0,
+      "y": 1220,
+      "text": "Pop-up & feedback catalog",
+      "kind": "title1",
+      "maxW": 1600,
+      "page": "meta"
+    },
+    "t16": {
+      "x": 0,
+      "y": 2300,
+      "text": "Play Store assets",
+      "kind": "title1",
+      "maxW": 3876,
+      "page": "meta"
+    },
+    "t17": {
+      "x": 0,
+      "y": 3200,
+      "text": "Store screenshots",
+      "kind": "title1",
+      "maxW": 7920,
+      "page": "meta"
+    }
+  },
+  "designSystems": []
+}

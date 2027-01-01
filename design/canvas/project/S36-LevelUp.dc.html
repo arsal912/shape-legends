@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>S36 Player level up</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Russo+One&amp;family=Rubik:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#FFFFFF}a:hover{color:#FFFFFF}
+@keyframes pop { from { transform: scale(0.88); } to { transform: scale(1); } }
+.pop { animation: pop 0.3s cubic-bezier(0.2, 0, 0, 1) both; }
+@media (prefers-reduced-motion: reduce) { .pop { animation: none; } }
+</style>
+</helmet>
+<div style="position: relative; width: 800px; height: 360px; overflow: hidden; background: repeating-conic-gradient(from 0deg at 400px 150px, rgba(94,234,212,0.08) 0deg 8deg, rgba(5,8,20,0) 8deg 16deg), #070A16; color: #F4F6FF; font-family: Rubik, system-ui, sans-serif">
+  <div class="pop" role="dialog" aria-label="Level up" style="position: absolute; left: 190px; top: 20px; width: 420px; box-sizing: border-box; padding: 14px 22px; border-radius: 22px; background: linear-gradient(180deg, #1A2347 0%, #121933 100%); border: 2px solid #5EEAD4; box-shadow: 0 0 40px rgba(94,234,212,0.3); display: flex; flex-direction: column; align-items: center; gap: 8px">
+    <h1 style="margin: 0; font-family: 'Russo One', Rubik, sans-serif; font-weight: 400; font-size: 32px; line-height: 36px; color: #FFC83D; text-shadow: 0 3px 0 #7A4E00">LEVEL UP!</h1>
+    <div style="display: flex; align-items: center; gap: 14px">
+      <span style="width: 44px; height: 44px; border-radius: 999px; background: #1A2347; border: 2px solid #5C6688; display: flex; align-items: center; justify-content: center; font-family: 'Russo One', Rubik, sans-serif; font-size: 20px; color: #A9B3D6">12</span>
+      <svg width="28" height="16" viewBox="0 0 28 16" aria-hidden="true"><path d="M0 8 H22 M16 2 L23 8 L16 14" fill="none" stroke="#5EEAD4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+      <span style="width: 56px; height: 56px; border-radius: 999px; background: radial-gradient(circle at 35% 30%, #67E8F9 0%, #0891B2 75%); border: 3px solid #FFFFFF; display: flex; align-items: center; justify-content: center; font-family: 'Russo One', Rubik, sans-serif; font-size: 28px">13</span>
+    </div>
+    <span style="font-size: 12px; font-weight: 600; letter-spacing: 2px; color: #8C96BE">YOU GOT</span>
+    <ul style="margin: 0; padding: 0; list-style: none; width: 100%; display: flex; flex-direction: column; gap: 4px">
+      <sc-for list="{{ perks }}" as="pk" hint-placeholder-count="3">
+        <li style="display: flex; align-items: center; gap: 10px; height: 30px; padding: 0 12px; border-radius: 10px; background: #0E1430">
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ pk.icon }}" fill="{{ pk.fill }}" stroke="{{ pk.stroke }}" stroke-width="1.5" stroke-linejoin="round"></path></svg>
+          <span style="font-size: 13px; font-weight: 600">{{ pk.text }}</span>
+        </li>
+      </sc-for>
+    </ul>
+    <a href="S33-Victory.dc.html" style="width: 200px; height: 44px; margin-top: 2px; border-radius: 14px; background: linear-gradient(180deg, #7C3AED 0%, #4F46E5 100%); color: #FFFFFF; text-decoration: none; font-family: 'Russo One', Rubik, sans-serif; font-size: 18px; letter-spacing: 2px; display: flex; align-items: center; justify-content: center">NICE!</a>
+  </div>
+
+  <div role="status" style="position: absolute; left: 24px; top: 250px; width: 152px; box-sizing: border-box; display: flex; align-items: center; gap: 8px; padding: 8px 10px 8px 6px; border-radius: 14px; background: #121933; border: 1px solid rgba(255,138,76,0.5)">
+    <span style="width: 32px; height: 32px; flex-shrink: 0; border-radius: 999px; background: #1A2347; overflow: hidden; display: flex; justify-content: center"><dc-import name="ShapeFighter" seed="2012" px="{{ 38 }}" force-element="Fire" force-class="Blitz" force-rarity="Epic" hint-size="38px,42px"></dc-import></span>
+    <span style="font-size: 12px; line-height: 16px; font-weight: 600">Your lead reached Lv 25 · +6% stats</span>
+  </div>
+  <div style="position: absolute; left: 24px; top: 322px; width: 152px; font-size: 11px; line-height: 15px; color: #8C96BE">Fighter level-up toast</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":800,"height":360}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      perks: [
+        { text: '+100 Gems', icon: 'M6 4 H18 L22 9 L12 21 L2 9 Z', fill: '#5EEAD4', stroke: '#0F766E' },
+        { text: '+10 Shape inventory slots', icon: 'M4 4 H11 V11 H4 Z M13 4 H20 V11 H13 Z M4 13 H11 V20 H4 Z M13 13 H20 V20 H13 Z', fill: '#C4B5FD', stroke: '#4C1D95' },
+        { text: 'New profile title: Shape Seeker', icon: 'M12 2 L14.9 8.6 L22 9.3 L16.6 14 L18.2 21 L12 17.3 L5.8 21 L7.4 14 L2 9.3 L9.1 8.6 Z', fill: '#FFC83D', stroke: '#7A4E00' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

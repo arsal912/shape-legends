@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>S47 Compare Shapes</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Russo+One&amp;family=Rubik:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#FFFFFF}a:hover{color:#FFFFFF}
+button{font-family:Rubik, system-ui, sans-serif}
+</style>
+</helmet>
+<div style="position: relative; width: 800px; height: 360px; overflow: hidden; background: linear-gradient(90deg, #2A1020 0%, #0B1020 40%, #0B1020 60%, {{ rightBg }} 100%); color: #F4F6FF; font-family: Rubik, system-ui, sans-serif">
+  <header style="position: absolute; left: 24px; right: 24px; top: 10px; height: 44px; display: flex; align-items: center; gap: 12px">
+    <a href="S41-ShapeDetail.dc.html" aria-label="Back to Shape" style="width: 44px; height: 44px; flex-shrink: 0; border-radius: 14px; border: 1px solid rgba(255,255,255,0.14); background: rgba(18,25,51,0.85); display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F4F6FF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 L8 12 L15 19"></path></svg></a>
+    <h1 style="margin: 0; font-family: 'Russo One', Rubik, sans-serif; font-weight: 400; font-size: 22px">Compare</h1>
+  </header>
+
+  <div style="position: absolute; left: 24px; top: 62px; width: 180px; display: flex; flex-direction: column; align-items: center; gap: 4px">
+    <dc-import name="ShapeFighter" seed="2012" px="{{ 130 }}" force-element="Fire" force-class="Blitz" force-rarity="Epic" hint-size="130px,143px"></dc-import>
+    <dc-import name="ShapeFighter" seed="2012" mode="name" px="{{ 20 }}" force-element="Fire" force-class="Blitz" force-rarity="Epic" hint-size="80px,24px"></dc-import>
+    <span style="font-size: 12px; color: #A9B3D6">Fire Blitz · Epic · Lv 24</span>
+  </div>
+  <div style="position: absolute; right: 24px; top: 62px; width: 180px; display: flex; flex-direction: column; align-items: center; gap: 4px">
+    <dc-import name="ShapeFighter" seed="{{ b.seed }}" px="{{ 130 }}" flip="{{ true }}" force-element="{{ b.fe }}" force-class="{{ b.fc }}" force-rarity="{{ b.fr }}" hint-size="130px,143px"></dc-import>
+    <dc-import name="ShapeFighter" seed="{{ b.seed }}" mode="name" px="{{ 20 }}" force-element="{{ b.fe }}" force-class="{{ b.fc }}" force-rarity="{{ b.fr }}" hint-size="80px,24px"></dc-import>
+    <span style="font-size: 12px; color: #A9B3D6">{{ b.fe }} {{ b.fc }} · {{ b.fr }} · Lv {{ b.lv }}</span>
+  </div>
+
+  <div style="position: absolute; left: 216px; top: 66px; width: 368px; display: flex; flex-direction: column; gap: 6px">
+    <sc-for list="{{ rows }}" as="r" hint-placeholder-count="6">
+      <div style="height: 34px; display: grid; grid-template-columns: 1fr 64px 1fr; align-items: center; gap: 8px; font-variant-numeric: tabular-nums">
+        <span style="display: flex; align-items: center; justify-content: flex-end; gap: 6px">
+          <span style="font-size: 14px; font-weight: 700; color: {{ r.aColor }}">{{ r.aText }}</span>
+          <span style="width: 70px; height: 8px; border-radius: 4px; background: #1A2347; display: flex; justify-content: flex-end; overflow: hidden"><span style="width: {{ r.aW }}; height: 100%; background: {{ r.aBar }}; display: block"></span></span>
+        </span>
+        <span style="text-align: center; font-size: 12px; font-weight: 600; color: #A9B3D6">{{ r.k }}</span>
+        <span style="display: flex; align-items: center; gap: 6px">
+          <span style="width: 70px; height: 8px; border-radius: 4px; background: #1A2347; overflow: hidden"><span style="width: {{ r.bW }}; height: 100%; background: {{ r.bBar }}; display: block"></span></span>
+          <span style="font-size: 14px; font-weight: 700; color: {{ r.bColor }}">{{ r.bText }}</span>
+        </span>
+      </div>
+    </sc-for>
+    <div style="margin-top: 4px; text-align: center; font-size: 12px; color: #C9D2F2">{{ verdict }}</div>
+  </div>
+
+  <div style="position: absolute; right: 24px; top: 300px; display: flex; align-items: center; gap: 6px">
+    <span style="font-size: 12px; color: #A9B3D6; margin-right: 4px">Compare with</span>
+    <sc-for list="{{ picks }}" as="p" hint-placeholder-count="3">
+      <button type="button" onClick="{{ p.pick }}" aria-pressed="{{ p.pressed }}" aria-label="{{ p.aria }}" style="width: 44px; height: 44px; padding: 0; border-radius: 999px; border: 2px solid {{ p.bd }}; background: #1A2347; overflow: hidden; display: flex; justify-content: center">
+        <dc-import name="ShapeFighter" seed="{{ p.seed }}" px="{{ 50 }}" force-element="{{ p.fe }}" force-class="{{ p.fc }}" force-rarity="{{ p.fr }}" hint-size="50px,55px"></dc-import>
+      </button>
+    </sc-for>
+  </div>
+  <a href="S23-Team.dc.html" style="position: absolute; left: 24px; top: 300px; width: 180px; height: 44px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.16); background: #1A2347; color: #F4F6FF; text-decoration: none; font-size: 14px; font-weight: 600; display: flex; align-items: center; justify-content: center">Edit team</a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":800,"height":360}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { pick: 0 }; }
+  renderVals() {
+    var self = this;
+    var A = { hp: 3920, atk: 612, def: 288, spd: 134, crit: 12, pow: 2340 };
+    var B = [
+      { seed: 2203, fe: 'Light', fc: 'Mystic', fr: 'Legendary', lv: 20, bg: '#3A300C', s: { hp: 3400, atk: 680, def: 240, spd: 110, crit: 15, pow: 2300 } },
+      { seed: 2101, fe: 'Water', fc: 'Guardian', fr: 'Rare', lv: 22, bg: '#0E2A5C', s: { hp: 5200, atk: 420, def: 460, spd: 80, crit: 6, pow: 2180 } },
+      { seed: 2506, fe: 'Shadow', fc: 'Striker', fr: 'Epic', lv: 10, bg: '#22104A', s: { hp: 2600, atk: 380, def: 190, spd: 112, crit: 10, pow: 1120 } }
+    ];
+    var COLOR = { Light: '#FFD84D', Water: '#2F8BFF', Shadow: '#B04BFF' };
+    var b = B[this.state.pick];
+    var fmt = function (n) { return n.toLocaleString('en-US'); };
+    var KEYS = [['HP', 'hp', ''], ['ATK', 'atk', ''], ['DEF', 'def', ''], ['SPD', 'spd', ''], ['CRIT', 'crit', '%'], ['Power', 'pow', '']];
+    var aWins = 0, bWins = 0;
+    var rows = KEYS.map(function (k) {
+      var a = A[k[1]], v = b.s[k[1]], max = Math.max(a, v);
+      var aw = a > v, bw = v > a;
+      if (aw) aWins++; if (bw) bWins++;
+      return {
+        k: k[0], aText: fmt(a) + k[2], bText: fmt(v) + k[2],
+        aW: Math.round(a / max * 100) + '%', bW: Math.round(v / max * 100) + '%',
+        aColor: aw ? '#4ADE80' : '#C9D2F2', bColor: bw ? '#4ADE80' : '#C9D2F2',
+        aBar: aw ? '#4ADE80' : '#5C6688', bBar: bw ? '#4ADE80' : '#5C6688'
+      };
+    });
+    return {
+      b: b, rightBg: b.bg, rows: rows,
+      verdict: aWins > bWins ? 'Your Fire Blitz is stronger in ' + aWins + ' of 6 stats.' : aWins < bWins ? 'The ' + b.fe + ' ' + b.fc + ' is stronger in ' + bWins + ' of 6 stats.' : 'An even match.',
+      picks: B.map(function (x, i) { var on = i === self.state.pick; return { seed: x.seed, fe: x.fe, fc: x.fc, fr: x.fr, pressed: on ? 'true' : 'false', bd: on ? COLOR[x.fe] : 'rgba(255,255,255,0.16)', aria: 'Compare with ' + x.fr + ' ' + x.fe + ' ' + x.fc, pick: function () { self.setState({ pick: i }); } }; })
+    };
+  }
+}
+</script>
+</body>
+</html>

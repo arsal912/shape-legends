@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>S01 Publisher splash</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Russo+One&amp;family=Rubik:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#FFFFFF}a:hover{color:#FFFFFF}
+@keyframes rise { from { transform: translateY(10px) scale(0.94); } to { transform: translateY(0px) scale(1); } }
+.rise { animation: rise 0.6s cubic-bezier(0.2, 0, 0, 1) both; }
+@media (prefers-reduced-motion: reduce) { .rise { animation: none; } }
+</style>
+</helmet>
+<a href="S02-Loading.dc.html" aria-label="Zunogen presents. Tap to continue" style="position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; width: 800px; height: 360px; overflow: hidden; background: radial-gradient(ellipse 340px 220px at 400px 170px, #1A1748 0%, #070A14 100%); color: #F4F6FF; text-decoration: none; font-family: Rubik, system-ui, sans-serif">
+  <div class="rise" style="display: flex; flex-direction: column; align-items: center; gap: 16px">
+    <svg width="112" height="112" viewBox="0 0 1024 1024" role="img" aria-label="Zunogen logo">
+      <defs>
+        <linearGradient id="zbg" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#7C3AED"></stop>
+          <stop offset="0.55" stop-color="#4F46E5"></stop>
+          <stop offset="1" stop-color="#06B6D4"></stop>
+        </linearGradient>
+      </defs>
+      <rect width="1024" height="1024" rx="232" fill="url(#zbg)"></rect>
+      <path d="M297 376 H657 L297 720 H657" fill="none" stroke="#FFFFFF" stroke-width="104" stroke-linecap="round" stroke-linejoin="round"></path>
+      <path d="M748 184 Q748 268 832 268 Q748 268 748 352 Q748 268 664 268 Q748 268 748 184 Z" fill="#FFFFFF"></path>
+    </svg>
+    <div style="font-family: 'Russo One', Rubik, sans-serif; font-size: 30px; letter-spacing: 10px; padding-left: 10px">ZUNOGEN</div>
+    <div style="font-size: 13px; letter-spacing: 4px; color: #A9B3D6">PRESENTS</div>
+  </div>
+  <div style="position: absolute; bottom: 18px; font-size: 12px; color: #8C96BE">Auto-continues after 1.5 s · tap to skip</div>
+</a>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":800,"height":360}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

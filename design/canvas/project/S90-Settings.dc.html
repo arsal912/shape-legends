@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>S90 Settings</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Russo+One&amp;family=Rubik:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#FFFFFF}a:hover{color:#FFFFFF}
+button,input{font-family:Rubik, system-ui, sans-serif}
+.tabs::-webkit-scrollbar{height:0}
+input[type=range]{accent-color:#8B5CF6}
+</style>
+</helmet>
+<div style="position: relative; width: 800px; height: 360px; overflow: hidden; background: radial-gradient(ellipse 420px 200px at 400px 100px, #161D42 0%, #0B1020 100%); color: #F4F6FF; font-family: Rubik, system-ui, sans-serif">
+  <header style="position: absolute; left: 24px; right: 24px; top: 10px; height: 44px; display: flex; align-items: center; gap: 12px">
+    <a href="S10-Home.dc.html" aria-label="Back" style="width: 44px; height: 44px; flex-shrink: 0; border-radius: 14px; border: 1px solid rgba(255,255,255,0.14); background: rgba(18,25,51,0.85); display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F4F6FF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 L8 12 L15 19"></path></svg></a>
+    <h1 style="margin: 0; font-family: 'Russo One', Rubik, sans-serif; font-weight: 400; font-size: 22px">Settings</h1>
+    <span style="margin-left: auto; font-size: 12px; color: #A9B3D6">Changes save instantly</span>
+  </header>
+
+  <div class="tabs" role="tablist" aria-label="Settings sections" style="position: absolute; left: 24px; right: 24px; top: 62px; height: 40px; display: flex; gap: 6px; overflow-x: auto">
+    <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="9">
+      <button type="button" role="tab" aria-selected="{{ t.sel }}" onClick="{{ t.pick }}" style="flex-shrink: 0; height: 40px; padding: 0 12px; border-radius: 12px; border: 1px solid {{ t.bd }}; background: {{ t.bg }}; color: {{ t.fg }}; font-size: 13px; font-weight: 600">{{ t.label }}</button>
+    </sc-for>
+  </div>
+
+  <section role="tabpanel" aria-label="{{ tabName }}" style="position: absolute; left: 24px; right: 24px; top: 112px; height: 236px; box-sizing: border-box; padding: 8px 16px; border-radius: 18px; background: rgba(18,25,51,0.92); border: 1px solid rgba(255,255,255,0.08); display: flex; flex-direction: column; gap: 2px; overflow: hidden">
+    <sc-for list="{{ rows }}" as="r" hint-placeholder-count="4">
+      <div style="min-height: 44px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid rgba(255,255,255,0.06)">
+        <span style="flex: 1; display: flex; flex-direction: column; gap: 1px">
+          <span style="font-size: 14px; font-weight: 600">{{ r.label }}</span>
+          <sc-if value="{{ r.hasHint }}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; color: #A9B3D6">{{ r.hint }}</span></sc-if>
+        </span>
+        <sc-if value="{{ r.isSlider }}" hint-placeholder-val="{{ false }}">
+          <label style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)" for="{{ r.id }}">{{ r.label }}</label>
+          <input id="{{ r.id }}" type="range" min="0" max="100" value="{{ r.value }}" onChange="{{ r.change }}" style="width: 220px; height: 32px">
+          <span style="width: 40px; text-align: right; font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums">{{ r.value }}</span>
+        </sc-if>
+        <sc-if value="{{ r.isToggle }}" hint-placeholder-val="{{ false }}">
+          <button type="button" role="switch" aria-checked="{{ r.checked }}" aria-label="{{ r.label }}" onClick="{{ r.flip }}" style="width: 52px; height: 44px; padding: 0; border: 0; background: none; display: flex; align-items: center; justify-content: center">
+            <span style="width: 44px; height: 24px; border-radius: 999px; background: {{ r.track }}; position: relative; display: block"><span style="position: absolute; top: 3px; left: {{ r.knob }}; width: 18px; height: 18px; border-radius: 999px; background: #FFFFFF; display: block"></span></span>
+          </button>
+        </sc-if>
+        <sc-if value="{{ r.isSeg }}" hint-placeholder-val="{{ false }}">
+          <div role="radiogroup" aria-label="{{ r.label }}" style="display: flex; gap: 4px; padding: 3px; border-radius: 12px; background: #0B1020">
+            <sc-for list="{{ r.opts }}" as="o" hint-placeholder-count="3">
+              <button type="button" role="radio" aria-checked="{{ o.checked }}" onClick="{{ o.pick }}" style="min-width: 56px; height: 36px; padding: 0 10px; border-radius: 10px; border: 0; background: {{ o.bg }}; color: {{ o.fg }}; font-size: 12px; font-weight: 700">{{ o.label }}</button>
+            </sc-for>
+          </div>
+        </sc-if>
+        <sc-if value="{{ r.isLink }}" hint-placeholder-val="{{ false }}">
+          <a href="{{ r.href }}" style="height: 38px; padding: 0 14px; border-radius: 12px; border: 1px solid {{ r.linkBd }}; background: #1A2347; color: {{ r.linkFg }}; text-decoration: none; font-size: 13px; font-weight: 600; display: flex; align-items: center">{{ r.cta }}</a>
+        </sc-if>
+      </div>
+    </sc-for>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":800,"height":360}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { tab: 'audio', music: 70, sfx: 85, voice: 60, mute: false, quality: 'Auto', fps: '60', shake: true, numbers: true, battery: false, stick: 'Floating', btnSize: 60, btnAlpha: 80, lefty: false, skipAnim: false, confirmRecycle: true, speed: '1×', autoTeam: false, cb: false, reduce: false, bigText: false, haptics: 70, lang: 'English', remindDaily: false, remindSeason: false };
+  }
+  renderVals() {
+    var self = this;
+    var st = this.state;
+    var set = function (k, v) { var o = {}; o[k] = v; self.setState(o); };
+    var slider = function (k, label, hint) { return { label: label, hint: hint || '', hasHint: !!hint, isSlider: true, id: 'set-' + k, value: st[k], change: function (e) { set(k, Number(e && e.target ? e.target.value : 0)); } }; };
+    var toggle = function (k, label, hint) { var on = !!st[k]; return { label: label, hint: hint || '', hasHint: !!hint, isToggle: true, checked: on ? 'true' : 'false', track: on ? '#22C55E' : '#2A3358', knob: on ? '23px' : '3px', flip: function () { set(k, !self.state[k]); } }; };
+    var seg = function (k, label, opts, hint) { return { label: label, hint: hint || '', hasHint: !!hint, isSeg: true, opts: opts.map(function (o) { var on = st[k] === o; return { label: o, checked: on ? 'true' : 'false', bg: on ? '#4F46E5' : 'transparent', fg: on ? '#FFFFFF' : '#C9D2F2', pick: function () { set(k, o); } }; }) }; };
+    var link = function (label, hint, cta, href, danger) { return { label: label, hint: hint || '', hasHint: !!hint, isLink: true, cta: cta, href: href, linkBd: danger ? 'rgba(239,68,68,0.6)' : 'rgba(255,255,255,0.16)', linkFg: danger ? '#FF8A8A' : '#F4F6FF' }; };
+    var TABS = {
+      audio: ['Audio', [slider('music', 'Music'), slider('sfx', 'Sound effects'), slider('voice', 'Voices'), toggle('mute', 'Mute everything')]],
+      graphics: ['Graphics', [seg('quality', 'Quality', ['Low', 'Medium', 'High', 'Auto'], 'Auto picks the best look your phone can run smoothly'), seg('fps', 'Frame rate', ['30', '60', '90', '120'], '90 and 120 only show on screens that support them'), toggle('shake', 'Screen shake'), toggle('numbers', 'Damage numbers')]],
+      controls: [st.stick ? 'Controls' : 'Controls', [seg('stick', 'Joystick', ['Floating', 'Fixed']), slider('btnSize', 'Button size'), slider('btnAlpha', 'Button opacity'), link('Button layout', 'Move and resize the battle buttons', 'Edit layout', 'S91-ControlsEditor.dc.html')]],
+      gameplay: ['Gameplay', [toggle('skipAnim', 'Skip reward animations'), toggle('confirmRecycle', 'Confirm before recycling'), seg('speed', 'Battle speed on cleared stages', ['1×', '1.5×']), toggle('autoTeam', 'Auto-pick team before battles')]],
+      access: ['Accessibility', [toggle('cb', 'Colour-blind element patterns', 'Adds a pattern to every element, not just colour'), toggle('reduce', 'Reduce motion', 'Turns off shakes, flashes and big animations'), toggle('bigText', 'Larger text', 'Makes all text 20% bigger'), slider('haptics', 'Vibration strength')]],
+      lang: ['Language', [seg('lang', 'Language', ['English']), { label: 'More languages', hint: 'Every word in the game is ready to translate. New languages arrive in updates.', hasHint: true }]],
+      notif: ['Notifications', [toggle('remindDaily', 'Daily reward reminder', st.remindDaily ? 'Android will ask for permission the first time' : 'Off by default'), toggle('remindSeason', 'Season ending reminder', 'One reminder, 1 day before the season ends')]],
+      data: ['Data', [link('Export save', 'Save a backup file you can keep or move to a new phone', 'Export', 'S93-Data.dc.html'), link('Import save', 'Load a backup file', 'Import', 'S93-Data.dc.html'), link('Reset progress', 'Start over from the very beginning', 'Reset', 'S93-Data.dc.html', true)]],
+      about: ['About', [link('About Shape Legends', 'Version 1.0.0 (1) · made by Zunogen', 'Open', 'S94-About.dc.html'), link('How to play', 'Controls, elements and modes', 'Open', 'S92-HowToPlay.dc.html')]]
+    };
+    var order = ['audio', 'graphics', 'controls', 'gameplay', 'access', 'lang', 'notif', 'data', 'about'];
+    var cur = TABS[st.tab];
+    return {
+      tabs: order.map(function (k) { var on = st.tab === k; return { label: TABS[k][0], sel: on ? 'true' : 'false', bd: on ? '#8B5CF6' : 'rgba(255,255,255,0.12)', bg: on ? '#2E2A7A' : '#121933', fg: on ? '#FFFFFF' : '#C9D2F2', pick: function () { self.setState({ tab: k }); } }; }),
+      tabName: cur[0],
+      rows: cur[1].map(function (r) { return Object.assign({ hasHint: false, hint: '', isSlider: false, isToggle: false, isSeg: false, isLink: false, opts: [], id: '', value: 0 }, r); })
+    };
+  }
+}
+</script>
+</body>
+</html>

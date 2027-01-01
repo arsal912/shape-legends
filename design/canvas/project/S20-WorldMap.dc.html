@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>S20 Campaign world map</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Russo+One&amp;family=Rubik:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#FFFFFF}a:hover{color:#FFFFFF}
+button{font-family:Rubik, system-ui, sans-serif}
+.rail::-webkit-scrollbar{height:6px}.rail::-webkit-scrollbar-thumb{background:#2A3358;border-radius:3px}
+</style>
+</helmet>
+<div style="position: relative; width: 800px; height: 360px; overflow: hidden; background: radial-gradient(ellipse 380px 200px at 400px 200px, #1A1F48 0%, #0B1020 100%); color: #F4F6FF; font-family: Rubik, system-ui, sans-serif">
+  <header style="position: absolute; left: 24px; right: 24px; top: 12px; height: 44px; display: flex; align-items: center; gap: 12px">
+    <a href="S10-Home.dc.html" aria-label="Back to Home" style="width: 44px; height: 44px; flex-shrink: 0; border-radius: 14px; border: 1px solid rgba(255,255,255,0.14); background: rgba(18,25,51,0.85); display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F4F6FF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 L8 12 L15 19"></path></svg></a>
+    <h1 style="margin: 0; font-family: 'Russo One', Rubik, sans-serif; font-weight: 400; font-size: 22px">Campaign</h1>
+    <span style="margin-left: auto; display: flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border-radius: 999px; background: rgba(18,25,51,0.85); border: 1px solid rgba(255,200,61,0.45); font-size: 13px; font-weight: 700; color: #FFE7A3; font-variant-numeric: tabular-nums">
+      <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L14.9 8.6 L22 9.3 L16.6 14 L18.2 21 L12 17.3 L5.8 21 L7.4 14 L2 9.3 L9.1 8.6 Z" fill="#FFC83D"></path></svg>72 / 90</span>
+  </header>
+
+  <div class="rail" role="list" aria-label="Chapters" style="position: absolute; left: 24px; right: 0; top: 66px; height: 244px; display: flex; gap: 14px; overflow-x: auto; overflow-y: hidden; padding-right: 24px; box-sizing: border-box">
+    <sc-for list="{{ chapters }}" as="ch" hint-placeholder-count="5">
+      <div role="listitem" style="flex: 0 0 200px; height: 232px">
+        <sc-if value="{{ ch.open }}" hint-placeholder-val="{{ true }}">
+          <a href="S21-ChapterMap.dc.html" aria-label="{{ ch.aria }}" style="display: flex; flex-direction: column; width: 200px; height: 232px; box-sizing: border-box; border-radius: 18px; overflow: hidden; border: 2px solid {{ ch.border }}; box-shadow: {{ ch.glow }}; background: #121933; text-decoration: none; color: #F4F6FF">
+            <span style="position: relative; display: block; height: 118px; background: linear-gradient(180deg, {{ ch.sky1 }} 0%, {{ ch.sky2 }} 100%)">
+              <svg width="196" height="118" viewBox="0 0 196 118" aria-hidden="true" style="position: absolute; inset: 0"><circle cx="150" cy="34" r="16" fill="#FFFFFF" opacity="0.25"></circle><path d="M0 84 L30 56 L52 74 L82 40 L110 70 L140 50 L170 76 L196 58 L196 118 L0 118 Z" fill="{{ ch.sil }}"></path></svg>
+              <span style="position: absolute; right: 6px; bottom: -2px; display: block; width: 70px"><dc-import name="ShapeFighter" seed="{{ ch.boss }}" px="{{ 70 }}" flip="{{ true }}" force-element="{{ ch.el }}" force-class="Guardian" force-rarity="Legendary" hint-size="70px,77px"></dc-import></span>
+              <sc-if value="{{ ch.current }}" hint-placeholder-val="{{ false }}"><span style="position: absolute; left: 8px; top: 8px; height: 22px; padding: 0 8px; border-radius: 999px; background: #22D3EE; color: #0B1020; font-size: 11px; font-weight: 700; letter-spacing: 1px; display: flex; align-items: center">CURRENT</span></sc-if>
+              <sc-if value="{{ ch.done }}" hint-placeholder-val="{{ false }}"><span style="position: absolute; left: 8px; top: 8px; height: 22px; padding: 0 8px; border-radius: 999px; background: #22C55E; color: #052E16; font-size: 11px; font-weight: 700; letter-spacing: 1px; display: flex; align-items: center">CLEARED</span></sc-if>
+            </span>
+            <span style="display: flex; flex-direction: column; gap: 4px; padding: 10px 12px">
+              <span style="font-size: 11px; font-weight: 700; letter-spacing: 2px; color: #A9B3D6">CHAPTER {{ ch.n }}</span>
+              <span style="font-size: 17px; font-weight: 700">{{ ch.name }}</span>
+              <span style="display: flex; align-items: center; gap: 8px; margin-top: 2px">
+                <span style="flex: 1; height: 6px; border-radius: 3px; background: #1A2347; overflow: hidden; display: block"><span style="display: block; width: {{ ch.pct }}; height: 100%; background: #FFC83D"></span></span>
+                <span style="font-size: 12px; font-weight: 700; color: #FFE7A3; font-variant-numeric: tabular-nums">{{ ch.stars }} / 30</span>
+              </span>
+              <span style="font-size: 12px; color: #A9B3D6">{{ ch.sub }}</span>
+            </span>
+          </a>
+        </sc-if>
+        <sc-if value="{{ ch.locked }}" hint-placeholder-val="{{ false }}">
+          <button type="button" onClick="{{ ch.tap }}" aria-label="{{ ch.aria }}" style="display: flex; flex-direction: column; width: 200px; height: 232px; padding: 0; box-sizing: border-box; border-radius: 18px; overflow: hidden; border: 1px dashed rgba(255,255,255,0.22); background: #0E1430; color: #A9B3D6; text-align: left">
+            <span style="position: relative; display: block; width: 100%; height: 118px; background: linear-gradient(180deg, #161D3A 0%, #1E2650 100%)">
+              <svg width="196" height="118" viewBox="0 0 196 118" aria-hidden="true" style="position: absolute; inset: 0"><path d="M0 84 L30 56 L52 74 L82 40 L110 70 L140 50 L170 76 L196 58 L196 118 L0 118 Z" fill="#121933"></path></svg>
+              <span style="position: absolute; right: 6px; bottom: -2px; display: block; width: 70px"><dc-import name="ShapeFighter" seed="{{ ch.boss }}" px="{{ 70 }}" flip="{{ true }}" silhouette="{{ true }}" force-class="Guardian" hint-size="70px,77px"></dc-import></span>
+              <span style="position: absolute; left: 50%; top: 40px; transform: translateX(-50%); width: 36px; height: 36px; border-radius: 999px; background: rgba(11,16,32,0.85); display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C9D2F2" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11 V8 A4 4 0 0 1 16 8 V11"></path></svg></span>
+            </span>
+            <span style="display: flex; flex-direction: column; gap: 4px; padding: 10px 12px">
+              <span style="font-size: 11px; font-weight: 700; letter-spacing: 2px">CHAPTER {{ ch.n }}</span>
+              <span style="font-size: 17px; font-weight: 700; color: #C9D2F2">{{ ch.name }}</span>
+              <span style="font-size: 12px">{{ ch.sub }}</span>
+            </span>
+          </button>
+        </sc-if>
+      </div>
+    </sc-for>
+    <div role="listitem" style="flex: 0 0 180px; height: 232px; box-sizing: border-box; border-radius: 18px; border: 1px dashed rgba(94,234,212,0.4); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 16px; text-align: center">
+      <span style="font-family: 'Russo One', Rubik, sans-serif; font-size: 40px; color: #5EEAD4">∞</span>
+      <span style="font-size: 13px; line-height: 18px; color: #C9D2F2">New chapters are generated forever, each with its own biome and boss.</span>
+    </div>
+  </div>
+
+  <div style="position: absolute; left: 24px; right: 24px; top: 312px; height: 40px; display: flex; align-items: center; justify-content: space-between">
+    <span style="font-size: 12px; color: #A9B3D6">Swipe for more chapters · Clear stage 10 of a chapter to open the next</span>
+    <a href="S22-StageDetail.dc.html" style="height: 40px; padding: 0 18px; border-radius: 12px; background: linear-gradient(180deg, #7C3AED 0%, #4F46E5 100%); color: #FFFFFF; text-decoration: none; font-size: 14px; font-weight: 700; display: flex; align-items: center; gap: 8px"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5 L19 12 L8 19 Z" fill="#FFFFFF"></path></svg>Continue · Stage 3-7</a>
+  </div>
+
+  <sc-if value="{{ hasToast }}" hint-placeholder-val="{{ false }}">
+    <div role="status" style="position: absolute; left: 50%; top: 62px; transform: translateX(-50%); max-width: 420px; padding: 8px 14px; border-radius: 12px; background: #1A2347; border: 1px solid rgba(94,234,212,0.5); font-size: 13px; color: #F4F6FF; text-align: center">{{ toast }}</div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":800,"height":360}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { toast: '' }; }
+  componentWillUnmount() { clearTimeout(this._t); }
+  renderVals() {
+    var self = this;
+    var say = function (msg) { return function () { clearTimeout(self._t); self.setState({ toast: msg }); self._t = setTimeout(function () { self.setState({ toast: '' }); }, 1800); }; };
+    var BIOME = {
+      Water: ['#0E2A5C', '#1F66E0', '#0A2A66'], Air: ['#0D3B3A', '#2BB596', '#0D4A3F'], Fire: ['#2A0D1C', '#E2401F', '#3A1226'],
+      Earth: ['#2A1A0C', '#A0622A', '#3F240C'], Light: ['#4A3A0C', '#F2B126', '#5E3F00'], Shadow: ['#1A0B33', '#6A2BD0', '#22074F']
+    };
+    var raw = [
+      { n: 1, name: 'Tidal Hollow', el: 'Water', stars: 30, state: 'done', sub: '10 / 10 stages · all stars' },
+      { n: 2, name: 'Gale Spires', el: 'Air', stars: 26, state: 'done', sub: '10 / 10 stages' },
+      { n: 3, name: 'Ember Wastes', el: 'Fire', stars: 16, state: 'current', sub: '6 / 10 stages · next: 3-7' },
+      { n: 4, name: 'Granite Steps', el: 'Earth', stars: 0, state: 'locked', sub: 'Clear stage 3-10 to open' },
+      { n: 5, name: 'Dawn Citadel', el: 'Light', stars: 0, state: 'locked', sub: 'Locked' },
+      { n: 6, name: 'Umbra Depths', el: 'Shadow', stars: 0, state: 'locked', sub: 'Locked' }
+    ];
+    return {
+      hasToast: !!this.state.toast, toast: this.state.toast,
+      chapters: raw.map(function (c) {
+        var b = BIOME[c.el];
+        var open = c.state !== 'locked';
+        return {
+          n: c.n, name: c.name, el: c.el, stars: c.stars, sub: c.sub, pct: Math.round(c.stars / 30 * 100) + '%',
+          open: open, locked: !open, current: c.state === 'current', done: c.state === 'done',
+          sky1: b[0], sky2: b[1], sil: b[2], boss: 3100 + c.n,
+          border: c.state === 'current' ? '#22D3EE' : 'rgba(255,255,255,0.12)',
+          glow: c.state === 'current' ? '0 0 20px rgba(34,211,238,0.35)' : 'none',
+          aria: 'Chapter ' + c.n + ', ' + c.name + (open ? ', ' + c.stars + ' of 30 stars' : ', locked'),
+          tap: say('Chapter ' + c.n + ' opens after you clear stage ' + (c.n - 1) + '-10.')
+        };
+      })
+    };
+  }
+}
+</script>
+</body>
+</html>

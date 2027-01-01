@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>S80 Quests</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Russo+One&amp;family=Rubik:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#FFFFFF}a:hover{color:#FFFFFF}
+button{font-family:Rubik, system-ui, sans-serif}
+</style>
+</helmet>
+<div style="position: relative; width: 800px; height: 360px; overflow: hidden; background: radial-gradient(ellipse 420px 200px at 400px 100px, #1E1A52 0%, #0B1020 100%); color: #F4F6FF; font-family: Rubik, system-ui, sans-serif">
+  <header style="position: absolute; left: 24px; right: 24px; top: 10px; height: 44px; display: flex; align-items: center; gap: 12px">
+    <a href="S10-Home.dc.html" aria-label="Back to Home" style="width: 44px; height: 44px; flex-shrink: 0; border-radius: 14px; border: 1px solid rgba(255,255,255,0.14); background: rgba(18,25,51,0.85); display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F4F6FF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 L8 12 L15 19"></path></svg></a>
+    <h1 style="margin: 0; font-family: 'Russo One', Rubik, sans-serif; font-weight: 400; font-size: 22px">Quests</h1>
+    <div role="tablist" aria-label="Quest type" style="display: flex; gap: 4px; padding: 3px; border-radius: 12px; background: #0B1020">
+      <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="2">
+        <button type="button" role="tab" aria-selected="{{ t.sel }}" onClick="{{ t.pick }}" style="height: 34px; padding: 0 14px; border-radius: 10px; border: 0; background: {{ t.bg }}; color: {{ t.fg }}; font-size: 13px; font-weight: 700">{{ t.label }}</button>
+      </sc-for>
+    </div>
+    <span style="font-size: 12px; color: #A9B3D6; font-variant-numeric: tabular-nums">{{ resetText }}</span>
+    <sc-if value="{{ anyReady }}" hint-placeholder-val="{{ true }}">
+      <button type="button" onClick="{{ claimAll }}" style="margin-left: auto; height: 40px; padding: 0 14px; border: 0; border-radius: 12px; background: linear-gradient(180deg, #FFD966 0%, #FFB82E 100%); color: #3A2600; font-size: 13px; font-weight: 700">Claim all ({{ readyCount }})</button>
+    </sc-if>
+  </header>
+
+  <div style="position: absolute; left: 24px; right: 24px; top: 62px; height: 52px; box-sizing: border-box; padding: 0 14px; border-radius: 14px; background: rgba(18,25,51,0.9); display: flex; align-items: center; gap: 14px">
+    <span style="display: flex; flex-direction: column"><span style="font-size: 11px; color: #A9B3D6">Activity</span><span style="font-family: 'Russo One', Rubik, sans-serif; font-size: 18px; font-variant-numeric: tabular-nums">{{ points }} / 100</span></span>
+    <div style="position: relative; flex: 1; height: 40px">
+      <div style="position: absolute; left: 0; right: 0; top: 17px; height: 6px; border-radius: 3px; background: #1A2347"><div style="width: {{ pointsPct }}; height: 100%; border-radius: 3px; background: #A78BFA"></div></div>
+      <sc-for list="{{ chests }}" as="c" hint-placeholder-count="5">
+        <button type="button" onClick="{{ c.tap }}" aria-label="{{ c.aria }}" style="position: absolute; left: {{ c.left }}; top: 0; width: 40px; height: 40px; margin-left: -20px; padding: 0; border-radius: 12px; border: 2px solid {{ c.bd }}; background: #121933; display: flex; align-items: center; justify-content: center; opacity: {{ c.op }}">
+          <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 10 H22 V21 H2 Z M4 4 H20 L22 10 H2 Z" fill="{{ c.fill }}" stroke="#3A2600" stroke-width="1.2"></path></svg>
+        </button>
+      </sc-for>
+    </div>
+  </div>
+
+  <ul style="position: absolute; left: 24px; right: 24px; top: 124px; margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+    <sc-for list="{{ quests }}" as="q" hint-placeholder-count="6">
+      <li style="height: 66px; box-sizing: border-box; padding: 0 10px 0 12px; border-radius: 14px; background: {{ q.bg }}; border: 1px solid {{ q.bd }}; display: flex; align-items: center; gap: 10px; opacity: {{ q.op }}">
+        <span style="flex: 1; display: flex; flex-direction: column; gap: 5px; min-width: 0">
+          <span style="font-size: 13px; font-weight: 700">{{ q.text }}</span>
+          <span style="display: flex; align-items: center; gap: 8px">
+            <span style="flex: 1; height: 6px; border-radius: 3px; background: #0B1020; overflow: hidden; display: block"><span style="display: block; width: {{ q.pct }}; height: 100%; background: {{ q.bar }}"></span></span>
+            <span style="font-size: 11px; color: #A9B3D6; font-variant-numeric: tabular-nums">{{ q.progress }}</span>
+          </span>
+        </span>
+        <span style="display: flex; flex-direction: column; align-items: flex-end; font-size: 11px; font-weight: 700"><span style="color: #C4B5FD">+{{ q.pts }} pts</span><span style="color: #FFE7A3">+{{ q.coins }}</span></span>
+        <sc-if value="{{ q.ready }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ q.claim }}" style="width: 70px; height: 40px; border: 0; border-radius: 10px; background: linear-gradient(180deg, #FFD966 0%, #FFB82E 100%); color: #3A2600; font-size: 12px; font-weight: 700">Claim</button></sc-if>
+        <sc-if value="{{ q.done }}" hint-placeholder-val="{{ false }}"><span style="width: 70px; display: flex; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4ADE80" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Claimed"><path d="M5 12 L10 17 L19 7"></path></svg></span></sc-if>
+        <sc-if value="{{ q.going }}" hint-placeholder-val="{{ true }}"><a href="{{ q.go }}" style="width: 70px; height: 40px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.16); background: #1A2347; color: #F4F6FF; text-decoration: none; font-size: 12px; font-weight: 600; display: flex; align-items: center; justify-content: center">Go</a></sc-if>
+      </li>
+    </sc-for>
+  </ul>
+
+  <sc-if value="{{ hasToast }}" hint-placeholder-val="{{ false }}">
+    <div role="status" style="position: absolute; left: 50%; top: 14px; transform: translateX(-50%); max-width: 380px; padding: 8px 14px; border-radius: 12px; background: #1A2347; border: 1px solid rgba(94,234,212,0.5); font-size: 13px; color: #F4F6FF; text-align: center">{{ toast }}</div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":800,"height":360}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { tab: 'daily', claimedD: [1, 4], claimedW: [2], chests: [20, 40], toast: '' }; }
+  componentWillUnmount() { clearTimeout(this._t); }
+  renderVals() {
+    var self = this;
+    var st = this.state;
+    var say = function (msg) { clearTimeout(self._t); self.setState({ toast: msg }); self._t = setTimeout(function () { self.setState({ toast: '' }); }, 1800); };
+    var DAILY = [['Win 3 battles', 3, 3, 20, 300, 'S22-StageDetail.dc.html'], ['Use 5 skills', 5, 5, 10, 200, 'S22-StageDetail.dc.html'], ['Land 3 Perfect Guards', 1, 3, 20, 300, 'S22-StageDetail.dc.html'], ['Forge 1 Shape', 0, 1, 20, 300, 'S51-Forge.dc.html'], ['Clear 1 challenge', 1, 1, 20, 300, 'S64-Challenges.dc.html'], ['Level up any Shape', 0, 1, 10, 200, 'S40-Collection.dc.html']];
+    var WEEKLY = [['Win 25 battles', 14, 25, 30, 1500, 'S22-StageDetail.dc.html'], ['Clear 10 campaign stages', 10, 10, 30, 1500, 'S20-WorldMap.dc.html'], ['Reach a 30-hit combo', 30, 30, 20, 1000, 'S22-StageDetail.dc.html'], ['Fuse 2 Shapes', 0, 2, 30, 1500, 'S53-Fusion.dc.html'], ['Win 10 Arena fights', 3, 10, 30, 1500, 'S60-Modes.dc.html'], ['Earn 30 campaign stars', 18, 30, 30, 1500, 'S20-WorldMap.dc.html']];
+    var daily = st.tab === 'daily';
+    var list = daily ? DAILY : WEEKLY;
+    var claimed = daily ? st.claimedD : st.claimedW;
+    var key = daily ? 'claimedD' : 'claimedW';
+    var points = 20 * st.claimedD.length + 20;
+    var ready = [];
+    var quests = list.map(function (q, i) {
+      var complete = q[1] >= q[2], done = claimed.indexOf(i) >= 0, isReady = complete && !done;
+      if (isReady) ready.push(i);
+      return {
+        text: q[0], progress: q[1] + ' / ' + q[2], pct: Math.round(q[1] / q[2] * 100) + '%', pts: q[3], coins: q[4].toLocaleString('en-US'), go: q[5],
+        ready: isReady, done: done, going: !complete, bar: complete ? '#4ADE80' : '#A78BFA',
+        bg: isReady ? 'linear-gradient(90deg, #3A2A08 0%, #121933 100%)' : '#121933', bd: isReady ? 'rgba(255,200,61,0.6)' : 'rgba(255,255,255,0.08)', op: done ? '0.6' : '1',
+        claim: function () { var o = {}; o[key] = self.state[key].concat([i]); self.setState(o); }
+      };
+    });
+    return {
+      tabs: [['daily', 'Daily'], ['weekly', 'Weekly']].map(function (x) { var on = st.tab === x[0]; return { label: x[1], sel: on ? 'true' : 'false', bg: on ? '#4F46E5' : 'transparent', fg: on ? '#FFFFFF' : '#C9D2F2', pick: function () { self.setState({ tab: x[0] }); } }; }),
+      resetText: daily ? 'Resets in 05:12:09' : 'Resets in 3d 4h',
+      points: points, pointsPct: Math.min(100, points) + '%',
+      chests: [20, 40, 60, 80, 100].map(function (n) {
+        var open = st.chests.indexOf(n) >= 0, can = points >= n && !open;
+        return { left: (n * 0.94) + '%', bd: can ? '#FFC83D' : open ? 'rgba(74,222,128,0.6)' : 'rgba(255,255,255,0.14)', fill: can ? '#FFC83D' : open ? '#5C6688' : '#8C96BE', op: open ? '0.6' : '1', aria: n + ' point chest, ' + (open ? 'opened' : can ? 'ready to open' : 'locked'),
+          tap: function () { if (can) { self.setState({ chests: self.state.chests.concat([n]) }); say('Chest opened: +1,000 Coins and 10 Gems.'); } else if (open) say('Already opened.'); else say('Earn ' + (n - points) + ' more activity points to open it.'); } };
+      }),
+      quests: quests, anyReady: ready.length > 0, readyCount: ready.length,
+      claimAll: function () { var o = {}; o[key] = self.state[key].concat(ready); self.setState(o); },
+      hasToast: !!st.toast, toast: st.toast
+    };
+  }
+}
+</script>
+</body>
+</html>

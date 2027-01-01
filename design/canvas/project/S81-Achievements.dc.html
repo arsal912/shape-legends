@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>S81 Achievements</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Russo+One&amp;family=Rubik:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#FFFFFF}a:hover{color:#FFFFFF}
+button{font-family:Rubik, system-ui, sans-serif}
+</style>
+</helmet>
+<div style="position: relative; width: 800px; height: 360px; overflow: hidden; background: radial-gradient(ellipse 420px 200px at 500px 120px, #2A2008 0%, #0B1020 100%); color: #F4F6FF; font-family: Rubik, system-ui, sans-serif">
+  <header style="position: absolute; left: 24px; right: 24px; top: 10px; height: 44px; display: flex; align-items: center; gap: 12px">
+    <a href="S11-Profile.dc.html" aria-label="Back to profile" style="width: 44px; height: 44px; flex-shrink: 0; border-radius: 14px; border: 1px solid rgba(255,255,255,0.14); background: rgba(18,25,51,0.85); display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F4F6FF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 L8 12 L15 19"></path></svg></a>
+    <h1 style="margin: 0; font-family: 'Russo One', Rubik, sans-serif; font-weight: 400; font-size: 22px">Achievements</h1>
+    <span style="font-size: 12px; color: #A9B3D6">Every achievement has endless tiers. Goals go 10, 25, 50, 100, 250…</span>
+  </header>
+
+  <div role="tablist" aria-label="Categories" style="position: absolute; left: 24px; top: 64px; width: 170px; display: flex; flex-direction: column; gap: 8px">
+    <sc-for list="{{ cats }}" as="c" hint-placeholder-count="4">
+      <button type="button" role="tab" aria-selected="{{ c.sel }}" onClick="{{ c.pick }}" style="position: relative; height: 56px; box-sizing: border-box; padding: 0 12px; border-radius: 14px; border: 2px solid {{ c.bd }}; background: {{ c.bg }}; color: #F4F6FF; display: flex; align-items: center; gap: 10px; text-align: left">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="{{ c.color }}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ c.icon }}"></path></svg>
+        <span style="font-size: 14px; font-weight: 700">{{ c.label }}</span>
+        <sc-if value="{{ c.hasReady }}" hint-placeholder-val="{{ false }}"><span style="position: absolute; top: -5px; right: -5px; min-width: 20px; height: 20px; padding: 0 5px; box-sizing: border-box; border-radius: 999px; background: #E11D48; color: #FFFFFF; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center">{{ c.ready }}</span></sc-if>
+      </button>
+    </sc-for>
+  </div>
+
+  <ul role="tabpanel" style="position: absolute; left: 210px; top: 64px; width: 566px; margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px">
+    <sc-for list="{{ items }}" as="a" hint-placeholder-count="4">
+      <li style="height: 64px; box-sizing: border-box; padding: 0 10px 0 8px; border-radius: 14px; background: {{ a.bg }}; border: 1px solid {{ a.bd }}; display: flex; align-items: center; gap: 12px">
+        <span style="position: relative; width: 48px; height: 48px; flex-shrink: 0">
+          <svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 2 L44 13 L44 35 L24 46 L4 35 L4 13 Z" fill="{{ a.medal }}" stroke="#3A2600" stroke-width="2"></path></svg>
+          <span style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: 'Russo One', Rubik, sans-serif; font-size: 16px; color: #1A1204">{{ a.tier }}</span>
+        </span>
+        <span style="flex: 1; display: flex; flex-direction: column; gap: 4px; min-width: 0">
+          <span style="font-size: 14px; font-weight: 700">{{ a.name }} <span style="font-size: 12px; font-weight: 500; color: #A9B3D6">· {{ a.desc }}</span></span>
+          <span style="display: flex; align-items: center; gap: 8px">
+            <span style="flex: 1; height: 6px; border-radius: 3px; background: #0B1020; overflow: hidden; display: block"><span style="display: block; width: {{ a.pct }}; height: 100%; background: {{ a.bar }}"></span></span>
+            <span style="font-size: 11px; color: #A9B3D6; font-variant-numeric: tabular-nums">{{ a.progress }}</span>
+          </span>
+        </span>
+        <span style="font-size: 12px; font-weight: 700; color: #5EEAD4; white-space: nowrap">+{{ a.gems }} Gems</span>
+        <sc-if value="{{ a.isReady }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ a.claim }}" style="width: 72px; height: 40px; border: 0; border-radius: 10px; background: linear-gradient(180deg, #FFD966 0%, #FFB82E 100%); color: #3A2600; font-size: 12px; font-weight: 700">Claim</button></sc-if>
+        <sc-if value="{{ a.notReady }}" hint-placeholder-val="{{ true }}"><span style="width: 72px; text-align: center; font-size: 11px; color: #8C96BE">Next tier {{ a.nextTier }}</span></sc-if>
+      </li>
+    </sc-for>
+  </ul>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":800,"height":360}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { cat: 0, bumped: {} }; }
+  renderVals() {
+    var self = this;
+    var st = this.state;
+    var TH = function (k) { var base = [10, 25, 50]; return base[k % 3] * Math.pow(10, Math.floor(k / 3)); };
+    var CATS = [
+      { label: 'Battle', color: '#FF8A4C', icon: 'M14.5 3 L21 3 L21 9.5 L11 19.5 L8.5 17 L6.5 19 L5 17.5 L7 15.5 L4.5 13 Z', list: [['Battle Winner', 'win battles', 168], ['Combo Artist', 'best combo', 50], ['Perfect Defender', 'Perfect Guards', 92], ['Ultimate Finisher', 'KOs with an Ultimate', 40]] },
+      { label: 'Collection', color: '#C4B5FD', icon: 'M4 4 H11 V11 H4 Z M13 4 H20 V11 H13 Z M4 13 H11 V20 H4 Z M13 13 H20 V20 H13 Z', list: [['Shape Hunter', 'Shapes found', 124], ['Forge Master', 'Shapes forged', 61], ['Fusion Scientist', 'fusions', 10], ['Legend Keeper', 'Legendary Shapes', 3]] },
+      { label: 'Progress', color: '#5EEAD4', icon: 'M5 21 V4 M5 4 H16 L14 8 L16 12 H5', list: [['Campaign Hero', 'stages cleared', 26], ['Tower Climber', 'best floor', 12], ['Star Collector', 'campaign stars', 72], ['Season Veteran', 'seasons played', 0]] },
+      { label: 'Mastery', color: '#FFC83D', icon: 'M12 2 L14.9 8.6 L22 9.3 L16.6 14 L18.2 21 L12 17.3 L5.8 21 L7.4 14 L2 9.3 L9.1 8.6 Z', list: [['Element Expert', 'advantage hits', 880], ['Untouchable', 'flawless wins', 25], ['Tag Master', 'tag-in strikes', 310], ['Big Numbers', 'highest single hit', 9840]] }
+    ];
+    var build = function (ci) {
+      return CATS[ci].list.map(function (a, i) {
+        var id = ci + '-' + i, v = a[2], k = 0;
+        while (TH(k) <= v) k++;
+        var claimedTiers = st.bumped[id] || 0;
+        var readyTier = (v >= TH(k - 1) && k > 0 && (ci * 7 + i) % 3 === 1 && !claimedTiers);
+        var next = TH(k);
+        return {
+          id: id, name: a[0], desc: a[1], tier: String(k + (claimedTiers ? 0 : 0)), nextTier: k + 1,
+          progress: v.toLocaleString('en-US') + ' / ' + next.toLocaleString('en-US'), pct: Math.round(v / next * 100) + '%',
+          gems: 10 * (k + 1), isReady: readyTier, notReady: !readyTier,
+          medal: k >= 6 ? '#FF9BE0' : k >= 4 ? '#FFC83D' : k >= 2 ? '#CBD5E1' : '#D6A36B', bar: readyTier ? '#4ADE80' : '#FFC83D',
+          bg: readyTier ? 'linear-gradient(90deg, #3A2A08 0%, #121933 100%)' : '#121933', bd: readyTier ? 'rgba(255,200,61,0.6)' : 'rgba(255,255,255,0.08)',
+          claim: function () { var b = Object.assign({}, self.state.bumped); b[id] = 1; self.setState({ bumped: b }); }
+        };
+      });
+    };
+    return {
+      cats: CATS.map(function (c, i) { var on = st.cat === i; var r = build(i).filter(function (x) { return x.isReady; }).length; return { label: c.label, color: c.color, icon: c.icon, sel: on ? 'true' : 'false', bd: on ? c.color : 'rgba(255,255,255,0.08)', bg: on ? '#1A2347' : '#121933', ready: r, hasReady: r > 0, pick: function () { self.setState({ cat: i }); } }; }),
+      items: build(st.cat)
+    };
+  }
+}
+</script>
+</body>
+</html>
