@@ -680,6 +680,8 @@ class Battle(val setup: BattleSetup, val b: Balance) {
             perfectGuards = p.perfectGuards, maxCombo = p.fighters.maxOf { it.maxCombo }, ultimates = p.ultimates,
             fightersLost = p.lost, kos = sides[1].lost, hits = p.fighters.sumOf { it.hitsLanded }, skillsUsed = p.skillsUsed,
             damageDealt = p.fighters.sumOf { it.damageDealt }.toLong(),
+            enemyHpPercent = (sides[1].hpFrac() * 100).toInt(),
+            timeUp = limitTicks > 0 && tick >= limitTicks,
         )
     }
 

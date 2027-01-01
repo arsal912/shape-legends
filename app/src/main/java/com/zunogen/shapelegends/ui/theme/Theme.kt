@@ -14,6 +14,7 @@ import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.LineHeightStyle
+import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import com.zunogen.shapelegends.R
 import com.zunogen.shapelegends.game.model.Element
@@ -102,6 +103,16 @@ fun Rarity.frameBrush(): Brush = when (this) {
 
 val LocalZunoType = staticCompositionLocalOf { ZunoTypography() }
 
+/** Default for every Text: Rubik, CSS-like line height (1.2 em), no extra tracking, no font padding. */
+val BaseText = TextStyle(
+    fontFamily = Rubik,
+    color = ZunoColors.textPrimary,
+    letterSpacing = 0.sp,
+    lineHeight = 1.2.em,
+    lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None),
+    platformStyle = androidx.compose.ui.text.PlatformTextStyle(includeFontPadding = false),
+)
+
 object Zuno {
     val type: ZunoTypography @Composable get() = LocalZunoType.current
 }
@@ -121,6 +132,8 @@ fun ZunoTheme(content: @Composable () -> Unit) {
         CompositionLocalProvider(
             LocalZunoType provides ZunoTypography(),
             LocalIndication provides NoRippleIndication,
+            // Material's default body style (24 sp line height, 0.5 sp tracking) must not leak into our text.
+            androidx.compose.material3.LocalTextStyle provides BaseText,
             content = content,
         )
     }

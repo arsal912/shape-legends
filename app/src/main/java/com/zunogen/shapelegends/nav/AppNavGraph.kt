@@ -1,0 +1,150 @@
+package com.zunogen.shapelegends.nav
+
+import android.app.Activity
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.runtime.Composable
+import androidx.navigation.NavHostController
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.toRoute
+import com.zunogen.shapelegends.AppContainer
+import com.zunogen.shapelegends.battle.BattleNav
+import com.zunogen.shapelegends.battle.BattleScreen
+import com.zunogen.shapelegends.battle.Modes
+import com.zunogen.shapelegends.feature.campaign.BossIntroScreen
+import com.zunogen.shapelegends.feature.campaign.ChapterMapScreen
+import com.zunogen.shapelegends.feature.campaign.DefeatScreen
+import com.zunogen.shapelegends.feature.campaign.LevelUpScreen
+import com.zunogen.shapelegends.feature.campaign.ResultNav
+import com.zunogen.shapelegends.feature.campaign.StageDetailScreen
+import com.zunogen.shapelegends.feature.campaign.TeamScreen
+import com.zunogen.shapelegends.feature.campaign.TimeUpScreen
+import com.zunogen.shapelegends.feature.campaign.VersusScreen
+import com.zunogen.shapelegends.feature.campaign.VictoryScreen
+import com.zunogen.shapelegends.feature.campaign.WorldMapScreen
+import com.zunogen.shapelegends.feature.ftue.LoadingScreen
+import com.zunogen.shapelegends.feature.ftue.NameScreen
+import com.zunogen.shapelegends.feature.ftue.SplashScreen
+import com.zunogen.shapelegends.feature.ftue.StarterScreen
+import com.zunogen.shapelegends.feature.ftue.TutorialDoneScreen
+import com.zunogen.shapelegends.feature.ftue.WelcomeScreen
+import com.zunogen.shapelegends.feature.home.HomeNav
+import com.zunogen.shapelegends.feature.home.HomeScreen
+import com.zunogen.shapelegends.ftueNext
+import com.zunogen.shapelegends.ui.components.Toaster
+
+/** Single-activity navigation graph. Every design screen ID maps to one route. */
+@Composable
+fun AppNavGraph(nav: NavHostController, app: AppContainer, activity: Activity, toaster: Toaster) {
+    fun soon(what: String) = toaster.show("$what arrives in the next build.")
+    fun home() { if (!nav.popBackStack(S10Home, false)) nav.navigate(S10Home) { popUpTo(0) { inclusive = true } } }
+
+    val resultNav = object : ResultNav {
+        private fun last() = app.store.current.lastResult
+        override fun home() = home()
+        override fun replay() { last()?.let { nav.navigate(S24Versus(it.mode, it.key)) { popUpTo(S10Home) } } }
+        override fun upgrade(shapeId: Long) = soon("Shape upgrades")
+        override fun next(stage: Long) { nav.navigate(S22StageDetail(stage)) { popUpTo(S10Home) } }
+        override fun levelUp() { nav.navigate(S36LevelUp) }
+        override fun editTeam() { last()?.let { nav.navigate(S23Team(it.mode, it.key)) { popUpTo(S10Home) } } }
+        override fun howToPlay() = soon("How to play")
+        override fun defeatTips() { nav.navigate(S34Defeat) { popUpTo(S10Home) } }
+        override fun victory() { nav.navigate(S33Victory) { popUpTo(S10Home) } }
+    }
+
+    NavHost(
+        nav, startDestination = S01Splash,
+        enterTransition = { fadeIn(tween(200)) }, exitTransition = { fadeOut(tween(200)) },
+        popEnterTransition = { fadeIn(tween(200)) }, popExitTransition = { fadeOut(tween(200)) },
+    ) {
+        composable<S01Splash> { SplashScreen { nav.navigate(S02Loading) { popUpTo(S01Splash) { inclusive = true } } } }
+        composable<S02Loading> { LoadingScreen { nav.navigate(ftueNext(app.store.current)) { popUpTo(S02Loading) { inclusive = true } } } }
+        composable<S03Welcome> { WelcomeScreen { nav.navigate(S04Starter) } }
+        composable<S04Starter> { StarterScreen { nav.navigate(S05Name) { popUpTo(S03Welcome) { inclusive = true } } } }
+        composable<S05Name> { NameScreen { nav.navigate(ftueNext(app.store.current)) { popUpTo(0) { inclusive = true } } } }
+        composable<S06Tutorial> {
+            BattleScreen(Modes.TUTORIAL, "0", object : BattleNav {
+                override fun results(outcome: String, timeUp: Boolean) = Unit
+                override fun replay() = Unit
+                override fun home() = Unit
+                override fun settings() = Unit
+                override fun tutorialDone() { nav.navigate(S07TutorialDone) { popUpTo(0) { inclusive = true } } }
+            })
+        }
+        composable<S07TutorialDone> { TutorialDoneScreen { nav.navigate(S10Home) { popUpTo(0) { inclusive = true } } } }
+
+        composable<S10Home> {
+            HomeScreen(object : HomeNav {
+                override fun profile() = soon("Profile")
+                override fun settings() = soon("Settings")
+                override fun purchase(currency: String) = soon("$currency sources")
+                override fun quests() = soon("Quests")
+                override fun daily() = soon("Daily rewards")
+                override fun inbox() = soon("Inbox")
+                override fun shop() = soon("Shop")
+                override fun collection() = soon("Shapes")
+                override fun team() = nav.navigate(S23Team())
+                override fun shapeLab() = soon("Shape Lab")
+                override fun season() = soon("Season")
+                override fun campaign() = nav.navigate(S20WorldMap)
+                override fun tower() = soon("Tower")
+                override fun arena() = soon("Arena")
+                override fun challenges() = soon("Challenges")
+                override fun battle(stage: Long) = nav.navigate(S22StageDetail(stage))
+                override fun exit() = activity.finish()
+            })
+        }
+
+        // Campaign.
+        composable<S20WorldMap> {
+            WorldMapScreen(onBack = { nav.popBackStack() }, onChapter = { nav.navigate(S21ChapterMap(it)) }, onContinue = { nav.navigate(S22StageDetail(it)) })
+        }
+        composable<S21ChapterMap> { e ->
+            val r = e.toRoute<S21ChapterMap>()
+            ChapterMapScreen(r.chapter, onBack = { nav.popBackStack() }, onStage = { nav.navigate(S22StageDetail(it)) }, onBossPreview = { nav.navigate(S37BossIntro(it)) })
+        }
+        composable<S22StageDetail> { e ->
+            val r = e.toRoute<S22StageDetail>()
+            StageDetailScreen(
+                r.stage, onBack = { nav.popBackStack() },
+                onTeam = { nav.navigate(S23Team(Modes.CAMPAIGN, r.stage.toString())) },
+                onBattle = { nav.navigate(S23Team(Modes.CAMPAIGN, r.stage.toString())) },
+            )
+        }
+        composable<S37BossIntro> { e ->
+            val r = e.toRoute<S37BossIntro>()
+            BossIntroScreen(r.stage, onBack = { nav.popBackStack() }, onFight = { nav.navigate(S24Versus(Modes.CAMPAIGN, r.stage.toString())) })
+        }
+        composable<S23Team> { e ->
+            val r = e.toRoute<S23Team>()
+            TeamScreen(r.mode, r.key, onBack = { nav.popBackStack() }, onStart = if (r.mode.isEmpty()) null else ({ nav.navigate(S24Versus(r.mode, r.key)) }))
+        }
+        composable<S24Versus> { e ->
+            val r = e.toRoute<S24Versus>()
+            VersusScreen(r.mode, r.key) { nav.navigate(S30Battle(r.mode, r.key)) { popUpTo(S24Versus(r.mode, r.key)) { inclusive = true } } }
+        }
+        composable<S30Battle> { e ->
+            val r = e.toRoute<S30Battle>()
+            BattleScreen(r.mode, r.key, object : BattleNav {
+                override fun results(outcome: String, timeUp: Boolean) {
+                    val dest: Any = when {
+                        timeUp -> S35TimeUp
+                        outcome == "win" -> S33Victory
+                        else -> S34Defeat
+                    }
+                    nav.navigate(dest) { popUpTo(S30Battle(r.mode, r.key)) { inclusive = true } }
+                }
+                override fun replay() { nav.navigate(S24Versus(r.mode, r.key)) { popUpTo(S30Battle(r.mode, r.key)) { inclusive = true } } }
+                override fun home() = home()
+                override fun settings() = soon("Settings")
+                override fun tutorialDone() = Unit
+            })
+        }
+        composable<S33Victory> { VictoryScreen(resultNav) }
+        composable<S34Defeat> { DefeatScreen(resultNav) }
+        composable<S35TimeUp> { TimeUpScreen(resultNav) }
+        composable<S36LevelUp> { LevelUpScreen { nav.popBackStack() } }
+    }
+}

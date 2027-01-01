@@ -69,6 +69,7 @@ data class Profile(
     val frame: String = "Ember",
     val level: Int = 1,
     val xp: Long = 0,
+    val titles: List<String> = listOf("Shape Seeker"),
 )
 
 /** Currencies. All arithmetic saturates: balances never wrap and never go negative. */
@@ -142,6 +143,8 @@ data class CampaignState(
     /** Chapter chest claims: "chapter:threshold". */
     val chests: Set<String> = emptySet(),
     val generatorVersion: Int = 1,
+    val sweepDay: Long = -1,
+    val sweepsUsed: Int = 0,
 ) {
     fun starsIn(chapter: Long, perChapter: Int): Int {
         val start = chapter * perChapter
@@ -290,6 +293,11 @@ data class BattleRecord(
     val ultimates: Int = 0,
     val hpPercent: Int = 0,
     val ratingDelta: Int = 0,
+    val enemyHpPercent: Int = 0,
+    val timeUp: Boolean = false,
+    val fromLevel: Int = 0,
+    val hits: Int = 0,
+    val damage: Long = 0,
 )
 
 /** Clock-safety bookkeeping (see TimeGuard). */

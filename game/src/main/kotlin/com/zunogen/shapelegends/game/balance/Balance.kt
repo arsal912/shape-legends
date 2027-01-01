@@ -146,6 +146,8 @@ data class EconomyBalance(
         RewardSpec(coins = 3_000), RewardSpec(gems = 40), RewardSpec(cores = 3),
     ),
     val dailyLoginScalePerWeek: Double = 0.15,
+    val levelUpGems: Long = 100,
+    val levelUpSlotsEvery: Int = 5,
 )
 
 @Serializable
@@ -180,6 +182,7 @@ data class CampaignBalance(
     val firstClearCores: Long = 1,
     val seasonXp: Long = 80,
     val sweepStars: Int = 3,
+    val sweepsPerDay: Int = 10,
     val boostAfterLosses: Int = 3,
     val boostMultiplier: Double = 1.10,
     val chapterChestStars: List<Int> = listOf(10, 20, 30),

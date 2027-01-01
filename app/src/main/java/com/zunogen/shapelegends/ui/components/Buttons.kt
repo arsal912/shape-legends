@@ -63,7 +63,7 @@ fun Modifier.pressable(
         .clickable(interaction, indication = null, enabled = enabled, role = role) { cue(fx); onClick() }
 }
 
-enum class ButtonKind { Primary, Secondary, Reward, Danger, Success, Ghost, Disabled }
+enum class ButtonKind { Primary, Secondary, Reward, Danger, Alert, Success, Ghost, Disabled }
 
 private fun ButtonKind.brush(): Brush = when (this) {
     ButtonKind.Primary -> ZunoBrush.primaryButton
@@ -71,12 +71,13 @@ private fun ButtonKind.brush(): Brush = when (this) {
     ButtonKind.Reward -> ZunoBrush.reward
     ButtonKind.Danger -> Brush.linearGradient(listOf(ZunoColors.surfaceRaised2, ZunoColors.surfaceRaised2))
     ButtonKind.Success -> ZunoBrush.success
+    ButtonKind.Alert -> ZunoBrush.danger
     ButtonKind.Ghost -> Brush.linearGradient(listOf(Color.Transparent, Color.Transparent))
     ButtonKind.Disabled -> Brush.linearGradient(listOf(ZunoColors.disabledFill, ZunoColors.disabledFill))
 }
 
 private fun ButtonKind.content(): Color = when (this) {
-    ButtonKind.Primary, ButtonKind.Success -> Color.White
+    ButtonKind.Primary, ButtonKind.Success, ButtonKind.Alert -> Color.White
     ButtonKind.Secondary, ButtonKind.Ghost -> ZunoColors.textPrimary
     ButtonKind.Reward -> ZunoColors.feedbackRewardInk
     ButtonKind.Danger -> ZunoColors.feedbackDangerText
@@ -84,7 +85,7 @@ private fun ButtonKind.content(): Color = when (this) {
 }
 
 private fun ButtonKind.borderColor(): Color? = when (this) {
-    ButtonKind.Primary -> Color.White.copy(alpha = 0.18f)
+    ButtonKind.Primary, ButtonKind.Alert -> Color.White.copy(alpha = 0.18f)
     ButtonKind.Secondary, ButtonKind.Ghost -> Color.White.copy(alpha = 0.16f)
     ButtonKind.Danger -> ZunoColors.feedbackDanger.copy(alpha = 0.5f)
     else -> null

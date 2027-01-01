@@ -85,7 +85,7 @@ fun ShapeLegendsRoot(app: AppContainer, activity: Activity) {
             Box(Modifier.fillMaxSize().background(ZunoColors.surfaceBase)) {
                 DesignFrame(textScale = if (settings.largerText) 1.2f else 1f) {
                     val nav = rememberNavController()
-                    AppNavHost(nav, app, activity, toaster)
+                    com.zunogen.shapelegends.nav.AppNavGraph(nav, app, activity, toaster)
                     // Music follows the screen: battle tracks in battle, the menu theme elsewhere.
                     val entry by nav.currentBackStackEntryAsState()
                     val route = entry?.destination?.route ?: ""
@@ -105,66 +105,3 @@ fun ShapeLegendsRoot(app: AppContainer, activity: Activity) {
     }
 }
 
-@Composable
-private fun AppNavHost(nav: NavHostController, app: AppContainer, activity: Activity, toaster: Toaster) {
-    NavHost(
-        nav, startDestination = S01Splash,
-        enterTransition = { fadeIn(tween(200)) }, exitTransition = { fadeOut(tween(200)) },
-        popEnterTransition = { fadeIn(tween(200)) }, popExitTransition = { fadeOut(tween(200)) },
-    ) {
-        composable<S01Splash> {
-            SplashScreen { nav.navigate(S02Loading) { popUpTo(S01Splash) { inclusive = true } } }
-        }
-        composable<S02Loading> {
-            LoadingScreen {
-                val s = app.store.current
-                nav.navigate(ftueNext(s)) { popUpTo(S02Loading) { inclusive = true } }
-            }
-        }
-        composable<S03Welcome> { WelcomeScreen { nav.navigate(S04Starter) } }
-        composable<S04Starter> { StarterScreen { nav.navigate(S05Name) { popUpTo(S03Welcome) { inclusive = true } } } }
-        composable<S05Name> { NameScreen { nav.navigate(ftueNext(app.store.current)) { popUpTo(0) { inclusive = true } } } }
-        composable<S06Tutorial> {
-            BattleScreen(Modes.TUTORIAL, "0", object : BattleNav {
-                override fun results(outcome: String, timeUp: Boolean) = Unit
-                override fun replay() = Unit
-                override fun home() = Unit
-                override fun settings() = Unit
-                override fun tutorialDone() { nav.navigate(S07TutorialDone) { popUpTo(0) { inclusive = true } } }
-            })
-        }
-        composable<S07TutorialDone> { TutorialDoneScreen { nav.navigate(S10Home) { popUpTo(0) { inclusive = true } } } }
-        composable<S30Battle> { entry ->
-            val r = entry.toRoute<S30Battle>()
-            BattleScreen(r.mode, r.key, object : BattleNav {
-                override fun results(outcome: String, timeUp: Boolean) { nav.popBackStack(S10Home, false) }
-                override fun replay() { nav.navigate(S30Battle(r.mode, r.key)) { popUpTo(S10Home) } }
-                override fun home() { nav.popBackStack(S10Home, false) }
-                override fun settings() = toaster.show("Settings arrives in the next build.")
-                override fun tutorialDone() = Unit
-            })
-        }
-        composable<S10Home> {
-            HomeScreen(object : HomeNav {
-                private fun soon(what: String) = toaster.show("$what arrives in the next build.")
-                override fun profile() = soon("Profile")
-                override fun settings() = soon("Settings")
-                override fun purchase(currency: String) = soon("$currency sources")
-                override fun quests() = soon("Quests")
-                override fun daily() = soon("Daily rewards")
-                override fun inbox() = soon("Inbox")
-                override fun shop() = soon("Shop")
-                override fun collection() = soon("Shapes")
-                override fun team() = soon("Team")
-                override fun shapeLab() = soon("Shape Lab")
-                override fun season() = soon("Season")
-                override fun campaign() = soon("Campaign")
-                override fun tower() = soon("Tower")
-                override fun arena() = soon("Arena")
-                override fun challenges() = soon("Challenges")
-                override fun battle(stage: Long) = nav.navigate(S30Battle(Modes.CAMPAIGN, stage.toString()))
-                override fun exit() = activity.finish()
-            })
-        }
-    }
-}

@@ -230,7 +230,9 @@
                 "chests": 0
             }
         ],
-        "dailyLoginScalePerWeek": 0.15
+        "dailyLoginScalePerWeek": 0.15,
+        "levelUpGems": 100,
+        "levelUpSlotsEvery": 5
     },
     "campaign": {
         "stagesPerChapter": 10,
@@ -255,6 +257,7 @@
         "firstClearCores": 1,
         "seasonXp": 80,
         "sweepStars": 3,
+        "sweepsPerDay": 10,
         "boostAfterLosses": 3,
         "boostMultiplier": 1.1,
         "chapterChestStars": [
@@ -317,7 +320,7 @@
         "powerPerRating": 6.5
     },
     "season": {
-        "epochDay": 20822,
+        "epochDay": 20815,
         "lengthDays": 28,
         "passTiers": 50,
         "xpPerTier": 1000,

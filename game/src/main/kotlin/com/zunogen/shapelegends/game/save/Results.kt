@@ -111,6 +111,7 @@ object Results {
                 playerLevelUp = x.profile.level > levelBefore, newPlayerLevel = x.profile.level,
                 durationSec = st.seconds, maxCombo = st.maxCombo, perfectGuards = st.perfectGuards, tags = st.tags,
                 ultimates = st.ultimates, hpPercent = st.hpPercent,
+                enemyHpPercent = st.enemyHpPercent, timeUp = st.timeUp, fromLevel = levelBefore, hits = st.hits, damage = st.damageDealt,
             ),
         )
     }

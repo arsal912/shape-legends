@@ -132,10 +132,83 @@ object GameLogic {
         var level = s.profile.level
         var cur = Wallet.sat(s.profile.xp, xp)
         var guard = 0
+        var x = s
         while (cur >= Formulas.playerXpToNext(level, b) && guard < 10_000) {
             cur -= Formulas.playerXpToNext(level, b); level++; guard++
+            x = levelPerks(x, level, b)
         }
-        return s.copy(profile = s.profile.copy(level = level, xp = cur))
+        return x.copy(profile = x.profile.copy(level = level, xp = cur))
+    }
+
+    /** Account titles unlocked by level (S36 shows them as level-up perks). */
+    val TITLES = linkedMapOf(
+        1 to "Shape Seeker", 5 to "Shape Tamer", 10 to "Element Adept", 15 to "Combo Artist", 20 to "Arena Hopeful",
+        30 to "Shape Master", 40 to "Elemental Sage", 50 to "Legend Forger", 75 to "Mythic Mind", 100 to "Eternal Legend",
+    )
+
+    data class Perks(val gems: Long, val slots: Int, val title: String?)
+
+    fun perksFor(level: Int, b: Balance): Perks = Perks(
+        gems = b.economy.levelUpGems,
+        slots = if (level % b.economy.levelUpSlotsEvery == 0) b.economy.slotExpansion else 0,
+        title = TITLES[level],
+    )
+
+    private fun levelPerks(s: SaveState, level: Int, b: Balance): SaveState {
+        val p = perksFor(level, b)
+        return s.copy(
+            wallet = s.wallet.add(RewardSpec(gems = p.gems)),
+            slots = s.slots + p.slots,
+            profile = if (p.title != null) s.profile.copy(titles = (s.profile.titles + p.title).distinct(), title = p.title) else s.profile,
+        )
+    }
+
+    // ---- Team -----------------------------------------------------------------------------------
+
+    /** Sets the active team (up to 3 owned, distinct Shapes; leader first) and remembers it in preset [preset]. */
+    fun setTeam(s: SaveState, ids: List<Long>, preset: Int = -1): SaveState {
+        val clean = ids.filter { id -> s.shapes.any { it.id == id } }.distinct().take(3)
+        if (clean.isEmpty()) return s
+        var presets = s.presets
+        if (preset >= 0) {
+            presets = List(maxOf(3, presets.size)) { i -> presets.getOrElse(i) { TeamPreset("${i + 1}", emptyList()) } }
+            presets = presets.mapIndexed { i, p -> if (i == preset) p.copy(ids = clean) else p }
+        }
+        return s.copy(team = clean, presets = presets)
+    }
+
+    /** Best team by power, with a bonus for element advantage against [enemies]. */
+    fun autoTeam(s: SaveState, enemies: List<com.zunogen.shapelegends.game.model.Element>, b: Balance): List<Long> =
+        s.shapes.sortedByDescending { sh ->
+            val adv = enemies.count { sh.genome.element.beats(it) } - enemies.count { it.beats(sh.genome.element) }
+            sh.power(b) * (1.0 + 0.15 * adv)
+        }.take(3).map { it.id }
+
+    // ---- Campaign extras ------------------------------------------------------------------------
+
+    /** Chapter star chests at 10/20/30 stars. Claim id "chest:<chapter>:<threshold>". */
+    fun claimChapterChest(s: SaveState, chapter: Long, threshold: Int, b: Balance): SaveState {
+        if (s.campaign.starsIn(chapter, b.campaign.stagesPerChapter) < threshold) return s
+        val key = "$chapter:$threshold"
+        if (key in s.campaign.chests) return s
+        val x = grant(s, com.zunogen.shapelegends.game.content.StageGenerator.chestReward(chapter, threshold, b), b)
+        return x.copy(campaign = x.campaign.copy(chests = x.campaign.chests + key))
+    }
+
+    fun setBoost(s: SaveState, stage: Long, on: Boolean): SaveState =
+        s.copy(flags = if (on) s.flags + "boost:$stage" else s.flags - "boost:$stage")
+
+    fun sweepsLeft(s: SaveState, day: Long, b: Balance): Int =
+        if (s.campaign.sweepDay != day) b.campaign.sweepsPerDay else (b.campaign.sweepsPerDay - s.campaign.sweepsUsed).coerceAtLeast(0)
+
+    /** Sweep: instant repeat reward for a 3-star stage, limited per day. */
+    fun sweep(s: SaveState, stage: Long, day: Long, week: Long, b: Balance): SaveState {
+        if ((s.campaign.stars[stage] ?: 0) < b.campaign.sweepStars || sweepsLeft(s, day, b) <= 0) return s
+        val used = if (s.campaign.sweepDay == day) s.campaign.sweepsUsed else 0
+        var x = s.copy(campaign = s.campaign.copy(sweepDay = day, sweepsUsed = used + 1))
+        x = grant(x, com.zunogen.shapelegends.game.content.StageGenerator.reward(stage, b), b)
+        x = Progress.track(x, Metric.STAGES, 0, day, week)
+        return Progress.track(x, Metric.BATTLES, 1, day, week)
     }
 
     /** Runs [f] once per [claimId]; a repeated id returns the state unchanged. */
