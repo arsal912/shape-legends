@@ -12,5 +12,5 @@ fun RewardSpec.items(): List<Pair<Currency, Long>> = buildList {
     if (cores > 0) add(Currency.Cores to cores)
     if (tickets > 0) add(Currency.Tickets to tickets)
     if (seasonXp > 0) add(Currency.SeasonXp to seasonXp)
-    if (chests > 0) add(Currency.Chest to chests.toLong())
+    if (chests + legendaryChests + bonusChests > 0) add(Currency.Chest to (chests + legendaryChests + bonusChests).toLong())
 }

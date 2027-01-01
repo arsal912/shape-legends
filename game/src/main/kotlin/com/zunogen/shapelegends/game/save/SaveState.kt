@@ -39,6 +39,8 @@ data class SaveState(
     val login: LoginState = LoginState(),
     val forge: ForgeState = ForgeState(),
     val challenges: ChallengeState = ChallengeState(),
+    /** The season that just ended, for S74. */
+    val lastSeason: SeasonSummary? = null,
     val ftue: FtueState = FtueState(),
     val stats: LifetimeStats = LifetimeStats(),
     val discovered: Set<String> = emptySet(),
@@ -207,6 +209,9 @@ data class SeasonState(
     val pendingEnd: Long = -1,
     val pendingIntro: Long = -1,
     val featuredWins: Int = 0,
+    /** For the "▲ N today" rank change on S73: the day and the Season XP at its start. */
+    val dayKey: Long = -1,
+    val dayStartXp: Long = 0,
 )
 
 @Serializable

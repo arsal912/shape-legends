@@ -576,6 +576,7 @@ fun InventoryScreen(nav: MetaNav) {
             Entry("Sweep Ticket", s.item("sweep"), IconSpec(listOf(IconPart(IconPaths.BOLT, Color(0xFFFFC83D), Color(0xFF7A4E00), 1.4f))), "Instantly clear a 3-star stage and get its rewards.", "Pick a stage") { nav.link("campaign") },
         ),
         listOf(
+            Entry("Legendary chest", s.item("chest:legendary"), CHEST_GOLD, "Top rewards: Coins, Gems, Forge Cores and a Legendary or Mythic Shape.", "Open chest") { nav.chest("legendary") },
             Entry("Epic chest", s.item("chest:epic"), CHEST_EPIC, "Holds Coins, Gems and an Epic or better Shape.", "Open chest") { nav.chest("epic") },
             Entry("Free chest", s.item("chest:free"), CHEST_GOLD, "A small chest of Coins, Gems and maybe a Shape.", "Open chest") { nav.chest("free") },
             Entry("Bonus chest", s.item("chest:bonus"), CHEST_BONUS, "From season pass bonus tiers. Coins, Essence and maybe a Shape.", "Open chest") { nav.chest("bonus") },

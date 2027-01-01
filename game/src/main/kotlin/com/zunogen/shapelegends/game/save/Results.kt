@@ -46,8 +46,10 @@ object Progress {
         val p = q.progress.toMutableMap()
         p["d:$metric"] = Wallet.sat(p["d:$metric"] ?: 0, amount)
         p["w:$metric"] = Wallet.sat(p["w:$metric"] ?: 0, amount)
-        val sp = s.season.missionProgress.toMutableMap()
-        sp[metric] = Wallet.sat(sp[metric] ?: 0, amount)
+        // Season missions are weekly ("w<week>:metric"); season totals ("s:metric") feed the season-end screen.
+        val sp = s.season.missionProgress.filterKeys { it.startsWith("s:") || it.startsWith("w$week:") }.toMutableMap()
+        sp["w$week:$metric"] = Wallet.sat(sp["w$week:$metric"] ?: 0, amount)
+        sp["s:$metric"] = Wallet.sat(sp["s:$metric"] ?: 0, amount)
         return s.copy(quests = q.copy(progress = p), season = s.season.copy(missionProgress = sp))
     }
 
@@ -108,8 +110,7 @@ object Results {
             x = onLoss(x)
         }
         val levelBefore = x.profile.level
-        x = GameLogic.grant(x, granted, b)
-        if (granted.chests > 0) x = Items.add(x, "chest:epic", granted.chests.toLong())
+        x = Items.grantWithChests(x, granted, b)
         if (x.profile.level > levelBefore) x = x.copy(flags = x.flags + "levelup:${x.profile.level}")
         val ids = team.map { it.id }.toSet()
         x = x.copy(shapes = x.shapes.map { if (it.id in ids) it.copy(battles = it.battles + 1, wins = it.wins + if (st.won) 1 else 0) else it })
@@ -155,4 +156,5 @@ operator fun RewardSpec.plus(o: RewardSpec): RewardSpec = RewardSpec(
     coins = Wallet.sat(coins, o.coins), gems = Wallet.sat(gems, o.gems), essence = Wallet.sat(essence, o.essence),
     cores = Wallet.sat(cores, o.cores), tickets = Wallet.sat(tickets, o.tickets), seasonXp = Wallet.sat(seasonXp, o.seasonXp),
     playerXp = Wallet.sat(playerXp, o.playerXp), chests = chests + o.chests,
+    legendaryChests = legendaryChests + o.legendaryChests, bonusChests = bonusChests + o.bonusChests,
 )

@@ -44,8 +44,7 @@ object DailyLogin {
         val i = (day - week).toInt()
         val weeksPlayed = (s.login.totalDays / 7)
         val r = reward(i, weeksPlayed, b)
-        var x = GameLogic.grant(s, r.copy(chests = 0), b)
-        if (r.chests > 0) x = Items.add(x, "chest:epic", r.chests.toLong())
+        val x = Items.grantWithChests(s, r, b)
         val claimed = (if (s.login.weekKey == week) s.login.claimedDays else emptySet()) + i
         val streak = if (s.login.lastDay == day - 1) s.login.streak + 1 else 1
         return x.copy(login = LoginState(lastDay = day, streak = streak, totalDays = s.login.totalDays + 1, weekKey = week, claimedDays = claimed),
@@ -60,7 +59,18 @@ object Items {
 
     fun use(s: SaveState, key: String): SaveState? = if (s.item(key) <= 0) null else s.copy(items = s.items + (key to s.item(key) - 1))
 
-    enum class ChestKind(val key: String, val label: String) { Free("chest:free", "Free chest"), Epic("chest:epic", "Epic chest"), Bonus("chest:bonus", "Bonus chest") }
+    enum class ChestKind(val key: String, val label: String) {
+        Free("chest:free", "Free chest"), Epic("chest:epic", "Epic chest"), Bonus("chest:bonus", "Bonus chest"), Legendary("chest:legendary", "Legendary chest"),
+    }
+
+    /** Grants a reward, putting any chests in it into the inventory. */
+    fun grantWithChests(s: SaveState, r: RewardSpec, b: Balance): SaveState {
+        var x = GameLogic.grant(s, r, b)
+        if (r.chests > 0) x = add(x, ChestKind.Epic.key, r.chests.toLong())
+        if (r.legendaryChests > 0) x = add(x, ChestKind.Legendary.key, r.legendaryChests.toLong())
+        if (r.bonusChests > 0) x = add(x, ChestKind.Bonus.key, r.bonusChests.toLong())
+        return x
+    }
 
     @Serializable
     data class ChestLoot(val reward: RewardSpec, val shapeId: Long = 0, val sweep: Long = 0)
@@ -76,12 +86,17 @@ object Items {
             ChestKind.Free -> RewardSpec(coins = (400 * g).roundToLong() + r.nextInt(200), gems = 5L + r.nextInt(10), cores = if (r.nextDouble() < 0.35) 1 else 0)
             ChestKind.Epic -> RewardSpec(coins = (1500 * g).roundToLong(), gems = 40, cores = 2, essence = (40 * g).roundToLong())
             ChestKind.Bonus -> RewardSpec(coins = (800 * g).roundToLong(), gems = 10, essence = (20 * g).roundToLong())
+            ChestKind.Legendary -> RewardSpec(coins = (4000 * g).roundToLong(), gems = 100, cores = 5, essence = (120 * g).roundToLong())
         }
         var x = GameLogic.grant(x0, reward, b)
         var shapeId = 0L
-        val wantsShape = kind == ChestKind.Epic || r.nextDouble() < (if (kind == ChestKind.Free) 0.3 else 0.5)
+        val wantsShape = kind == ChestKind.Epic || kind == ChestKind.Legendary || r.nextDouble() < (if (kind == ChestKind.Free) 0.3 else 0.5)
         if (wantsShape && x.shapes.size < x.slots) {
-            val rarity = if (kind == ChestKind.Epic) (if (r.nextDouble() < 0.15) Rarity.Legendary else Rarity.Epic) else if (r.nextDouble() < 0.3) Rarity.Rare else Rarity.Common
+            val rarity = when (kind) {
+                ChestKind.Legendary -> if (r.nextDouble() < 0.1) Rarity.Mythic else Rarity.Legendary
+                ChestKind.Epic -> if (r.nextDouble() < 0.15) Rarity.Legendary else Rarity.Epic
+                else -> if (r.nextDouble() < 0.3) Rarity.Rare else Rarity.Common
+            }
             val (x2, sh) = GameLogic.addShape(x, GenomeGenerator.generate(r.nextSeed32(), forceRarity = rarity), now)
             x = x2; shapeId = sh.id
         }
@@ -244,8 +259,7 @@ object Inbox {
     /** Claim id "inbox:<id>". Messages without a reward are just marked read. */
     fun claim(s: SaveState, id: Long, b: Balance): SaveState {
         val item = s.inbox.firstOrNull { it.id == id && !it.claimed } ?: return s
-        var x = GameLogic.grant(s, item.reward.copy(chests = 0), b)
-        if (item.reward.chests > 0) x = Items.add(x, "chest:epic", item.reward.chests.toLong())
+        val x = Items.grantWithChests(s, item.reward, b)
         return x.copy(inbox = x.inbox.map { if (it.id == id) it.copy(claimed = true) else it })
     }
 

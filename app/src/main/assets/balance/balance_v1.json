@@ -167,7 +167,9 @@
                 "tickets": 0,
                 "seasonXp": 0,
                 "playerXp": 0,
-                "chests": 0
+                "chests": 0,
+                "legendaryChests": 0,
+                "bonusChests": 0
             },
             {
                 "coins": 0,
@@ -177,7 +179,9 @@
                 "tickets": 0,
                 "seasonXp": 0,
                 "playerXp": 0,
-                "chests": 0
+                "chests": 0,
+                "legendaryChests": 0,
+                "bonusChests": 0
             },
             {
                 "coins": 0,
@@ -187,7 +191,9 @@
                 "tickets": 0,
                 "seasonXp": 0,
                 "playerXp": 0,
-                "chests": 0
+                "chests": 0,
+                "legendaryChests": 0,
+                "bonusChests": 0
             },
             {
                 "coins": 1000,
@@ -197,7 +203,9 @@
                 "tickets": 0,
                 "seasonXp": 0,
                 "playerXp": 0,
-                "chests": 0
+                "chests": 0,
+                "legendaryChests": 0,
+                "bonusChests": 0
             },
             {
                 "coins": 0,
@@ -207,7 +215,9 @@
                 "tickets": 0,
                 "seasonXp": 0,
                 "playerXp": 0,
-                "chests": 0
+                "chests": 0,
+                "legendaryChests": 0,
+                "bonusChests": 0
             },
             {
                 "coins": 0,
@@ -217,7 +227,9 @@
                 "tickets": 0,
                 "seasonXp": 0,
                 "playerXp": 0,
-                "chests": 0
+                "chests": 0,
+                "legendaryChests": 0,
+                "bonusChests": 0
             },
             {
                 "coins": 0,
@@ -227,7 +239,9 @@
                 "tickets": 0,
                 "seasonXp": 0,
                 "playerXp": 0,
-                "chests": 1
+                "chests": 1,
+                "legendaryChests": 0,
+                "bonusChests": 0
             }
         ],
         "dailyLoginScalePerWeek": 0.15,
@@ -358,7 +372,8 @@
         "epochDay": 20815,
         "lengthDays": 28,
         "passTiers": 50,
-        "xpPerTier": 1000,
+        "xpPerTier": 500,
+        "missionsPerWeek": 8,
         "featuredBonus": 0.2,
         "rivals": 50,
         "battleXp": 80,

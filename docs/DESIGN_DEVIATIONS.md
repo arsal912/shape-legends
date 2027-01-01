@@ -14,3 +14,6 @@ aids and are intentionally not shipped (see DESIGN_AUDIT.md, note 2).
 | S66 Training | Battle in a 480 dp panel with only Attack and Skill buttons; settings always visible on the right | Full-screen battle with the normal controls; the same options in a panel that opens on entry and from "Training options", pausing the fight while open | The real control layout (stick, guard, two skills, Ultimate, tag) does not fit in 480 dp, and practice needs the same controls as a real battle. |
 | S90 Settings · Audio | "Voices: battle shouts and announcer" | "Voices: fighter battle shouts" | Shouts are synthesized offline (tools/sfx); there is no recorded announcer. |
 | Battle pause → Settings | Navigates to S90 | S90 opens as an overlay over the paused battle | Leaving the battle screen would end the fight. |
+| S70 Season | PROTOTYPE links to S74/S75 in the header | Not shipped | S74 and S75 appear on their own when a season ends. |
+| S74 Season end | "Arena rating eases back to 1,200" | "Ratings above 1,000 ease halfway back" | Matches the soft reset in balance.json (`arena.softResetFactor`, `arena.startRating`). |
+| S74 Season end | "Ember Rift badge" | "Ember Rift Veteran" title, selectable on S12 | Profiles already show a title; a separate badge system would duplicate it. |

@@ -202,6 +202,12 @@ fun HomeScreen(nav: HomeNav) {
                         Text(Num.short(left), fontFamily = Rubik, fontWeight = FontWeight.SemiBold, fontSize = 12.sp, color = ZunoColors.textPrimary)
                     }
                 }
+                val seasonReady = remember(s.season, s.campaign.next) {
+                    com.zunogen.shapelegends.game.save.SeasonLogic.readyCount(s, b) + com.zunogen.shapelegends.game.save.SeasonLogic.missionsReady(s, app.time.localDay(), b)
+                }
+                if (seasonReady > 0) Box(Modifier.fillMaxWidth().height(0.dp)) {
+                    com.zunogen.shapelegends.ui.components.Badge(seasonReady, Modifier.align(Alignment.TopEnd).offset(6.dp, (-66).dp))
+                }
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     ModeTile("Campaign", "Chapter ${chapter + 1} · $cleared/${b.campaign.stagesPerChapter}", IconPaths.FLAG, Color(0xFF2E2A7A), ZunoColors.brandLilac, true, 0, nav::campaign, "Campaign, chapter ${chapter + 1}, $cleared of ${b.campaign.stagesPerChapter} stages cleared")
                     val towerOpen = Derived.unlocked(g.tower, s)

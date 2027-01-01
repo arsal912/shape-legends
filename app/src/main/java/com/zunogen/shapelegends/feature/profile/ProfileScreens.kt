@@ -249,7 +249,9 @@ fun EditProfileScreen(onDone: () -> Unit, onMoreAvatars: () -> Unit) {
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     val all = GameLogic.TITLES.entries.map { it.key to it.value }
                     val nextLocked = all.firstOrNull { it.second !in s.profile.titles }
-                    all.filter { it.second in s.profile.titles || it == nextLocked }.forEach { (lv, t) ->
+                    // Earned season titles ("Ember Rift Veteran") follow the level ladder.
+                    val extra = s.profile.titles.filter { t -> all.none { it.second == t } }.sorted().map { 0 to it }
+                    (all.filter { it.second in s.profile.titles || it == nextLocked } + extra).forEach { (lv, t) ->
                         val have = t in s.profile.titles
                         val on = t == title
                         Box(Modifier.height(36.dp).clip(RoundedCornerShape(999.dp)).background(if (on) Color(0xFF2A1F05) else ZunoColors.surfaceBase)

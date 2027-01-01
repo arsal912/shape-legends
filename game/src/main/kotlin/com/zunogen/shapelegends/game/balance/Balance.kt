@@ -155,7 +155,11 @@ data class EconomyBalance(
 @Serializable
 data class RewardSpec(
     val coins: Long = 0, val gems: Long = 0, val essence: Long = 0, val cores: Long = 0,
-    val tickets: Long = 0, val seasonXp: Long = 0, val playerXp: Long = 0, val chests: Int = 0,
+    val tickets: Long = 0, val seasonXp: Long = 0, val playerXp: Long = 0,
+    /** Epic chests, delivered to the inventory. */
+    val chests: Int = 0,
+    val legendaryChests: Int = 0,
+    val bonusChests: Int = 0,
 )
 
 @Serializable
@@ -270,7 +274,8 @@ data class SeasonBalance(
     val epochDay: Long = 20815,
     val lengthDays: Int = 28,
     val passTiers: Int = 50,
-    val xpPerTier: Long = 1000,
+    val xpPerTier: Long = 500,
+    val missionsPerWeek: Int = 8,
     val featuredBonus: Double = 0.2,
     val rivals: Int = 50,
     val battleXp: Long = 80,

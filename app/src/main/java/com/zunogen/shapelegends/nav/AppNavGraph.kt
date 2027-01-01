@@ -79,6 +79,14 @@ import com.zunogen.shapelegends.feature.modes.FeatureUnlockScreen
 import com.zunogen.shapelegends.feature.modes.ModesNav
 import com.zunogen.shapelegends.feature.modes.ModesScreen
 import com.zunogen.shapelegends.feature.modes.TowerScreen
+import com.zunogen.shapelegends.feature.season.NewSeasonScreen
+import com.zunogen.shapelegends.feature.season.SeasonEndScreen
+import com.zunogen.shapelegends.feature.season.SeasonMissionsScreen
+import com.zunogen.shapelegends.feature.season.SeasonNav
+import com.zunogen.shapelegends.feature.season.SeasonPassScreen
+import com.zunogen.shapelegends.feature.season.SeasonRivalsScreen
+import com.zunogen.shapelegends.feature.season.SeasonScreen
+import com.zunogen.shapelegends.game.util.localDay
 
 /** Single-activity navigation graph. Every design screen ID maps to one route. */
 @Composable
@@ -124,6 +132,16 @@ fun AppNavGraph(nav: NavHostController, app: AppContainer, activity: Activity, t
         override fun preview(feature: String) { nav.navigate(S16FeatureUnlock(feature, preview = true)) }
         override fun tickets() { nav.navigate(S85Purchase("Tickets")) }
     }
+    val seasonNav = object : SeasonNav {
+        override fun back() { nav.popBackStack() }
+        override fun home() = home()
+        override fun pass() { nav.navigate(S71SeasonPass) }
+        override fun missions() { nav.navigate(S72SeasonMissions) }
+        override fun rivals() { nav.navigate(S73SeasonRivals) }
+        override fun inbox() { nav.navigate(S14Inbox) { popUpTo(S10Home) } }
+        override fun newSeason() { nav.navigate(S75NewSeason) { popUpTo(S10Home) } }
+    }
+
     fun openMode(feature: Feature, go: () -> Unit) {
         if (com.zunogen.shapelegends.feature.common.Derived.unlocked(feature.gate(app.balance), app.store.current)) go() else modesNav.preview(feature.key)
     }
@@ -165,6 +183,7 @@ fun AppNavGraph(nav: NavHostController, app: AppContainer, activity: Activity, t
                 "recycle" -> nav.navigate(S48Recycle())
                 "achievements" -> nav.navigate(S81Achievements)
                 "modes" -> nav.navigate(S60Modes)
+                "season" -> nav.navigate(S70Season)
                 "tower" -> openMode(Feature.Tower, modesNav::tower)
                 "arena" -> openMode(Feature.Arena, modesNav::arena)
                 "challenges" -> openMode(Feature.Challenges, modesNav::challenges)
@@ -208,7 +227,15 @@ fun AppNavGraph(nav: NavHostController, app: AppContainer, activity: Activity, t
             // Home comes back into view; keying on the claims would re-fire during the S16 transition.
             val st = app.store.state.collectAsState().value
             LaunchedEffect(st != null) {
-                st?.let { com.zunogen.shapelegends.feature.modes.pendingUnlock(it, app.balance) }?.let { nav.navigate(S16FeatureUnlock(it.key)) }
+                if (st == null) return@LaunchedEffect
+                // Season rollover first (S74 then S75), then feature announcements.
+                app.store.update { com.zunogen.shapelegends.game.save.SeasonLogic.sync(it, app.time.localDay(), app.time.now(), app.balance) }
+                val cur = app.store.current
+                when {
+                    cur.season.pendingEnd >= 0 && cur.lastSeason != null -> nav.navigate(S74SeasonEnd)
+                    cur.season.pendingIntro >= 0 -> nav.navigate(S75NewSeason)
+                    else -> com.zunogen.shapelegends.feature.modes.pendingUnlock(cur, app.balance)?.let { nav.navigate(S16FeatureUnlock(it.key)) }
+                }
             }
             HomeScreen(object : HomeNav {
                 override fun profile() = nav.navigate(S11Profile)
@@ -221,7 +248,7 @@ fun AppNavGraph(nav: NavHostController, app: AppContainer, activity: Activity, t
                 override fun collection() = nav.navigate(S40Collection)
                 override fun team() = nav.navigate(S23Team())
                 override fun shapeLab() = nav.navigate(S50ShapeLab)
-                override fun season() = soon("Season")
+                override fun season() = nav.navigate(S70Season)
                 override fun campaign() = nav.navigate(S20WorldMap)
                 override fun tower() = openMode(Feature.Tower, modesNav::tower)
                 override fun arena() = openMode(Feature.Arena, modesNav::arena)
@@ -295,6 +322,14 @@ fun AppNavGraph(nav: NavHostController, app: AppContainer, activity: Activity, t
         composable<S63ArenaRank> { ArenaRankScreen { nav.navigate(S62Arena) { popUpTo(S10Home) } } }
         composable<S64Challenges> { androidx.activity.compose.BackHandler { modesNav.hub() }; ChallengesScreen(modesNav) }
         composable<S65ChallengeDetail> { e -> ChallengeDetailScreen(e.toRoute<S65ChallengeDetail>().id, modesNav) }
+
+        // Season.
+        composable<S70Season> { SeasonScreen(seasonNav) }
+        composable<S71SeasonPass> { SeasonPassScreen(seasonNav) }
+        composable<S72SeasonMissions> { SeasonMissionsScreen(seasonNav) }
+        composable<S73SeasonRivals> { SeasonRivalsScreen(seasonNav) }
+        composable<S74SeasonEnd> { SeasonEndScreen(seasonNav) }
+        composable<S75NewSeason> { NewSeasonScreen(seasonNav) }
 
         // Profile and settings.
         composable<S11Profile> { ProfileScreen(onBack = { nav.popBackStack() }, onEdit = { nav.navigate(S12EditProfile) }, onAchievements = { nav.navigate(S81Achievements) }) }

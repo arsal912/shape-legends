@@ -52,6 +52,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.zunogen.shapelegends.BuildConfig
 import com.zunogen.shapelegends.LocalApp
+import com.zunogen.shapelegends.game.util.localDay
 import com.zunogen.shapelegends.feature.common.DesignStage
 import com.zunogen.shapelegends.feature.common.at
 import com.zunogen.shapelegends.feature.common.atCenter
@@ -133,6 +134,8 @@ fun LoadingScreen(onStart: () -> Unit) {
         // A battle that was running when the app closed counts as a loss (and costs Arena rating).
         val st = app.store.current
         if (st.pendingBattle != null || st.arena.pending != null) app.store.update { com.zunogen.shapelegends.game.save.GameLogic.resolveAbandoned(it, app.balance, app.time.now()) }
+        // Close a finished season before anything shows its numbers.
+        app.store.update { com.zunogen.shapelegends.game.save.SeasonLogic.sync(it, app.time.localDay(), app.time.now(), app.balance) }
         if (reduce) { pct = 100f; return@LaunchedEffect }
         // The bar reflects real loading, but never flashes by faster than the design's pacing.
         while (pct < 100f) {
