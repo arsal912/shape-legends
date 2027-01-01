@@ -25,7 +25,10 @@ class InputLatch {
     @Volatile var guard = false
     @Volatile var tag = -1
 
-    fun press(bit: Int) { presses.updateAndGet { it or bit }; listener?.invoke(bit) }
+    /** Training input log. */
+    @Volatile var trace: ((Int) -> Unit)? = null
+
+    fun press(bit: Int) { presses.updateAndGet { it or bit }; listener?.invoke(bit); trace?.invoke(bit) }
     fun tagTo(index: Int) { tag = index; press(TAG) }
 
     fun consume(into: Input) {

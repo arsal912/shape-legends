@@ -17,6 +17,7 @@ data class Balance(
     val campaign: CampaignBalance = CampaignBalance(),
     val tower: TowerBalance = TowerBalance(),
     val arena: ArenaBalance = ArenaBalance(),
+    val challenges: ChallengeBalance = ChallengeBalance(),
     val season: SeasonBalance = SeasonBalance(),
     val forge: ForgeBalance = ForgeBalance(),
     val fusion: FusionBalance = FusionBalance(),
@@ -201,8 +202,14 @@ data class TowerBalance(
     val bossMultiplier: Double = 1.2,
     val milestoneGems: Long = 50,
     val milestoneCores: Long = 2,
+    /** Milestone gems grow by this much every 10 floors. */
+    val milestoneGemsStep: Long = 10,
     val coinsBase: Double = 260.0,
-    val dailyAttempts: Int = 5,
+    val coinsGrowth: Double = 0.06,
+    val coinsExponent: Double = 1.3,
+    val essenceBase: Long = 10,
+    val playerXpBase: Long = 20,
+    val seasonXp: Long = 30,
 )
 
 @Serializable
@@ -221,12 +228,41 @@ data class ArenaBalance(
     val logSize: Int = 20,
     val winCoins: Long = 600,
     val winSeasonXp: Long = 60,
+    val winPlayerXp: Long = 40,
     val softResetFactor: Double = 0.5,
+    /** Opponent team power = powerPerRating × R × (R / 1000)^powerExponent. */
     val powerPerRating: Double = 6.5,
+    val powerExponent: Double = 1.5,
+    /** Offsets from your rating for the easier, even and harder opponent, plus up to [jitter]. */
+    val offsets: List<Int> = listOf(-110, 15, 120),
+    val jitter: Int = 30,
+    /** Extra tickets per Gem exchange (price is economy.arenaTicketGems). */
+    val ticketPack: Int = 5,
+    val refreshGems: Long = 20,
+    val freeRefreshMinutes: Int = 10,
+    /** Gems sent to the Inbox the first time you reach each division; Legend levels give [legendRewardGems]. */
+    val divisionRewardGems: Long = 50,
+    val legendRewardGems: Long = 100,
 )
 
 @Serializable
 data class ArenaTier(val name: String, val minRating: Int)
+
+@Serializable
+data class ChallengeBalance(
+    /** Enemy power vs. the campaign stage you are on, by difficulty tier 1..3. */
+    val tierPower: List<Double> = listOf(0.9, 1.05, 1.2),
+    val dailyCoinsFactor: Double = 2.5,
+    val dailyGems: Long = 30,
+    val dailyCores: Long = 1,
+    val weeklyBosses: Int = 5,
+    val weeklyBossPower: Double = 1.1,
+    val trialDays: Int = 3,
+    val trialPower: Double = 1.15,
+    val trialGems: Long = 80,
+    val seasonXp: Long = 40,
+    val playerXp: Long = 30,
+)
 
 @Serializable
 data class SeasonBalance(

@@ -5,6 +5,8 @@ import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -68,6 +70,15 @@ import com.zunogen.shapelegends.feature.settings.DataScreen
 import com.zunogen.shapelegends.feature.settings.HowToPlayScreen
 import com.zunogen.shapelegends.feature.settings.SettingsNav
 import com.zunogen.shapelegends.feature.settings.SettingsScreen
+import com.zunogen.shapelegends.feature.modes.ArenaRankScreen
+import com.zunogen.shapelegends.feature.modes.ArenaScreen
+import com.zunogen.shapelegends.feature.modes.ChallengeDetailScreen
+import com.zunogen.shapelegends.feature.modes.ChallengesScreen
+import com.zunogen.shapelegends.feature.modes.Feature
+import com.zunogen.shapelegends.feature.modes.FeatureUnlockScreen
+import com.zunogen.shapelegends.feature.modes.ModesNav
+import com.zunogen.shapelegends.feature.modes.ModesScreen
+import com.zunogen.shapelegends.feature.modes.TowerScreen
 
 /** Single-activity navigation graph. Every design screen ID maps to one route. */
 @Composable
@@ -86,6 +97,35 @@ fun AppNavGraph(nav: NavHostController, app: AppContainer, activity: Activity, t
         override fun howToPlay() { nav.navigate(S92HowToPlay) }
         override fun defeatTips() { nav.navigate(S34Defeat) { popUpTo(S10Home) } }
         override fun victory() { nav.navigate(S33Victory) { popUpTo(S10Home) } }
+        override fun modeHub(mode: String) {
+            val dest: Any = when (mode) {
+                Modes.TOWER -> S61Tower
+                Modes.ARENA -> if (app.store.current.arena.lastChange != null) S63ArenaRank else S62Arena
+                Modes.CHALLENGE -> S64Challenges
+                else -> S10Home
+            }
+            nav.navigate(dest) { popUpTo(S10Home) }
+        }
+    }
+
+    val modesNav = object : ModesNav {
+        override fun back() { nav.popBackStack() }
+        override fun hub() { if (!nav.popBackStack(S60Modes, false)) nav.navigate(S60Modes) { popUpTo(S10Home) } }
+        override fun home() = home()
+        override fun campaign() { nav.navigate(S20WorldMap) }
+        override fun tower() { nav.navigate(S61Tower) }
+        override fun arena() { nav.navigate(S62Arena) }
+        override fun arenaRank() { nav.navigate(S63ArenaRank) }
+        override fun challenges() { nav.navigate(S64Challenges) }
+        override fun challenge(id: String) { nav.navigate(S65ChallengeDetail(id)) }
+        override fun training() { nav.navigate(S30Battle(Modes.TRAINING, "0")) }
+        override fun versus(mode: String, key: String) { nav.navigate(S24Versus(mode, key)) }
+        override fun team(mode: String, key: String) { nav.navigate(S23Team(mode, key)) }
+        override fun preview(feature: String) { nav.navigate(S16FeatureUnlock(feature, preview = true)) }
+        override fun tickets() { nav.navigate(S85Purchase("Tickets")) }
+    }
+    fun openMode(feature: Feature, go: () -> Unit) {
+        if (com.zunogen.shapelegends.feature.common.Derived.unlocked(feature.gate(app.balance), app.store.current)) go() else modesNav.preview(feature.key)
     }
 
     val labNav = object : LabNav {
@@ -124,6 +164,10 @@ fun AppNavGraph(nav: NavHostController, app: AppContainer, activity: Activity, t
                 "shop" -> nav.navigate(S82Shop)
                 "recycle" -> nav.navigate(S48Recycle())
                 "achievements" -> nav.navigate(S81Achievements)
+                "modes" -> nav.navigate(S60Modes)
+                "tower" -> openMode(Feature.Tower, modesNav::tower)
+                "arena" -> openMode(Feature.Arena, modesNav::arena)
+                "challenges" -> openMode(Feature.Challenges, modesNav::challenges)
                 else -> soon(key.replaceFirstChar { it.uppercase() })
             }
         }
@@ -160,6 +204,12 @@ fun AppNavGraph(nav: NavHostController, app: AppContainer, activity: Activity, t
         composable<S07TutorialDone> { TutorialDoneScreen { nav.navigate(S10Home) { popUpTo(0) { inclusive = true } } } }
 
         composable<S10Home> {
+            // A feature that just opened is announced once (S16), one at a time. This runs each time
+            // Home comes back into view; keying on the claims would re-fire during the S16 transition.
+            val st = app.store.state.collectAsState().value
+            LaunchedEffect(st != null) {
+                st?.let { com.zunogen.shapelegends.feature.modes.pendingUnlock(it, app.balance) }?.let { nav.navigate(S16FeatureUnlock(it.key)) }
+            }
             HomeScreen(object : HomeNav {
                 override fun profile() = nav.navigate(S11Profile)
                 override fun settings() = nav.navigate(S90Settings)
@@ -173,9 +223,9 @@ fun AppNavGraph(nav: NavHostController, app: AppContainer, activity: Activity, t
                 override fun shapeLab() = nav.navigate(S50ShapeLab)
                 override fun season() = soon("Season")
                 override fun campaign() = nav.navigate(S20WorldMap)
-                override fun tower() = soon("Tower")
-                override fun arena() = soon("Arena")
-                override fun challenges() = soon("Challenges")
+                override fun tower() = openMode(Feature.Tower, modesNav::tower)
+                override fun arena() = openMode(Feature.Arena, modesNav::arena)
+                override fun challenges() = openMode(Feature.Challenges, modesNav::challenges)
                 override fun battle(stage: Long) = nav.navigate(S22StageDetail(stage))
                 override fun exit() = activity.finish()
             })
@@ -227,6 +277,24 @@ fun AppNavGraph(nav: NavHostController, app: AppContainer, activity: Activity, t
             })
         }
         composable<S33Victory> { VictoryScreen(resultNav) }
+
+        // Modes.
+        composable<S16FeatureUnlock> { e ->
+            val r = e.toRoute<S16FeatureUnlock>()
+            FeatureUnlockScreen(r.feature, r.preview, onGo = {
+                val dest: Any = when (Feature.of(r.feature)) {
+                    Feature.Tower -> S61Tower; Feature.Arena -> S62Arena; Feature.Challenges -> S64Challenges
+                    Feature.Forge -> S51Forge; Feature.Fusion -> S53Fusion; null -> S10Home
+                }
+                nav.navigate(dest) { popUpTo(S10Home) }
+            }, onLater = { nav.popBackStack() })
+        }
+        composable<S60Modes> { ModesScreen(modesNav) }
+        composable<S61Tower> { androidx.activity.compose.BackHandler { modesNav.hub() }; TowerScreen(modesNav) }
+        composable<S62Arena> { androidx.activity.compose.BackHandler { modesNav.hub() }; ArenaScreen(modesNav) }
+        composable<S63ArenaRank> { ArenaRankScreen { nav.navigate(S62Arena) { popUpTo(S10Home) } } }
+        composable<S64Challenges> { androidx.activity.compose.BackHandler { modesNav.hub() }; ChallengesScreen(modesNav) }
+        composable<S65ChallengeDetail> { e -> ChallengeDetailScreen(e.toRoute<S65ChallengeDetail>().id, modesNav) }
 
         // Profile and settings.
         composable<S11Profile> { ProfileScreen(onBack = { nav.popBackStack() }, onEdit = { nav.navigate(S12EditProfile) }, onAchievements = { nav.navigate(S81Achievements) }) }

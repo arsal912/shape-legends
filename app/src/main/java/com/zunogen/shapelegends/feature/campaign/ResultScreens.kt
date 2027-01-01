@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -74,6 +75,8 @@ import kotlinx.coroutines.delay
 
 interface ResultNav {
     fun home(); fun replay(); fun upgrade(shapeId: Long); fun next(stage: Long); fun levelUp(); fun editTeam(); fun howToPlay(); fun defeatTips(); fun victory()
+    /** Back to the hub of a mode (Tower, Arena, Challenges) after its battle. */
+    fun modeHub(mode: String)
 }
 
 private val STAR_PATH = IconPaths.STAR
@@ -116,12 +119,22 @@ fun VictoryScreen(nav: ResultNav) {
             Column(Modifier.align(Alignment.TopEnd).offset((-24).dp, 22.dp).width(486.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
                     Text("VICTORY", style = TextStyle(fontFamily = RussoOne, fontSize = 40.sp, lineHeight = 44.sp, color = ZunoColors.feedbackReward, shadow = Shadow(Color(0xFF7A4E00), Offset(0f, 6f), 0f)))
-                    Text(if (spec != null) "Stage ${spec.label} cleared" else "Battle won", Modifier.padding(bottom = 8.dp), fontFamily = Rubik, fontWeight = FontWeight.SemiBold, fontSize = 14.sp, color = ZunoColors.textPrimary)
+                    Text(
+                        when {
+                            spec != null -> "Stage ${spec.label} cleared"
+                            r.mode == "tower" -> "${r.title} cleared"
+                            r.mode == "arena" -> "Arena win ${r.title}"
+                            r.title.isNotEmpty() -> "${r.title} won"
+                            else -> "Battle won"
+                        },
+                        Modifier.padding(bottom = 8.dp), fontFamily = Rubik, fontWeight = FontWeight.SemiBold, fontSize = 14.sp, color = ZunoColors.textPrimary, maxLines = 1,
+                    )
                     if (r.firstClear) Box(Modifier.padding(bottom = 8.dp).height(22.dp).clip(RoundedCornerShape(6.dp)).background(ZunoColors.feedbackReward).padding(horizontal = 8.dp), contentAlignment = Alignment.Center) {
-                        Text("FIRST CLEAR", fontFamily = Rubik, fontWeight = FontWeight.Bold, fontSize = 11.sp, color = ZunoColors.feedbackRewardInk)
+                        Text(if (r.mode == "tower") "MILESTONE" else "FIRST CLEAR", fontFamily = Rubik, fontWeight = FontWeight.Bold, fontSize = 11.sp, color = ZunoColors.feedbackRewardInk)
                     }
                 }
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(18.dp)) {
+                if (spec == null) ModeSummary(r, s, b)
+                else Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(18.dp)) {
                     Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                         for (i in 0..2) {
                             val got = i < r.stars
@@ -159,7 +172,7 @@ fun VictoryScreen(nav: ResultNav) {
                 }
                 Row(Modifier.padding(top = 2.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     ZButton("Home", nav::home, Modifier.width(92.dp), kind = ButtonKind.Secondary, fontSize = 14.sp)
-                    ZButton("Replay", nav::replay, Modifier.width(92.dp), kind = ButtonKind.Secondary, fontSize = 14.sp)
+                    if (spec != null) ZButton("Replay", nav::replay, Modifier.width(92.dp), kind = ButtonKind.Secondary, fontSize = 14.sp)
                     val up = RoundedCornerShape(14.dp)
                     Box(Modifier.width(100.dp).height(44.dp).clip(up).background(Color(0xFF0E2A33)).border(1.dp, Color(0x805EEAD4), up)
                         .pressable { mvp?.let { nav.upgrade(it.id) } }, contentAlignment = Alignment.Center) {
@@ -167,10 +180,33 @@ fun VictoryScreen(nav: ResultNav) {
                     }
                     if (spec != null) ZButton("Next stage · ${Derived.stageLabel(s.campaign.next, b)}", { nav.next(s.campaign.next) }, Modifier.weight(1f), fontSize = 15.sp,
                         leading = null)
+                    else when (r.mode) {
+                        "tower" -> ZButton("Next floor · ${s.tower.next}", { nav.modeHub("tower") }, Modifier.weight(1f), fontSize = 15.sp)
+                        "arena" -> ZButton("Back to Arena", { nav.modeHub("arena") }, Modifier.weight(1f), fontSize = 15.sp)
+                        "challenge" -> ZButton("Back to Challenges", { nav.modeHub("challenge") }, Modifier.weight(1f), fontSize = 15.sp)
+                        else -> Unit
+                    }
                 }
             }
         }
     }
+}
+
+/** Victory line for modes without star goals: rating change, floor record or challenge progress. */
+@Composable
+private fun ModeSummary(r: com.zunogen.shapelegends.game.save.BattleRecord, s: com.zunogen.shapelegends.game.save.SaveState, b: com.zunogen.shapelegends.game.balance.Balance) {
+    val text = when (r.mode) {
+        "arena" -> "Rating ${Num.full(r.ratingFrom.toLong())} → ${Num.full(r.ratingTo.toLong())} (+${r.ratingTo - r.ratingFrom}) · ${com.zunogen.shapelegends.game.content.ArenaGenerator.rank(r.ratingTo, b).name}"
+        "tower" -> "Best floor ${Num.full(s.tower.best)} · next up: floor ${Num.full(s.tower.next)}"
+        "challenge" -> when {
+            r.key.startsWith("w:") -> "Gauntlet: ${com.zunogen.shapelegends.game.save.ChallengeLogic.weeklyStep(s, r.key)} of ${b.challenges.weeklyBosses} bosses beaten"
+            r.key.startsWith("t:") -> "Trial best: ${com.zunogen.shapelegends.game.save.ChallengeLogic.trialBest(s, r.key)?.let { Num.timer(it) } ?: "—"} · this run ${Num.timer(r.durationSec.toLong())}"
+            r.reward.coins == 0L && r.reward.gems == 0L && r.reward.cores == 0L -> "Already completed today, so no reward this time."
+            else -> "Challenge complete. Come back tomorrow for new ones."
+        }
+        else -> "Won in ${r.durationSec} seconds"
+    }
+    Text(text, Modifier.height(44.dp).wrapContentHeight(Alignment.CenterVertically), fontFamily = Rubik, fontWeight = FontWeight.SemiBold, fontSize = 14.sp, color = ZunoColors.textSoft)
 }
 
 private fun goalResult(g: com.zunogen.shapelegends.game.content.Goal, r: com.zunogen.shapelegends.game.save.BattleRecord): String = when (g.kind) {
@@ -202,7 +238,7 @@ fun DefeatScreen(nav: ResultNav) {
             Column(Modifier.align(Alignment.TopEnd).offset((-24).dp, 22.dp).width(520.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
                     Text(if (r.outcome == "draw") "DRAW" else "DEFEATED", style = TextStyle(fontFamily = RussoOne, fontSize = 36.sp, lineHeight = 40.sp, color = ZunoColors.feedbackDangerSoft, shadow = Shadow(Color(0xFF5C1608), Offset(0f, 6f), 0f)))
-                    Text("${spec?.let { "Stage ${it.label} · " } ?: ""}the enemy kept ${r.enemyHpPercent}% HP", Modifier.padding(bottom = 6.dp), fontFamily = Rubik, fontSize = 14.sp, color = ZunoColors.textSoft)
+                    Text("${spec?.let { "Stage ${it.label} · " } ?: r.title.takeIf { it.isNotEmpty() }?.let { "$it · " } ?: ""}the enemy kept ${r.enemyHpPercent}% HP", Modifier.padding(bottom = 6.dp), fontFamily = Rubik, fontSize = 14.sp, color = ZunoColors.textSoft)
                 }
                 val insight = spec?.modifiers?.firstOrNull()?.let { "${it.label} was in play: ${it.text}" }
                     ?: spec?.let { sp -> val best = bestCounter(sp.enemies.map { it.genome.element }); if (best != null && s.teamShapes.none { it.genome.element == best.first }) "No ${best.first.label} Shape in your team. ${best.first.label} hits ${best.second.label} for +30%." else null }
@@ -222,14 +258,19 @@ fun DefeatScreen(nav: ResultNav) {
                     TipCard("Keep moving", "Dash between combos and tap Guard just before hits.", "How to play", nav::howToPlay)
                 }
                 Text(
-                    if (losses >= b.campaign.boostAfterLosses) "A free +10% Boost is unlocked for this stage. Turn it on in Stage detail."
-                    else "Lose ${b.campaign.boostAfterLosses - losses} more time${if (b.campaign.boostAfterLosses - losses == 1) "" else "s"} here and a free +10% Boost unlocks for this stage.",
+                    when {
+                        r.mode == "arena" -> "Rating ${Num.full(r.ratingFrom.toLong())} → ${Num.full(r.ratingTo.toLong())} (${r.ratingTo - r.ratingFrom}). Pick an easier opponent or power up your team."
+                        r.mode != "campaign" -> "Attempts are free here. Upgrade your team and try again."
+                        losses >= b.campaign.boostAfterLosses -> "A free +10% Boost is unlocked for this stage. Turn it on in Stage detail."
+                        else -> "Lose ${b.campaign.boostAfterLosses - losses} more time${if (b.campaign.boostAfterLosses - losses == 1) "" else "s"} here and a free +10% Boost unlocks for this stage."
+                    },
                     fontFamily = Rubik, fontSize = 12.sp, color = ZunoColors.textSecondary,
                 )
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     ZButton("Home", nav::home, Modifier.width(100.dp), kind = ButtonKind.Secondary, fontSize = 14.sp)
                     ZButton("Edit team", nav::editTeam, Modifier.width(120.dp), kind = ButtonKind.Secondary, fontSize = 14.sp)
-                    ZButton("RETRY", nav::replay, Modifier.weight(1f), fontSize = 18.sp, display = true)
+                    if (r.mode == "arena") ZButton("BACK TO ARENA", { nav.modeHub("arena") }, Modifier.weight(1f), fontSize = 18.sp, display = true)
+                    else ZButton("RETRY", nav::replay, Modifier.weight(1f), fontSize = 18.sp, display = true)
                 }
             }
         }
@@ -268,7 +309,7 @@ fun TimeUpScreen(nav: ResultNav) {
             }
             Row(Modifier.padding(start = 60.dp, end = 60.dp, top = 134.dp).fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(40.dp)) {
                 SideCard("YOUR TEAM", r.hpPercent, won, s.teamShapes.map { it.genome }, false, ZunoColors.brandLilac)
-                SideCard("ENEMY", r.enemyHpPercent, !won && r.outcome != "draw", spec?.enemies?.map { it.genome }.orEmpty(), true, Color(0xFFFFB48F))
+                SideCard("ENEMY", r.enemyHpPercent, !won && r.outcome != "draw", r.enemies.ifEmpty { spec?.enemies?.map { it.genome }.orEmpty() }, true, Color(0xFFFFB48F))
             }
             Text(
                 when (r.outcome) { "win" -> "You win on HP: ${r.hpPercent}% vs ${r.enemyHpPercent}%"; "draw" -> "A perfect tie. No winner this time."; else -> "The enemy wins on HP: ${r.enemyHpPercent}% vs ${r.hpPercent}%" },

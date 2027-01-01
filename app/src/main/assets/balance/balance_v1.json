@@ -277,8 +277,13 @@
         "bossMultiplier": 1.2,
         "milestoneGems": 50,
         "milestoneCores": 2,
+        "milestoneGemsStep": 10,
         "coinsBase": 260.0,
-        "dailyAttempts": 5
+        "coinsGrowth": 0.06,
+        "coinsExponent": 1.3,
+        "essenceBase": 10,
+        "playerXpBase": 20,
+        "seasonXp": 30
     },
     "arena": {
         "startRating": 1000,
@@ -316,8 +321,38 @@
         "logSize": 20,
         "winCoins": 600,
         "winSeasonXp": 60,
+        "winPlayerXp": 40,
         "softResetFactor": 0.5,
-        "powerPerRating": 6.5
+        "powerPerRating": 6.5,
+        "powerExponent": 1.5,
+        "offsets": [
+            -110,
+            15,
+            120
+        ],
+        "jitter": 30,
+        "ticketPack": 5,
+        "refreshGems": 20,
+        "freeRefreshMinutes": 10,
+        "divisionRewardGems": 50,
+        "legendRewardGems": 100
+    },
+    "challenges": {
+        "tierPower": [
+            0.9,
+            1.05,
+            1.2
+        ],
+        "dailyCoinsFactor": 2.5,
+        "dailyGems": 30,
+        "dailyCores": 1,
+        "weeklyBosses": 5,
+        "weeklyBossPower": 1.1,
+        "trialDays": 3,
+        "trialPower": 1.15,
+        "trialGems": 80,
+        "seasonXp": 40,
+        "playerXp": 30
     },
     "season": {
         "epochDay": 20815,

@@ -82,6 +82,9 @@ class FightInfo(val title: String, val enemies: List<Element>, val recommended: 
 
 fun fightInfo(app: com.zunogen.shapelegends.AppContainer, s: com.zunogen.shapelegends.game.save.SaveState, mode: String, key: String): FightInfo? = when (mode) {
     Modes.CAMPAIGN -> StageGenerator.generate(key.toLong(), s.installSalt, app.balance).let { FightInfo("STAGE ${it.label}", it.enemies.map { e -> e.genome.element }, it.targetPower) }
+    Modes.TOWER, Modes.ARENA, Modes.CHALLENGE -> runCatching { com.zunogen.shapelegends.battle.BattlePlans.build(app, s, mode, key, 0) }.getOrNull()?.let { p ->
+        FightInfo(p.title.uppercase(), p.setup.enemy.map { it.genome.element }, p.setup.enemy.sumOf { e -> com.zunogen.shapelegends.game.model.Formulas.stats(e.genome, e.level, e.stars, app.balance, e.statBoost).power(app.balance) })
+    }
     else -> null
 }
 

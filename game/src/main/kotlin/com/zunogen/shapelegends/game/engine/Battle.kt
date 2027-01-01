@@ -84,6 +84,8 @@ class Battle(val setup: BattleSetup, val b: Balance) {
     var endTick = -1
         private set
     val limitTicks: Int = setup.timeLimit * e.ticksPerSecond
+    /** Training options (only used when setup.training). */
+    val trainer = TrainingRules()
     private val g: Int get() = if (lowGravity) e.gravity / 2 else e.gravity
 
     // Projectiles and traps live in fixed arrays.
@@ -103,7 +105,7 @@ class Battle(val setup: BattleSetup, val b: Balance) {
             f.x = if (s.id == 0) U.WORLD_W / 2 - U.dp(130) else U.WORLD_W / 2 + U.dp(130)
             f.facing = if (s.id == 0) 1 else -1
         }
-        sides[1].ai = Ai(setup.seed * 31 + 1, if (setup.scripted) 0.0 else setup.difficulty, scripted = setup.scripted, dummy = setup.dummy)
+        sides[1].ai = Ai(setup.seed * 31 + 1, if (setup.scripted) 0.0 else setup.difficulty, scripted = setup.scripted, dummy = setup.dummy, training = if (setup.training) trainer else null)
         setup.playerAi?.let { sides[0].ai = Ai(setup.seed * 31 + 7, it) }
     }
 
@@ -114,6 +116,7 @@ class Battle(val setup: BattleSetup, val b: Balance) {
     /** Advances one tick. [player] is ignored when the player side is AI-driven. */
     fun step(player: Input?) {
         if (finished) return
+        if (setup.training && trainer.resetRequested) { trainer.resetRequested = false; resetTraining() }
         if (freeze > 0) {
             freeze--
             if (freeze == 0) beginUltStrike(sides[freezeSide].f)
@@ -269,6 +272,32 @@ class Battle(val setup: BattleSetup, val b: Balance) {
         }
         val heavy = m == MoveId.Fin || m == MoveId.Entry
         hit(f, o, mult, if (heavy) HitKind.Heavy else HitKind.Light, if (heavy) e.hitstunFinisher else e.hitstunLight, knockdown = m == MoveId.Fin, push = if (heavy) U.dp(26) else U.dp(8))
+    }
+
+    /** Training: both active fighters back to their start marks, full HP, no statuses. */
+    private fun resetTraining() {
+        for (s in sides) {
+            val f = s.f
+            f.setState(St.Idle)
+            f.x = if (s.id == 0) U.WORLD_W / 2 - U.dp(130) else U.WORLD_W / 2 + U.dp(130)
+            f.y = 0; f.vx = 0; f.vy = 0
+            f.facing = if (s.id == 0) 1 else -1
+            f.hp = f.maxHp
+            f.burn = 0; f.soak = 0; f.stagger = 0; f.still = 0
+            f.comboTaken = 0
+            f.energy = if (s.id == 0 && trainer.infiniteEnergy) 100.0 else 0.0
+        }
+    }
+
+    /** Training overlay: the attack box while a normal attack is active, as [x0, y0, x1, y1] in world units. */
+    fun activeHitbox(f: Fighter): IntArray? {
+        val air = f.st == St.Air && f.move == MoveId.AirAtk
+        if (f.st != St.Attack && !air) return null
+        val m = f.move
+        val active = if (air) f.skillTick in 4..10 else { val fd = frames(m); f.sf >= fd.startup && f.sf < fd.startup + fd.active }
+        if (!active) return null
+        val front = f.x + f.facing * (f.hw + reach(m))
+        return intArrayOf(min(f.x, front), f.y + f.height / 5, max(f.x, front), f.y + f.height * 4 / 5)
     }
 
     private fun inReach(f: Fighter, o: Fighter, reach: Int): Boolean {
@@ -554,6 +583,8 @@ class Battle(val setup: BattleSetup, val b: Balance) {
     }
 
     private fun ko(d: Fighter) {
+        // Training never ends: a fighter that would be knocked out is simply restored.
+        if (setup.training) { d.hp = d.maxHp; return }
         d.hp = 0.0
         d.setState(St.Ko)
         d.koTick = tick
@@ -637,6 +668,7 @@ class Battle(val setup: BattleSetup, val b: Balance) {
             if (!f.alive) continue
             if (f.st == St.Bench) { f.hp = min(f.maxHp, f.hp + f.maxHp * e.benchRegenPerSecond / e.ticksPerSecond); continue }
             f.energy = min(100.0, f.energy + e.energyPerSecond.toDouble() / e.ticksPerSecond * f.energyRegen * ov)
+            if (setup.training && f.side == 0 && trainer.infiniteEnergy) f.energy = 100.0
             if (f.kindleT > 0 && --f.kindleT == 0) f.kindle = 0
             if (f.burn > 0) { f.burn--; f.hp -= f.burnDmg; if (f.hp <= 0 && !setup.scripted) { ko(f); continue } }
             if (f.soak > 0) f.soak--
@@ -648,7 +680,7 @@ class Battle(val setup: BattleSetup, val b: Balance) {
                 if (f.st == St.Idle || f.st == St.Guard) f.still++ else f.still = 0
                 if (f.still > e.ticksPerSecond) { f.hp -= f.maxHp * 0.01 / e.ticksPerSecond; if (f.hp <= 0) { if (setup.scripted && f.side == 0) f.hp = 1.0 else { ko(f); continue } } }
             }
-            if (setup.dummy && f.side == 1 && f.st != St.HitStun && f.st != St.Knockdown && f.hp < f.maxHp) {
+            if ((setup.dummy && f.side == 1 || setup.training) && f.st != St.HitStun && f.st != St.Knockdown && f.hp < f.maxHp) {
                 f.still++
                 if (f.still > 120) { f.hp = f.maxHp; f.still = 0 }
             }

@@ -10,7 +10,7 @@ import kotlin.math.abs
  * to the best one. It only reads state that has already happened, and its randomness comes from
  * the battle seed, so battles stay deterministic.
  */
-class Ai(seed: Long, val skill: Double, val scripted: Boolean = false, val dummy: Boolean = false) {
+class Ai(seed: Long, val skill: Double, val scripted: Boolean = false, val dummy: Boolean = false, private val training: TrainingRules? = null) {
     private val r = SplitMix64(seed)
     /** 300 ms at skill 0 down to 120 ms at skill 1. */
     val reaction: Int = (18 - 11 * skill).toInt().coerceIn(7, 18)
@@ -26,9 +26,22 @@ class Ai(seed: Long, val skill: Double, val scripted: Boolean = false, val dummy
     private var nextDecision = 0
     private var comboGoal = 1
 
+    private var trainGuard = false
+    private var trainUntil = 0
+
     fun decide(b: Battle, s: Side, out: Input) {
         out.clear()
         if (dummy) return
+        when (training?.dummy) {
+            DummyMode.Stand -> return
+            DummyMode.Block -> { out.guard = true; return }
+            DummyMode.Random -> {
+                // Switch between guarding and fighting every second or so.
+                if (b.tick >= trainUntil) { trainGuard = r.nextDouble() < 0.4; trainUntil = b.tick + 40 + r.nextInt(50) }
+                if (trainGuard) { out.guard = true; return }
+            }
+            else -> Unit
+        }
         val f = s.f
         val o = b.opp(s.id).f
         if (!f.alive || f.st == St.Bench) return

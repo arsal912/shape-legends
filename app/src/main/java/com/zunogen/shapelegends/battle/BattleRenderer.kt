@@ -119,12 +119,38 @@ class BattleRenderer(
         drawProjectiles(c)
         updateAndDrawParticles(c, dt)
         if (opt.damageNumbers) drawNumbers(c, dt)
+        if (showHitboxes) drawHitboxes(c)
         c.restore()
         if (battle.freeze > 0) { fill.color = 0xB8050814.toInt(); c.drawRect(0f, 0f, w.toFloat(), h.toFloat(), fill) }
         if (flash > 0) {
             fill.color = flashColor; fill.alpha = (min(1f, flash) * 110).toInt()
             c.drawRect(0f, 0f, w.toFloat(), h.toFloat(), fill)
             flash = max(0f, flash - dt * 5f)
+        }
+    }
+
+    /** Training: hurtboxes (cyan, dashed) and active attack boxes (red). */
+    @Volatile var showHitboxes = false
+    private val boxStroke = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply { style = android.graphics.Paint.Style.STROKE }
+    private val boxFill = android.graphics.Paint()
+    private var dash: android.graphics.DashPathEffect? = null
+
+    private fun drawHitboxes(c: Canvas) {
+        boxStroke.strokeWidth = 2f * px
+        val d = dash ?: android.graphics.DashPathEffect(floatArrayOf(6f * px, 4f * px), 0f).also { dash = it }
+        for (s in battle.sides) {
+            val f = s.f
+            if (!f.alive) continue
+            val l = sx(f.left().toFloat()); val r = sx(f.right().toFloat())
+            val top = sy((f.y + f.height).toFloat()); val bottom = sy(f.y.toFloat())
+            boxFill.color = 0x1422D3EE; c.drawRect(l, top, r, bottom, boxFill)
+            boxStroke.color = 0xFF22D3EE.toInt(); boxStroke.pathEffect = d; c.drawRect(l, top, r, bottom, boxStroke)
+            battle.activeHitbox(f)?.let { hb ->
+                val hl = sx(hb[0].toFloat()); val hr = sx(hb[2].toFloat())
+                val ht = sy(hb[3].toFloat()); val hbm = sy(hb[1].toFloat())
+                boxFill.color = 0x29EF4444; c.drawRect(hl, ht, hr, hbm, boxFill)
+                boxStroke.color = 0xFFEF4444.toInt(); boxStroke.pathEffect = null; c.drawRect(hl, ht, hr, hbm, boxStroke)
+            }
         }
     }
 

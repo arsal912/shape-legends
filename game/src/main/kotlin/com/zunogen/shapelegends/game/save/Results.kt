@@ -91,6 +91,7 @@ object Results {
         s: SaveState, b: Balance, mode: String, key: String, battleId: Long, st: BattleStats,
         goals: List<Goal>, reward: RewardSpec, firstClearReward: RewardSpec?, featured: Element?,
         day: Long, week: Long, onWin: (SaveState) -> SaveState = { it }, onLoss: (SaveState) -> SaveState = { it },
+        title: String = "", enemies: List<com.zunogen.shapelegends.game.procgen.Genome> = emptyList(),
     ): SaveState {
         val met = stars(goals, st)
         val starCount = if (st.won) met.count { it } else 0
@@ -108,6 +109,7 @@ object Results {
         }
         val levelBefore = x.profile.level
         x = GameLogic.grant(x, granted, b)
+        if (granted.chests > 0) x = Items.add(x, "chest:epic", granted.chests.toLong())
         if (x.profile.level > levelBefore) x = x.copy(flags = x.flags + "levelup:${x.profile.level}")
         val ids = team.map { it.id }.toSet()
         x = x.copy(shapes = x.shapes.map { if (it.id in ids) it.copy(battles = it.battles + 1, wins = it.wins + if (st.won) 1 else 0) else it })
@@ -122,6 +124,7 @@ object Results {
                 durationSec = st.seconds, maxCombo = st.maxCombo, perfectGuards = st.perfectGuards, tags = st.tags,
                 ultimates = st.ultimates, hpPercent = st.hpPercent,
                 enemyHpPercent = st.enemyHpPercent, timeUp = st.timeUp, fromLevel = levelBefore, hits = st.hits, damage = st.damageDealt,
+                title = title, ratingFrom = s.arena.rating, ratingTo = x.arena.rating, ratingDelta = x.arena.rating - s.arena.rating, enemies = enemies,
             ),
         )
     }

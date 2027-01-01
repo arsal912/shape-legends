@@ -177,7 +177,22 @@ data class ArenaState(
     val log: List<ArenaLogEntry> = emptyList(),
     val wins: Int = 0,
     val losses: Int = 0,
+    /** Free daily tickets used on [ticketDay]. Extra tickets live in the wallet. */
+    val ticketsUsed: Int = 0,
+    val freeRefreshAt: Long = 0,
+    /** Highest rank order ever reached; each new one sends a reward to the Inbox. */
+    val bestOrder: Long = 0,
+    /** The fight in progress, so a quit still costs the rating it would have lost. */
+    val pending: ArenaPending? = null,
+    /** Rank change from the last fight, shown once on S63. */
+    val lastChange: ArenaChange? = null,
 )
+
+@Serializable
+data class ArenaPending(val opponent: String, val rating: Int, val winDelta: Int, val lossDelta: Int)
+
+@Serializable
+data class ArenaChange(val fromRating: Int, val toRating: Int, val reward: Long = 0)
 
 @Serializable
 data class SeasonState(
@@ -322,6 +337,11 @@ data class BattleRecord(
     val fromLevel: Int = 0,
     val hits: Int = 0,
     val damage: Long = 0,
+    /** Mode label for result screens, e.g. "Floor 12" or a challenge name. */
+    val title: String = "",
+    val ratingFrom: Int = 0,
+    val ratingTo: Int = 0,
+    val enemies: List<com.zunogen.shapelegends.game.procgen.Genome> = emptyList(),
 )
 
 /** Clock-safety bookkeeping (see TimeGuard). */

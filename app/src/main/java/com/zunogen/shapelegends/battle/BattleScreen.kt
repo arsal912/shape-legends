@@ -70,6 +70,12 @@ import com.zunogen.shapelegends.game.util.localDay
 import com.zunogen.shapelegends.game.util.weekKey
 import com.zunogen.shapelegends.ui.components.ButtonKind
 import com.zunogen.shapelegends.ui.components.LocalToaster
+import com.zunogen.shapelegends.game.save.ArenaLogic
+import com.zunogen.shapelegends.game.save.ChallengeLogic
+import com.zunogen.shapelegends.game.save.SaveState
+import com.zunogen.shapelegends.game.save.TowerLogic
+import com.zunogen.shapelegends.game.util.localDay
+import com.zunogen.shapelegends.game.util.weekKey
 import com.zunogen.shapelegends.feature.settings.ControlsEditorScreen
 import com.zunogen.shapelegends.feature.settings.HowToPlayScreen
 import com.zunogen.shapelegends.feature.settings.SettingsNav
@@ -102,11 +108,26 @@ fun BattleScreen(mode: String, key: String, nav: BattleNav) {
     var session by remember { mutableStateOf<BattleSession?>(null) }
 
     LaunchedEffect(mode, key) {
-        var id = 0L
-        app.store.update { s ->
-            val (x, bid) = GameLogic.startBattle(GameLogic.resolveAbandoned(s), mode, key, app.time.now())
-            id = bid; x
+        // Refuse a battle that can no longer be built (a floor already climbed, a challenge that ended at midnight).
+        if (runCatching { BattlePlans.build(app, app.store.current, mode, key, 0) }.isFailure) {
+            toaster.show("That battle is no longer available.")
+            nav.home()
+            return@LaunchedEffect
         }
+        var id = 0L
+        var refused = false
+        if (mode != Modes.TRAINING) app.store.update { s ->
+            var x = GameLogic.resolveAbandoned(s, app.balance, app.time.now())
+            if (mode == Modes.ARENA) {
+                // The ticket is spent as the fight starts; quitting still costs the rating.
+                val day = app.time.localDay()
+                val opp = ArenaLogic.opponents(x, day, app.balance)[key.toInt().coerceIn(0, 2)]
+                x = ArenaLogic.start(x, opp, day, app.balance) ?: run { refused = true; return@update x }
+            }
+            val (y, bid) = GameLogic.startBattle(x, mode, key, app.time.now())
+            id = bid; y
+        }
+        if (refused) { toaster.show("No Arena Tickets left. They refill tomorrow."); nav.home(); return@LaunchedEffect }
         val s = app.store.current
         val plan = BattlePlans.build(app, s, mode, key, BattlePlans.newSeed(s, id))
         val q = when (settings.graphics) { GraphicsQuality.Low -> 0; GraphicsQuality.Medium -> 1; GraphicsQuality.High -> 2; GraphicsQuality.Auto -> when (settings.resolvedGraphics) { GraphicsQuality.Low -> 0; GraphicsQuality.High -> 2; else -> 1 } }
@@ -201,15 +222,26 @@ fun BattleScreen(mode: String, key: String, nav: BattleNav) {
                 val day = app.time.localDay(); val week = app.time.weekKey()
                 val doubled = app.store.current.doubleCoinsUntil > app.time.now()
                 val reward = if (doubled) plan.reward.copy(coins = plan.reward.coins * 2) else plan.reward
-                if (plan.mode == Modes.CAMPAIGN) {
-                    val idx = plan.key.toLong()
-                    app.store.claim("battle:${sess.battleId}") { s ->
-                        Results.finishBattle(
-                            s, b, plan.mode, plan.key, sess.battleId, st, plan.goals, reward, plan.firstClear, season.element, day, week,
-                            onWin = { Results.campaignWin(it, idx, stars, plan.stage?.boss == true, day, week) },
-                            onLoss = { Results.campaignLoss(it, idx) },
-                        )
+                val now = app.time.now()
+                val onWin: (SaveState) -> SaveState
+                val onLoss: (SaveState) -> SaveState
+                when (plan.mode) {
+                    Modes.CAMPAIGN -> {
+                        val idx = plan.key.toLong()
+                        onWin = { Results.campaignWin(it, idx, stars, plan.stage?.boss == true, day, week) }
+                        onLoss = { Results.campaignLoss(it, idx) }
                     }
+                    Modes.TOWER -> { val floor = plan.key.toLong(); onWin = { TowerLogic.win(it, floor, day, week) }; onLoss = { it } }
+                    Modes.ARENA -> { onWin = { ArenaLogic.finish(it, true, now, b, day, week) }; onLoss = { ArenaLogic.finish(it, false, now, b, day, week) } }
+                    Modes.CHALLENGE -> { val c = plan.challenge!!; onWin = { ChallengeLogic.win(it, c, st.seconds, day, week, b) }; onLoss = { it } }
+                    else -> { onWin = { it }; onLoss = { it } }
+                }
+                if (plan.counts) app.store.claim("battle:${sess.battleId}") { s ->
+                    Results.finishBattle(
+                        s, b, plan.mode, plan.key, sess.battleId, st, plan.goals, reward, plan.firstClear, season.element, day, week,
+                        onWin = onWin, onLoss = onLoss,
+                        title = if (plan.mode == Modes.ARENA) "vs ${plan.arena?.name}" else plan.title, enemies = plan.setup.enemy.map { it.genome },
+                    )
                 }
                 sess.resultApplied = true
                 app.audio.music(null)
@@ -238,6 +270,7 @@ fun BattleScreen(mode: String, key: String, nav: BattleNav) {
                 val f = sess.battle.sides[ultOn].f
                 UltimateCutIn(f.genome, f.setup.skin, f.ult.name)
             }
+            if (sess.plan.isTraining && ended == null) TrainingOverlay(sess, paused, onExit = { nav.home() })
             if (sess.plan.isTutorial) TutorialOverlay(sess, onDone = { skipped ->
                 scope.launch {
                     app.store.update { s -> GameLogic.finishTutorial(s.copy(pendingBattle = null), skipped) }
@@ -248,22 +281,32 @@ fun BattleScreen(mode: String, key: String, nav: BattleNav) {
         // Full-bleed, outside the safe-area padding, like every other screen.
         if (paused && ended == null) PauseDialog(
             onResume = { setPaused(false) },
-            onRestart = { scope.launch { app.store.update { GameLogic.resolveAbandoned(it) }; nav.replay() } },
+            onRestart = {
+                // Training just resets; a real battle counts the abandoned one as a loss and starts over.
+                if (sess.plan.isTraining) { sess.battle.trainer.resetRequested = true; setPaused(false) }
+                else scope.launch { app.store.update { GameLogic.resolveAbandoned(it, app.balance, app.time.now()) }; nav.replay() }
+            },
             onSettings = { overlay = "settings" },
-            onQuit = { quitAsk = true },
+            onQuit = { if (sess.plan.isTraining) nav.home() else quitAsk = true },
+            training = sess.plan.isTraining,
         )
         if (quitAsk) ZDialog({ quitAsk = false }, width = 340.dp) {
             Text("Quit this battle?", fontFamily = Rubik, fontWeight = FontWeight.Bold, fontSize = 18.sp, color = ZunoColors.textPrimary)
             Text("It counts as a loss and gives no rewards.", fontFamily = Rubik, fontSize = 13.sp, color = ZunoColors.textSoft)
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 ZButton("Keep fighting", { quitAsk = false }, Modifier.weight(1f), fontSize = 14.sp, glow = false)
-                ZButton("Quit", { scope.launch { app.store.update { GameLogic.resolveAbandoned(it) }; nav.home() } }, Modifier.weight(1f), kind = ButtonKind.Danger, fontSize = 14.sp)
+                ZButton("Quit", { scope.launch { app.store.update { GameLogic.resolveAbandoned(it, app.balance, app.time.now()) }; nav.home() } }, Modifier.weight(1f), kind = ButtonKind.Danger, fontSize = 14.sp)
             }
         }
         ended?.let { o ->
             EndOverlay(
                 o, timeUp, sess.plan.title,
-                onReplay = { nav.replay() },
+                // Replays make sense for campaign stages and for retrying a lost floor or challenge; never for Arena.
+                onReplay = when {
+                    sess.plan.mode == Modes.CAMPAIGN -> ({ nav.replay() })
+                    o != Outcome.Win && (sess.plan.mode == Modes.TOWER || sess.plan.mode == Modes.CHALLENGE) -> ({ nav.replay() })
+                    else -> null
+                },
                 onResults = { nav.results(if (o == Outcome.Win) "win" else if (o == Outcome.Draw) "draw" else "loss", timeUp) },
             )
         }
@@ -288,18 +331,18 @@ fun BattleScreen(mode: String, key: String, nav: BattleNav) {
 }
 
 @Composable
-private fun PauseDialog(onResume: () -> Unit, onRestart: () -> Unit, onSettings: () -> Unit, onQuit: () -> Unit) {
+private fun PauseDialog(onResume: () -> Unit, onRestart: () -> Unit, onSettings: () -> Unit, onQuit: () -> Unit, training: Boolean = false) {
     ZDialog(null, width = 300.dp, scrim = Color(0xC7050814)) {
         Text("PAUSED", Modifier.fillMaxWidth().padding(bottom = 4.dp), style = TextStyle(fontFamily = RussoOne, fontSize = 24.sp, color = ZunoColors.textPrimary, textAlign = TextAlign.Center))
         ZButton("Resume", onResume, Modifier.fillMaxWidth(), glow = false)
-        ZButton("Restart battle", onRestart, Modifier.fillMaxWidth(), kind = ButtonKind.Secondary, fontSize = 14.sp)
+        ZButton(if (training) "Reset position" else "Restart battle", onRestart, Modifier.fillMaxWidth(), kind = ButtonKind.Secondary, fontSize = 14.sp)
         ZButton("Settings", onSettings, Modifier.fillMaxWidth(), kind = ButtonKind.Secondary, fontSize = 14.sp)
-        ZButton("Quit to Home", onQuit, Modifier.fillMaxWidth(), kind = ButtonKind.Danger, fontSize = 14.sp)
+        ZButton(if (training) "Exit training" else "Quit to Home", onQuit, Modifier.fillMaxWidth(), kind = ButtonKind.Danger, fontSize = 14.sp)
     }
 }
 
 @Composable
-private fun EndOverlay(o: Outcome, timeUp: Boolean, title: String, onReplay: () -> Unit, onResults: () -> Unit) {
+private fun EndOverlay(o: Outcome, timeUp: Boolean, title: String, onReplay: (() -> Unit)?, onResults: () -> Unit) {
     val stamp = remember { Animatable(1.6f) }
     LaunchedEffect(Unit) { stamp.animateTo(1f, tween(350, easing = CubicBezierEasing(0.2f, 0f, 0f, 1f))) }
     val won = o == Outcome.Win
@@ -323,7 +366,7 @@ private fun EndOverlay(o: Outcome, timeUp: Boolean, title: String, onReplay: () 
                 fontFamily = Rubik, fontWeight = if (won) FontWeight.SemiBold else FontWeight.Normal, fontSize = if (won) 15.sp else 14.sp, color = ZunoColors.textPrimary,
             )
             Row(Modifier.padding(top = 6.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                ZButton(if (won) "Replay" else "Retry now", onReplay, Modifier.width(140.dp), kind = ButtonKind.Secondary, fontSize = 14.sp)
+                if (onReplay != null) ZButton(if (won) "Replay" else "Retry now", onReplay, Modifier.width(140.dp), kind = ButtonKind.Secondary, fontSize = 14.sp)
                 ZButton("See results", onResults, Modifier.width(180.dp), fontSize = 14.sp, glow = false)
             }
         }

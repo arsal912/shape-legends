@@ -36,7 +36,19 @@ data class BattleSetup(
     val scripted: Boolean = false,
     /** Training dummy: the enemy stands still and regenerates. */
     val dummy: Boolean = false,
+    /** Training mode (S66): nobody is knocked out and [TrainingRules] can change while it runs. */
+    val training: Boolean = false,
 )
+
+enum class DummyMode { Stand, Block, FightBack, Random }
+
+/** Live Training options. Written from the UI thread, read by the simulation. */
+class TrainingRules {
+    @Volatile var dummy: DummyMode = DummyMode.Stand
+    @Volatile var infiniteEnergy: Boolean = true
+    /** Set from the UI; the simulation puts both fighters back at the start on its next step. */
+    @Volatile var resetRequested: Boolean = false
+}
 
 /** Per-tick input for one side. Press fields are edges (true for one tick). */
 class Input {

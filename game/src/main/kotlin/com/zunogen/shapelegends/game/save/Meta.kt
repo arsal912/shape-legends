@@ -293,7 +293,7 @@ object Shop {
         Exchange.Coins -> b.economy.gemsToCoinsGems
         Exchange.Cores -> b.economy.gemsToCoresGems
         Exchange.Slots -> b.economy.slotExpansionGems
-        Exchange.Tickets -> b.arena.let { b.economy.arenaTicketGems }
+        Exchange.Tickets -> b.economy.arenaTicketGems
     }
 
     fun exchange(s: SaveState, e: Exchange, b: Balance): OpResult {
@@ -305,7 +305,7 @@ object Shop {
                 Exchange.Coins -> GameLogic.grant(x, RewardSpec(coins = b.economy.gemsToCoinsCoins), b)
                 Exchange.Cores -> GameLogic.grant(x, RewardSpec(cores = b.economy.gemsToCoresCores), b)
                 Exchange.Slots -> x.copy(slots = x.slots + b.economy.slotExpansion)
-                Exchange.Tickets -> GameLogic.grant(x, RewardSpec(tickets = 5), b)
+                Exchange.Tickets -> GameLogic.grant(x, RewardSpec(tickets = b.arena.ticketPack.toLong()), b)
             },
         )
     }

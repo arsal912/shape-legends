@@ -15,7 +15,7 @@ import kotlinx.serialization.Serializable
 @Serializable object S12EditProfile
 @Serializable object S13DailyLogin
 @Serializable object S14Inbox
-@Serializable data class S16FeatureUnlock(val feature: String)
+@Serializable data class S16FeatureUnlock(val feature: String, val preview: Boolean = false)
 @Serializable object S20WorldMap
 @Serializable data class S21ChapterMap(val chapter: Long)
 @Serializable data class S22StageDetail(val stage: Long)

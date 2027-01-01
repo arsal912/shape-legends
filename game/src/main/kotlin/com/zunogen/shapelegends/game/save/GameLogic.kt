@@ -42,7 +42,7 @@ object GameLogic {
         createdAt = now,
         wallet = Wallet(
             coins = b.economy.startCoins, gems = b.economy.startGems, essence = b.economy.startEssence,
-            cores = b.economy.startCores, tickets = b.arena.ticketsPerDay.toLong(),
+            cores = b.economy.startCores,
         ),
         slots = b.economy.inventorySlots,
         arena = ArenaState(rating = b.arena.startRating, peak = b.arena.startRating),
@@ -104,10 +104,13 @@ object GameLogic {
     }
 
     /** A battle still marked as running when the app starts was abandoned: count it as a loss, no rewards. */
-    fun resolveAbandoned(s: SaveState): SaveState {
-        val p = s.pendingBattle ?: return s
+    fun resolveAbandoned(s: SaveState, b: Balance, now: Long): SaveState {
+        val p = s.pendingBattle ?: return if (s.arena.pending != null) ArenaLogic.finish(s, false, now, b) else s
         var x = s.copy(pendingBattle = null, stats = s.stats.copy(battles = s.stats.battles + 1, losses = s.stats.losses + 1))
-        if (p.mode == "campaign") p.key.toLongOrNull()?.let { x = Results.campaignLoss(x, it) }
+        when (p.mode) {
+            "campaign" -> p.key.toLongOrNull()?.let { x = Results.campaignLoss(x, it) }
+            "arena" -> x = ArenaLogic.finish(x, false, now, b)
+        }
         return x
     }
 

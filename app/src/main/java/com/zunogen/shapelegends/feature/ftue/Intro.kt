@@ -130,6 +130,9 @@ fun LoadingScreen(onStart: () -> Unit) {
     LaunchedEffect(Unit) {
         val start = System.nanoTime()
         app.store.load()
+        // A battle that was running when the app closed counts as a loss (and costs Arena rating).
+        val st = app.store.current
+        if (st.pendingBattle != null || st.arena.pending != null) app.store.update { com.zunogen.shapelegends.game.save.GameLogic.resolveAbandoned(it, app.balance, app.time.now()) }
         if (reduce) { pct = 100f; return@LaunchedEffect }
         // The bar reflects real loading, but never flashes by faster than the design's pacing.
         while (pct < 100f) {
